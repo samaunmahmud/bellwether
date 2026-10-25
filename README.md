@@ -6,7 +6,7 @@
 
 <p align="center">
   Animal health risk forecasts for UK farms and pet owners.<br>
-  Bellwether turns the next 14 days of weather into day-by-day risk of <b>heat stress, blowfly strike, newborn lamb chill, liver fluke, ticks and dog heatstroke</b>, each with a plain-English reason.<br>
+  Bellwether turns the next 14 days of weather into day-by-day risk of <b>heat stress, blowfly strike, newborn lamb chill, liver fluke, nematodirus in lambs, ticks and dog heatstroke</b>, each with a plain-English reason.<br>
   Around the forecast it keeps the records a small farm needs: holding register, medicine book, tasks, documents and the farm's team.
 </p>
 
@@ -82,33 +82,33 @@ Many of the costliest problems on a livestock farm are driven by the weather, an
 
 1. **You tell it where.** A UK postcode for a quick forecast, or a farm with fields (by postcode or a pin on the map) and livestock groups: species, class, head count, which field, shearing and lambing dates, housed or out.
 2. **It fetches the weather.** 14 days of daily and hourly forecast from Open-Meteo, plus the season's past weather from the archive for liver fluke, cached in Redis so repeat visits are instant.
-3. **The risk engine scores each day.** Each group only gets the modules that apply to its species and situation: blowfly takes days since shearing into account, lamb chill only runs around lambing, heat stress uses the hourly peak. Each day gets a level, a 0–100 score for charts, and a reason.
+3. **The risk engine scores each day.** Each group only gets the modules that apply to its species and situation: blowfly takes days since shearing into account, lamb chill only runs around lambing, nematodirus only for lambs at grass in spring, heat stress uses the hourly peak. Each day gets a level, a 0–100 score for charts, and a reason.
 4. **It tells you what matters this week.** A morning briefing (on the page and by email, at the time you choose) lists overdue tasks, then every Medium or High risk in the next 7 days, most severe first, with general husbandry checks. One tap turns a check into a task.
 5. **You record what you did.** Treatments with withdrawal periods, checks, births, deaths and moves, weights and worm egg counts, documents and photos. Everything is shared with the farm's team, by role.
 
 ## Who it helps
 
-|                          |                                                                                                                                                                                  |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🐑 **Sheep farmers**     | Blowfly strike that knows when each flock was shorn, newborn lamb chill around lambing dates, and a season-level liver fluke index, per group and per field.                     |
-| 🐄 **Cattle farmers**    | Heat stress from the Temperature-Humidity Index using the **hourly** peak and how many hours sit above the threshold, with a note when a group is housed.                        |
-| 👩‍🌾 **The farm team**     | One task board for owners and workers, tasks assigned to people, repeats ("every 7 days"), and the morning email so nobody has to log in to know what's due.                     |
-| 🩺 **Vets and advisers** | Invited as **Viewers**: they can read the risks, the medicine book and the register without being able to change them.                                                           |
-| 📋 **Inspection day**    | Holding register with running totals, medicine book with batches and withdrawal dates, and CSV and print export of each.                                                         |
-| 🐕 **Pet owners**        | Tick and heatstroke forecast at home, a "walks in long grass or woodland" toggle, a health plan with emailed reminders, a weight chart, and a walk planner for the cooler hours. |
+|                          |                                                                                                                                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🐑 **Sheep farmers**     | Blowfly strike that knows when each flock was shorn, newborn lamb chill around lambing dates, a season-level liver fluke index, and a spring nematodirus hatch warning for lambs at grass, per group and per field. |
+| 🐄 **Cattle farmers**    | Heat stress from the Temperature-Humidity Index using the **hourly** peak and how many hours sit above the threshold, with a note when a group is housed.                                                           |
+| 👩‍🌾 **The farm team**     | One task board for owners and workers, tasks assigned to people, repeats ("every 7 days"), and the morning email so nobody has to log in to know what's due.                                                        |
+| 🩺 **Vets and advisers** | Invited as **Viewers**: they can read the risks, the medicine book and the register without being able to change them.                                                                                              |
+| 📋 **Inspection day**    | Holding register with running totals, medicine book with batches and withdrawal dates, and CSV and print export of each.                                                                                            |
+| 🐕 **Pet owners**        | Tick and heatstroke forecast at home, a "walks in long grass or woodland" toggle, a health plan with emailed reminders, a weight chart, and a walk planner for the cooler hours.                                    |
 
 ## Results in numbers
 
-|                      |                                                                                                                                           |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **Risk modules**     | **6 modules**: tick activity, dog heatstroke, cattle heat stress (THI), sheep blowfly strike, newborn lamb chill, liver fluke season      |
-| **Tests**            | **1,134 passing**: 154 risk engine, 689 API (including 84 repository contract tests run against real Postgres), 291 frontend              |
-| **Coverage**         | risk engine **100%** of statements, branches, functions and lines (CI fails below 95%)                                                    |
-| **Forecast**         | **14 days**, daily and hourly, per livestock group, at the most precise location known (map pin, then field postcode, then farm postcode) |
-| **Caching**          | postcode lookups kept **30 days**, weather **1 hour**, keyed on rounded coordinates; the app keeps working if Redis is down               |
-| **Code**             | about **850 lines** of risk engine, **10,200** of API and **13,300** of React (TypeScript, strict mode); 16 database migrations           |
-| **Decisions**        | **103 recorded decisions** with the reason for each, in [docs/decisions.md](docs/decisions.md)                                            |
-| **Machine learning** | **None**, by design. Every result can be traced to a rule and a number.                                                                   |
+|                      |                                                                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Risk modules**     | **7 modules**: tick activity, dog heatstroke, cattle heat stress (THI), sheep blowfly strike, newborn lamb chill, liver fluke season, nematodirus hatch |
+| **Tests**            | **1,134 passing**: 154 risk engine, 689 API (including 84 repository contract tests run against real Postgres), 291 frontend                            |
+| **Coverage**         | risk engine **100%** of statements, branches, functions and lines (CI fails below 95%)                                                                  |
+| **Forecast**         | **14 days**, daily and hourly, per livestock group, at the most precise location known (map pin, then field postcode, then farm postcode)               |
+| **Caching**          | postcode lookups kept **30 days**, weather **1 hour**, keyed on rounded coordinates; the app keeps working if Redis is down                             |
+| **Code**             | about **850 lines** of risk engine, **10,200** of API and **13,300** of React (TypeScript, strict mode); 16 database migrations                         |
+| **Decisions**        | **103 recorded decisions** with the reason for each, in [docs/decisions.md](docs/decisions.md)                                                          |
+| **Machine learning** | **None**, by design. Every result can be traced to a rule and a number.                                                                                 |
 
 ---
 
@@ -389,6 +389,7 @@ interface RiskModule {
 | **Sheep blowfly strike** | Sheep            | Mean < 9°C → Low · mean ≥ 15°C and humidity ≥ 70% → High · else Medium · ≥ 2 mm rain the day before raises one step · unshorn, or shorn more than 42 days before, raises one step |
 | **Newborn lamb chill**   | Sheep at lambing | Chill index C = (11.7 + 3.1√v)(40 − T) + 481 + 418(1 − e^(−0.04R)) kJ/m²/h · < 1000 Low · 1000–1100 Medium · ≥ 1100 High · only from lambing start to 3 days after it ends        |
 | **Liver fluke season**   | Sheep, cattle    | Ollerenshaw index: for each month May–Oct, Mt = n(R − P + 5), capped, summed over the season · < 300 Low · 300–400 Medium · > 400 High · refreshed weekly from past weather       |
+| **Nematodirus hatch**    | Lambs at grass   | 6 cm soil temperature (air if missing), March–June only · < 8°C Low · 8–10°C Medium · ≥ 10°C High (mass hatch likely) · stays High for 14 days after a hatch in the forecast      |
 
 `calculateTHI`, the chill index and the Ollerenshaw sum are exported as their own functions and tested against hand-worked values.
 
@@ -420,6 +421,8 @@ interface RiskModule {
 | Liver fluke        | `FLUKE_RAIN_DAY_MM`                                 | 0.2 mm                        | Rain-day threshold (Met Éireann's; others use 1 mm)                             |
 | Liver fluke        | `FLUKE_MONTH_CAP` / `FLUKE_SHOULDER_MONTH_CAP`      | 100 / 50                      | Monthly cap; May and October halved                                             |
 | Liver fluke        | `FLUKE_MEDIUM` / `FLUKE_HIGH`                       | 300 / 400                     | Season-total bands                                                              |
+| Nematodirus        | `NEMATODIRUS_WARMING_C` / `NEMATODIRUS_HATCH_C`     | 8 / 10 °C                     | Soil temperature bands; ~10 °C is the commonly quoted mass-hatch trigger        |
+| Nematodirus        | `HATCH_CARRY_OVER_DAYS`, season months              | 14 days, March–June           | How long larvae count as on pasture after a hatch; the usual spring window      |
 
 ---
 
@@ -596,7 +599,7 @@ bellwether/
 
 1. **A hosted demo** on Azure Container Apps (or a free tier), with real email.
 2. **Verify and cite every threshold** against UK veterinary and farming guidance, and replace each `TODO(verify source)` with a reference.
-3. **More risk modules,** for example nematodirus in lambs and coccidiosis, each one file plus tests.
+3. **More risk modules,** for example coccidiosis, each one file plus tests (nematodirus was added this way).
 4. **A vet or adviser view** of risk across the farms they look after.
 5. **Optional plain-English weekly summary** written by a language model, with the rule-based score kept as the source of truth.
 
