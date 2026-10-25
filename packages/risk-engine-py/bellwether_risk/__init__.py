@@ -12,6 +12,12 @@ from .liver_fluke import (
     monthly_fluke_value,
     season_fluke_index,
 )
+from .nematodirus import (
+    assess_nematodirus,
+    hatch_level,
+    in_hatch_season,
+    nematodirus_applies,
+)
 from .sheep_blowfly import assess_sheep_blowfly
 from .tick import assess_tick
 from .types import DailyRisk, DailyWeather, DateRange, GroupContext, RiskLevel
@@ -42,4 +48,8 @@ __all__ = [
     "liver_fluke_history_range",
     "monthly_fluke_value",
     "season_fluke_index",
+    "assess_nematodirus",
+    "hatch_level",
+    "in_hatch_season",
+    "nematodirus_applies",
 ]

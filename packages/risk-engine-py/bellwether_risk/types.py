@@ -15,6 +15,7 @@ class DailyWeather:
     # Optional extras. Modules must still work when they are missing.
     wind_speed_mean_ms: float | None = None  # mean wind speed at 10 m, m/s
     et0_mm: float | None = None  # FAO reference evapotranspiration, mm/day
+    soil_temp_mean_c: float | None = None  # mean soil temperature near the surface, °C
 
 
 Species = Literal["cattle", "sheep"]
@@ -25,10 +26,12 @@ class GroupContext:
     """What we know about a livestock group. Dates are ISO (YYYY-MM-DD)."""
 
     species: Species
+    livestock_class: str | None = None  # e.g. 'EWES', 'LAMBS'
     housed: bool = False
     last_shearing_date: str | None = None
     lambing_start: str | None = None
     lambing_end: str | None = None
+    lambs_at_grass_this_spring: bool = False
 
 
 @dataclass(frozen=True)
