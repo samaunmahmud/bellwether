@@ -16,6 +16,7 @@ describe('registry', () => {
       'sheep-blowfly',
       'lamb-chill',
       'liver-fluke',
+      'nematodirus',
     ]);
     expect(getRiskModules()).toHaveLength(riskModules.length);
   });

@@ -11,5 +11,6 @@ export { cattleHeatStressRisk, calculateTHI } from './risks/cattleHeatStressRisk
 export { sheepBlowflyRisk } from './risks/sheepBlowflyRisk';
 export { lambChillRisk, calculateChillIndex } from './risks/lambChillRisk';
 export { liverFlukeRisk } from './risks/liverFlukeRisk';
+export { nematodirusRisk } from './risks/nematodirusRisk';
 export { addDays, daysBetween } from './dates';
 export { suggestedChecks } from './checks';

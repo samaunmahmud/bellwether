@@ -438,6 +438,15 @@ describe('group forecasts use the group’s details (FR-3.0 to FR-3.4)', () => {
     expect(ids(notLambing.risks)).not.toContain('lamb-chill');
   });
 
+  it('adds nematodirus only for sheep with lambs at grass in spring', async () => {
+    const atGrass = await setUp({ ...sheep, lambsAtGrassThisSpring: true });
+    const nematodirus = atGrass.risks.find((r) => r.riskId === 'nematodirus')!;
+    expect(nematodirus.days[0]!.reason).toMatch(/hatch/);
+
+    const ewesOnly = await setUp(sheep);
+    expect(ids(ewesOnly.risks)).not.toContain('nematodirus');
+  });
+
   it('raises blowfly risk for a flock with no shearing date (FR-3.4)', async () => {
     const { risks } = await setUp(sheep);
     const blowfly = risks.find((r) => r.riskId === 'sheep-blowfly')!;
