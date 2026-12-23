@@ -5,7 +5,6 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { ARCHIVE_GROUP, RESTORE_GROUP } from '../src/graphql/farms';
 import { GROUP_QUERY, RECORD_TREATMENT, VOID_TREATMENT } from '../src/graphql/records';
 import { GroupPage } from '../src/pages/GroupPage';
-import { routerFuture } from '../src/routerFuture';
 
 const treatment = {
   __typename: 'Treatment',
@@ -78,7 +77,7 @@ const groupMock = (data: unknown): MockedResponse => ({
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={['/groups/g1']} future={routerFuture}>
+      <MemoryRouter initialEntries={['/groups/g1']}>
         <Routes>
           <Route path="/groups/:id" element={<GroupPage />} />
         </Routes>

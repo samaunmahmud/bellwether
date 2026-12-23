@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { CREATE_FIELD, FARM_QUERY } from '../src/graphql/farms';
 import { FarmPage } from '../src/pages/FarmPage';
-import { routerFuture } from '../src/routerFuture';
 
 const field = (id: string, name: string, extra: Record<string, unknown> = {}) => ({
   __typename: 'Field',
@@ -97,7 +96,7 @@ const farm = {
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={['/farms/farm1']} future={routerFuture}>
+      <MemoryRouter initialEntries={['/farms/farm1']}>
         <Routes>
           <Route path="/farms/:id" element={<FarmPage />} />
         </Routes>

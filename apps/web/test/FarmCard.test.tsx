@@ -3,7 +3,6 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { FarmCard } from '../src/components/FarmCard';
 import { FARM_CARD_QUERY } from '../src/graphql/v3';
-import { routerFuture } from '../src/routerFuture';
 
 const summary = { id: 'f1', name: 'Fellside Farm', postcode: 'LA9 4DQ', myRole: 'WORKER' as const };
 
@@ -39,7 +38,7 @@ const snapshot: MockedResponse = {
 function renderCard(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter future={routerFuture}>
+      <MemoryRouter>
         <ul>
           <FarmCard farm={summary} />
         </ul>

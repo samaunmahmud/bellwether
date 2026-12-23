@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { ADD_CONTACT, FARM_CONTACTS_QUERY } from '../src/graphql/keeping';
 import { ContactsPage } from '../src/pages/ContactsPage';
-import { routerFuture } from '../src/routerFuture';
 
 const feed = {
   __typename: 'Contact',
@@ -33,7 +32,7 @@ const page = (contacts: unknown[], myRole = 'OWNER'): MockedResponse => ({
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={['/farms/f1/contacts']} future={routerFuture}>
+      <MemoryRouter initialEntries={['/farms/f1/contacts']}>
         <Routes>
           <Route path="/farms/:id/contacts" element={<ContactsPage />} />
         </Routes>

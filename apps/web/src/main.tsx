@@ -5,7 +5,6 @@ import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';
 import { applyStoredPalette } from './components/PalettePicker';
 import { registerOffline } from './offline/registerOffline';
-import { routerFuture } from './routerFuture';
 // All of Fraunces' axes, so the wordmark can use its soft, characterful style (SOFT and WONK).
 import '@fontsource-variable/fraunces/full.css';
 import './styles.css';
@@ -21,7 +20,7 @@ registerOffline();
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ApolloProvider client={client}>
-      <BrowserRouter future={routerFuture}>
+      <BrowserRouter>
         <App />
       </BrowserRouter>
     </ApolloProvider>

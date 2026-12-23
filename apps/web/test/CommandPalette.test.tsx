@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { CommandPalette, paletteItems } from '../src/components/CommandPalette';
 import { PALETTE_QUERY } from '../src/graphql/v3';
-import { routerFuture } from '../src/routerFuture';
 
 const data = {
   farms: [
@@ -35,7 +34,7 @@ describe('CommandPalette (v3)', () => {
     const onClose = vi.fn();
     render(
       <MockedProvider mocks={[{ request: { query: PALETTE_QUERY }, result: { data } }]}>
-        <MemoryRouter future={routerFuture}>
+        <MemoryRouter>
           <CommandPalette open onClose={onClose} farmId="f1" />
           <Routes>
             <Route path="/" element={null} />

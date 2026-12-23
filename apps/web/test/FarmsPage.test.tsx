@@ -6,7 +6,6 @@ import { CREATE_DEMO_FARM } from '../src/graphql/v3';
 import { CREATE_FARM, FARMS_QUERY } from '../src/graphql/farms';
 import { ACCEPT_INVITE, MY_INVITES_QUERY } from '../src/graphql/members';
 import { FarmsPage } from '../src/pages/FarmsPage';
-import { routerFuture } from '../src/routerFuture';
 
 const farm = (id: string, name: string, myRole = 'OWNER') => ({
   __typename: 'Farm',
@@ -19,7 +18,7 @@ const farm = (id: string, name: string, myRole = 'OWNER') => ({
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter future={routerFuture}>
+      <MemoryRouter>
         <FarmsPage />
       </MemoryRouter>
     </MockedProvider>,
@@ -157,7 +156,7 @@ describe('FarmsPage (FR-2.1)', () => {
           },
         ]}
       >
-        <MemoryRouter initialEntries={['/farms']} future={routerFuture}>
+        <MemoryRouter initialEntries={['/farms']}>
           <Routes>
             <Route path="/farms" element={<FarmsPage />} />
             <Route path="/farms/:id" element={<p>Demo dashboard</p>} />

@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { DELETE_TASK, SET_TASK_DONE, TASKS_PAGE_QUERY } from '../src/graphql/briefing';
 import { TasksPage } from '../src/pages/TasksPage';
-import { routerFuture } from '../src/routerFuture';
 
 const task = (id: string, extra: Record<string, unknown>) => ({
   __typename: 'Task',
@@ -69,7 +68,7 @@ const pageMock = pageMockAs('OWNER');
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={['/farms/f1/tasks']} future={routerFuture}>
+      <MemoryRouter initialEntries={['/farms/f1/tasks']}>
         <Routes>
           <Route path="/farms/:id/tasks" element={<TasksPage />} />
         </Routes>

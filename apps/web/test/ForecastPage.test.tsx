@@ -3,13 +3,12 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { FORECAST_QUERY } from '../src/graphql/queries';
 import { ForecastPage } from '../src/pages/ForecastPage';
-import { routerFuture } from '../src/routerFuture';
 import { petForecast, withTypenames } from './fixtures';
 
 function renderAt(url: string, mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={[url]} future={routerFuture}>
+      <MemoryRouter initialEntries={[url]}>
         <Routes>
           <Route path="/forecast/:kind" element={<ForecastPage />} />
         </Routes>

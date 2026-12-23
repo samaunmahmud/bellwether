@@ -5,7 +5,6 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { vi } from 'vitest';
 import { ADD_DOCUMENT, DOCUMENT_FILE, FARM_DOCUMENTS_QUERY } from '../src/graphql/documents';
 import { DocumentsPage } from '../src/pages/DocumentsPage';
-import { routerFuture } from '../src/routerFuture';
 
 const licence = {
   __typename: 'Document',
@@ -46,7 +45,7 @@ const page = (documents: unknown[], myRole = 'OWNER'): MockedResponse => ({
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={['/farms/f1/documents']} future={routerFuture}>
+      <MemoryRouter initialEntries={['/farms/f1/documents']}>
         <Routes>
           <Route path="/farms/:id/documents" element={<DocumentsPage />} />
         </Routes>

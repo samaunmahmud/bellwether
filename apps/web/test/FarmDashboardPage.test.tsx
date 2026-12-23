@@ -3,7 +3,6 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { DASHBOARD_QUERY } from '../src/graphql/v3';
 import { FarmDashboardPage, greeting } from '../src/pages/FarmDashboardPage';
-import { routerFuture } from '../src/routerFuture';
 
 const farm = (myRole = 'OWNER') => ({
   __typename: 'Farm',
@@ -67,7 +66,7 @@ const mock = (data: unknown): MockedResponse => ({
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={['/farms/f1']} future={routerFuture}>
+      <MemoryRouter initialEntries={['/farms/f1']}>
         <Routes>
           <Route path="/farms/:id" element={<FarmDashboardPage />} />
         </Routes>

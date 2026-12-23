@@ -5,7 +5,6 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { ADD_TAGGED_ANIMAL, TAGGED_ANIMALS_QUERY } from '../src/graphql/keeping';
 import { formatAge } from '../src/dates';
 import { TaggedAnimalsPage } from '../src/pages/TaggedAnimalsPage';
-import { routerFuture } from '../src/routerFuture';
 
 const cow = (overrides: Record<string, unknown> = {}) => ({
   __typename: 'TaggedAnimal',
@@ -46,7 +45,7 @@ const page = (animals: unknown[], myRole = 'OWNER'): MockedResponse => ({
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={['/farms/f1/animals']} future={routerFuture}>
+      <MemoryRouter initialEntries={['/farms/f1/animals']}>
         <Routes>
           <Route path="/farms/:id/animals" element={<TaggedAnimalsPage />} />
         </Routes>

@@ -10,7 +10,6 @@ import {
   UPDATE_FARM,
 } from '../src/graphql/farms';
 import { FarmSettingsPage } from '../src/pages/FarmSettingsPage';
-import { routerFuture } from '../src/routerFuture';
 
 const field = (id: string, name: string, extra: Record<string, unknown> = {}) => ({
   __typename: 'Field',
@@ -52,7 +51,7 @@ const settingsMock: MockedResponse = {
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={['/farms/farm1/settings']} future={routerFuture}>
+      <MemoryRouter initialEntries={['/farms/farm1/settings']}>
         <Routes>
           <Route path="/farms/:id/settings" element={<FarmSettingsPage />} />
           <Route path="/farms" element={<p>All farms</p>} />

@@ -5,7 +5,6 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { ToastProvider } from '../src/components/Toasts';
 import { REGISTER_QUERY, VOID_REGISTER_EVENT } from '../src/graphql/v3';
 import { eventDetails, RegisterPage } from '../src/pages/RegisterPage';
-import { routerFuture } from '../src/routerFuture';
 import type { RegisterEvent } from '../src/types';
 
 const event = (id: string, extra: Partial<RegisterEvent>) => ({
@@ -53,7 +52,7 @@ function renderAt(path: string, mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
       <ToastProvider>
-        <MemoryRouter initialEntries={[path]} future={routerFuture}>
+        <MemoryRouter initialEntries={[path]}>
           <Routes>
             <Route path="/farms/:id/register" element={<RegisterPage />} />
           </Routes>

@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { DELETE_ANIMAL, PET_QUERY, UPDATE_ANIMAL, UPDATE_LOG_ENTRY } from '../src/graphql/queries';
 import { PetPage } from '../src/pages/PetPage';
-import { routerFuture } from '../src/routerFuture';
 import { petForecast, withTypenames } from './fixtures';
 
 const log = (id: string, extra: Record<string, unknown>) => ({
@@ -45,7 +44,7 @@ const petMock = (data: unknown): MockedResponse => ({
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={['/pets/p1']} future={routerFuture}>
+      <MemoryRouter initialEntries={['/pets/p1']}>
         <Routes>
           <Route path="/pets/:id" element={<PetPage />} />
           <Route path="/animals" element={<p>Pets list</p>} />

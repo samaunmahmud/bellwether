@@ -5,7 +5,6 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ME_QUERY, REQUEST_PASSWORD_RESET, RESET_PASSWORD } from '../src/graphql/auth';
 import { ForgotPasswordPage } from '../src/pages/ForgotPasswordPage';
 import { ResetPasswordPage } from '../src/pages/ResetPasswordPage';
-import { routerFuture } from '../src/routerFuture';
 
 function Address() {
   const { pathname, hash } = useLocation();
@@ -15,7 +14,7 @@ function Address() {
 function renderAt(url: string, mocks: MockedResponse[] = []) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={[url]} future={routerFuture}>
+      <MemoryRouter initialEntries={[url]}>
         <Address />
         <Routes>
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />

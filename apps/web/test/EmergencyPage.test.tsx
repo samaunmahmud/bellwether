@@ -3,7 +3,6 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { EMERGENCY_QUERY } from '../src/graphql/keeping';
 import { EmergencyPage } from '../src/pages/EmergencyPage';
-import { routerFuture } from '../src/routerFuture';
 
 const contact = (over: Record<string, unknown>) => ({
   __typename: 'Contact',
@@ -34,7 +33,7 @@ const mock = (emergencyContacts: unknown[]): MockedResponse => ({
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter future={routerFuture}>
+      <MemoryRouter>
         <EmergencyPage />
       </MemoryRouter>
     </MockedProvider>,
