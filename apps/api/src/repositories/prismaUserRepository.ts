@@ -1,7 +1,7 @@
 import type { PrismaClient } from '../db/prisma';
 import { isUuid } from '../db/ids';
 import { Prisma } from '../generated/prisma/client';
-import type { NewSession, UserRepository } from './userRepository';
+import type { NewPasswordReset, NewSession, UserRepository } from './userRepository';
 
 const userSelect = { id: true, email: true } as const;
 
@@ -45,5 +45,30 @@ export class PrismaUserRepository implements UserRepository {
 
   async deleteSession(tokenHash: string) {
     await this.db.session.deleteMany({ where: { tokenHash } });
+  }
+
+  async createPasswordReset({ userId, tokenHash, expiresAt }: NewPasswordReset) {
+    await this.db.passwordReset.upsert({
+      where: { userId },
+      create: { userId, tokenHash, expiresAt },
+      update: { tokenHash, expiresAt, createdAt: new Date() },
+    });
+  }
+
+  usePasswordReset(input: { tokenHash: string; passwordHash: string; now: Date }) {
+    return this.db.$transaction(async (tx) => {
+      const where = { tokenHash: input.tokenHash, expiresAt: { gt: input.now } };
+      const reset = await tx.passwordReset.findFirst({ where, select: { userId: true } });
+      if (!reset) return null;
+      // Only one of two requests using the same link at once gets to delete it.
+      const { count } = await tx.passwordReset.deleteMany({ where });
+      if (count === 0) return null;
+      await tx.session.deleteMany({ where: { userId: reset.userId } });
+      return tx.user.update({
+        where: { id: reset.userId },
+        data: { passwordHash: input.passwordHash },
+        select: userSelect,
+      });
+    });
   }
 }

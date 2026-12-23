@@ -41,6 +41,7 @@ model User {
   createdAt    DateTime @default(now())
 
   sessions       Session[]
+  passwordReset  PasswordReset?
   memberships    FarmMember[]
   briefingPrefs  BriefingPreference[]
   briefingEmails BriefingEmail[]
@@ -63,6 +64,16 @@ model Session {
   createdAt DateTime @default(now())
 
   @@index([userId])
+}
+
+// One per user, so asking again replaces the earlier link (A108)
+model PasswordReset {
+  userId    String   @id @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // SHA-256 of the emailed token; the token itself is never stored
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
 }
 
 // FR-8.2: OWNER manages, WORKER does day-to-day work, VIEWER can only look

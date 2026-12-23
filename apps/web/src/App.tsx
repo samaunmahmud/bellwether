@@ -20,6 +20,8 @@ import { OutlookPage } from './pages/OutlookPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { FarmPage } from './pages/FarmPage';
 import { FarmSettingsPage } from './pages/FarmSettingsPage';
+import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { FarmsPage } from './pages/FarmsPage';
 import { GroupPage } from './pages/GroupPage';
 import { RecordsPage } from './pages/RecordsPage';
@@ -41,6 +43,8 @@ export function App() {
           <Route path="/forecast/:kind" element={<ForecastPage />} />
           <Route path="/login" element={<AuthPage mode="login" />} />
           <Route path="/signup" element={<AuthPage mode="signup" />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
 
           <Route path="/farms" element={signedIn(<FarmsPage />)} />
           <Route path="/farms/:id" element={signedIn(<FarmDashboardPage />)} />

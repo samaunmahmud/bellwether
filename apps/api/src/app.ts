@@ -1,7 +1,11 @@
 import { createSchema, createYoga, type Plugin } from 'graphql-yoga';
+import type { IncomingMessage } from 'node:http';
+import { clientAddress } from './auth/clientAddress';
 import type { GraphQLContext } from './auth/context';
+import type { Counter } from './auth/counter';
 import { readCookie, SESSION_COOKIE } from './auth/cookies';
 import { createScryptHasher, type PasswordHasher } from './auth/passwords';
+import { createSignInLimits } from './auth/signInLimits';
 import type { Cache } from './cache/cache';
 import type { PostcodeClient } from './clients/postcodesClient';
 import type { WeatherClient } from './clients/weatherClient';
@@ -34,6 +38,7 @@ import { createFarmService } from './services/farmService';
 import { createForecastService } from './services/forecastService';
 import { createLocationService } from './services/locationService';
 import { createMemberService } from './services/memberService';
+import { createPasswordResetService } from './services/passwordResetService';
 import { createPetService } from './services/petService';
 import { createRecordsService } from './services/recordsService';
 import { createTaskService } from './services/taskService';
@@ -60,6 +65,10 @@ export interface AppDeps {
   secureCookies?: boolean;
   /** v3.2: "Explore a demo account" on the login page. On unless turned off. */
   demoAccounts?: boolean;
+  /** Counts sign-in attempts. In memory unless given a shared one. */
+  counter?: Counter;
+  /** Proxies of ours in front of the API (A107). None unless set. */
+  trustedProxies?: number;
   now?: () => Date;
 }
 
@@ -98,6 +107,7 @@ export function createServices(deps: AppDeps) {
   });
   const hasher = deps.hasher ?? createScryptHasher();
   const authService = createAuthService({ users: deps.users, hasher, now: deps.now });
+  const passwordResetService = createPasswordResetService({ ...deps, hasher });
   const registerService = createRegisterService({
     register: deps.register,
     farms: deps.farms,
@@ -154,6 +164,7 @@ export function createServices(deps: AppDeps) {
     taskService,
     briefingService,
     authService,
+    passwordResetService,
     memberService,
   };
 }
@@ -169,6 +180,8 @@ export function createApp(deps: AppDeps, services: AppServices = createServices(
     createAuthResolvers({
       authService: services.authService,
       demoAccountService: services.demoAccountService,
+      passwordResetService: services.passwordResetService,
+      limits: createSignInLimits(deps),
       secureCookies: deps.secureCookies ?? false,
     }),
     createRecordsResolvers({ farmService, recordsService }),
@@ -206,16 +219,21 @@ export function createApp(deps: AppDeps, services: AppServices = createServices(
     },
   };
 
-  return createYoga({
+  return createYoga<{ req?: IncomingMessage }>({
     schema: createSchema<GraphQLContext>({ typeDefs, resolvers }),
     graphqlEndpoint: '/graphql',
     logging: false,
     plugins: [setCookies],
-    context: async ({ request }) => {
+    context: async ({ request, req }) => {
       const sessionToken = readCookie(request.headers.get('cookie'), SESSION_COOKIE);
       return {
         user: await services.authService.userForToken(sessionToken),
         sessionToken,
+        address: clientAddress(
+          request.headers.get('x-forwarded-for'),
+          req?.socket.remoteAddress,
+          deps.trustedProxies ?? 0,
+        ),
         setCookie: (cookie: string) => {
           pendingCookies.set(request, [...(pendingCookies.get(request) ?? []), cookie]);
         },

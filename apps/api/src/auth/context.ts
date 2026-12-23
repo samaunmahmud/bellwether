@@ -7,6 +7,8 @@ export interface GraphQLContext {
   user: User | null;
   /** The raw session token from the cookie, needed to log out. */
   sessionToken: string | null;
+  /** Where the request came from, for rate limits (A107). */
+  address: string;
   /** Adds a Set-Cookie header to this request's response. */
   setCookie(cookie: string): void;
 }

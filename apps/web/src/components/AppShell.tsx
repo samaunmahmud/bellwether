@@ -96,8 +96,8 @@ export function AppShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  // v3.2: the log-in and sign-up pages are full-screen, with their own brand link.
-  if (!me && /^\/(login|signup)$/.test(location.pathname))
+  // v3.2: the log-in, sign-up and password reset pages are full-screen, with their own brand link.
+  if (!me && /^\/(login|signup|forgot-password|reset-password)$/.test(location.pathname))
     return <main className="auth-main">{children}</main>;
 
   if (!me)

@@ -17,6 +17,8 @@ export interface Config {
   briefingJobMinutes: number;
   /** v3.2: one-click demo accounts on the login page. DEMO_ACCOUNTS=off turns them off. */
   demoAccounts: boolean;
+  /** How many proxies of ours sit in front of the API and add to X-Forwarded-For (A107). */
+  trustedProxies: number;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
@@ -34,5 +36,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     appUrl: (env.APP_URL ?? 'http://localhost:5173').replace(/\/$/, ''),
     briefingJobMinutes: Number(env.BRIEFING_JOB_MINUTES ?? 5),
     demoAccounts: env.DEMO_ACCOUNTS !== 'off',
+    trustedProxies: Number(env.TRUSTED_PROXIES ?? 0),
   };
 }
