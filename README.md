@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/samaunmahmud/bellwether/actions/workflows/ci.yml"><img src="https://github.com/samaunmahmud/bellwether/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/tests-1%2C219_passing-2d6a4f?style=flat-square" alt="1,219 tests passing" />
+  <img src="https://img.shields.io/badge/tests-1%2C220_passing-2d6a4f?style=flat-square" alt="1,220 tests passing" />
   <img src="https://img.shields.io/badge/risk_engine_coverage-100%25-2d6a4f?style=flat-square" alt="Risk engine coverage 100%" />
   <img src="https://img.shields.io/badge/status-working_prototype-b5651d?style=flat-square" alt="Status: working prototype" />
 </p>
@@ -44,7 +44,7 @@
 - **What it is:** a web app (installable on a phone) for UK livestock farmers and pet owners. Enter a postcode, or set up your farm, and see the next 14 days as **Low / Medium / High risk per animal group, per day, with the reason in words**.
 - **Who it's for:** sheep and cattle farmers, the people who work with them, their vets and advisers, and dog and cat owners.
 - **What makes it different:** the risk engine is **deterministic and explainable**. No machine learning, no black box: every level comes from a named rule with a named threshold, and the reason says which weather caused it ("Peak THI 74 around 3pm: heat stress likely"). It is honest about what it doesn't know.
-- **What it's built from:** a pure TypeScript risk engine with **100% test coverage**, a GraphQL API on Node with Postgres (Prisma) and Redis, a React front end, and **1,219 automated tests** run by GitHub Actions on every push, including a contract suite against a real Postgres.
+- **What it's built from:** a pure TypeScript risk engine with **100% test coverage**, a GraphQL API on Node with Postgres (Prisma) and Redis, a React front end, and **1,220 automated tests** run by GitHub Actions on every push, including a contract suite against a real Postgres.
 
 ## Contents
 
@@ -102,11 +102,11 @@ Many of the costliest problems on a livestock farm are driven by the weather, an
 |                      |                                                                                                                                                         |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Risk modules**     | **7 modules**: tick activity, dog heatstroke, cattle heat stress (THI), sheep blowfly strike, newborn lamb chill, liver fluke season, nematodirus hatch |
-| **Tests**            | **1,219 passing**: 188 risk engine, 734 API (including 88 repository contract tests run against real Postgres), 297 frontend                            |
+| **Tests**            | **1,220 passing**: 188 risk engine, 735 API (including 88 repository contract tests run against real Postgres), 297 frontend                            |
 | **Coverage**         | risk engine **100%** of statements, branches, functions and lines (CI fails below 95%)                                                                  |
 | **Forecast**         | **14 days**, daily and hourly, per livestock group, at the most precise location known (map pin, then field postcode, then farm postcode)               |
 | **Caching**          | postcode lookups kept **30 days**, weather **1 hour**, keyed on rounded coordinates; the app keeps working if Redis is down                             |
-| **Code**             | about **1,000 lines** of risk engine, **10,700** of API and **13,500** of React (TypeScript, strict mode); 17 database migrations                         |
+| **Code**             | about **1,000 lines** of risk engine, **10,700** of API and **13,500** of React (TypeScript, strict mode); 17 database migrations                       |
 | **Decisions**        | **108 recorded decisions** with the reason for each, in [docs/decisions.md](docs/decisions.md)                                                          |
 | **Machine learning** | **None**, by design. Every result can be traced to a rule and a number.                                                                                 |
 
@@ -543,7 +543,7 @@ All configuration is in environment variables; see [.env.example](.env.example):
 GitHub Actions runs lint, format check, typecheck, all tests with coverage (against a Postgres service container) and the production build on every push and pull request, then builds both Docker images.
 
 ```bash
-npm test                                  # 1,219 tests (Postgres contract tests run when TEST_DATABASE_URL is set)
+npm test                                  # 1,220 tests (Postgres contract tests run when TEST_DATABASE_URL is set)
 npm run test:coverage -w @bellwether/risk-engine   # 188 tests, 100% coverage
 ```
 

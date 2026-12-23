@@ -60,4 +60,12 @@ describe.skipIf(!testRedisUrl)('Redis counter', () => {
   const counter = createRedisCounter(testRedisUrl ?? 'redis://unused');
   afterAll(() => counter.close());
   counterContract(counter);
+
+  it('counts every hit when the first ones arrive together, before it has connected', async () => {
+    const fresh = createRedisCounter(testRedisUrl ?? 'redis://unused');
+    const key = `test:${randomUUID()}`;
+    const hits = await Promise.all(Array.from({ length: 5 }, () => fresh.hit(key, 60)));
+    expect(hits.map((h) => h.count).sort()).toEqual([1, 2, 3, 4, 5]);
+    fresh.close();
+  });
 });

@@ -65,8 +65,11 @@ export function createRedisCounter(url: string): Counter & { close(): void } {
   });
   // Failed calls are reported to the caller; without a listener ioredis also prints every retry.
   redis.on('error', () => {});
+  // Shared, so calls that arrive while the first one is still connecting wait for it instead of failing.
+  let connecting: Promise<void> | undefined;
   const ready = async () => {
-    if (redis.status === 'wait') await redis.connect();
+    if (redis.status === 'wait') connecting = redis.connect();
+    if (redis.status !== 'ready') await connecting;
   };
   return {
     async hit(key, windowSeconds) {
