@@ -1,3 +1,4 @@
+import { bluetongueRisk } from './risks/bluetongueRisk';
 import { cattleHeatStressRisk } from './risks/cattleHeatStressRisk';
 import { dogHeatstrokeRisk } from './risks/dogHeatstrokeRisk';
 import { lambChillRisk } from './risks/lambChillRisk';
@@ -19,6 +20,7 @@ export const riskModules: readonly RiskModule[] = [
   lambChillRisk,
   liverFlukeRisk,
   nematodirusRisk,
+  bluetongueRisk,
 ];
 
 export function getRiskModules(category?: AnimalCategory): RiskModule[] {

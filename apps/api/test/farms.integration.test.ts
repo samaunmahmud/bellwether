@@ -447,6 +447,16 @@ describe('group forecasts use the group’s details (FR-3.0 to FR-3.4)', () => {
     expect(ids(ewesOnly.risks)).not.toContain('nematodirus');
   });
 
+  it('adds bluetongue once there is past weather, and says what the midges can do', async () => {
+    const weather = fakeWeather(fakeDays(14), wetMonth('2026-05'));
+    const { risks } = await setUp(sheep, { weather: weather.client });
+    const bluetongue = risks.find((r) => r.riskId === 'bluetongue')!;
+    expect(bluetongue.days[0]!.reason).toMatch(/midge/);
+
+    const noHistory = await setUp(sheep, { weather: fakeWeather().client });
+    expect(ids(noHistory.risks)).not.toContain('bluetongue');
+  });
+
   it('raises blowfly risk for a flock with no shearing date (FR-3.4)', async () => {
     const { risks } = await setUp(sheep);
     const blowfly = risks.find((r) => r.riskId === 'sheep-blowfly')!;
@@ -466,10 +476,11 @@ describe('group forecasts use the group’s details (FR-3.0 to FR-3.4)', () => {
   it('asks for past weather up to the last full week the archive has (FR-3.3)', async () => {
     const weather = fakeWeather();
     const { t } = await setUp(sheep, { weather: weather.client });
-    // Forecast starts 1 June 2026: season May; archive is ~5 days behind (27 May),
-    // rounded down to Sunday 24 May so the season result changes weekly.
+    // One request covers every module that needs past weather: bluetongue reaches back
+    // 118 days from 1 June, and fluke's season starts later, on 1 May. The archive is ~5 days
+    // behind (27 May), rounded down to Sunday 24 May so the season result changes weekly.
     expect(weather.historyCalls).toEqual([
-      { lat: 51.53, lon: -0.47, start: '2026-05-01', end: '2026-05-24' },
+      { lat: 51.53, lon: -0.47, start: '2026-02-03', end: '2026-05-24' },
     ]);
     expect(t).toBeDefined();
   });
@@ -489,7 +500,8 @@ describe('group forecasts use the group’s details (FR-3.0 to FR-3.4)', () => {
     const fluke = risks.find((r) => r.riskId === 'liver-fluke')!;
     expect(fluke.days[0]!.level).toBe('HIGH');
     expect(fluke.days[0]!.reason).toMatch(/from May–Oct 2025 weather/);
-    expect(weather.historyCalls[0]).toMatchObject({ start: '2025-05-01', end: '2025-10-31' });
+    // The season starts on 1 May; the end is the last Sunday the archive has, for bluetongue.
+    expect(weather.historyCalls[0]).toMatchObject({ start: '2025-05-01', end: '2026-01-04' });
   });
 
   it('still forecasts the other risks if past weather is unavailable', async () => {
