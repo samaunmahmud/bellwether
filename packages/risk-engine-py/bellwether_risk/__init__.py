@@ -1,3 +1,13 @@
+from .bluetongue import (
+    BTV_MIN_C,
+    BTV_WINDOW_DAYS,
+    assess_bluetongue,
+    bluetongue_applies,
+    bluetongue_history_range,
+    days_to_develop,
+    development_per_day,
+    spread_level,
+)
 from .cattle_heat_stress import assess_cattle_heat_stress, calculate_thi
 from .dates import add_days, days_between
 from .dog_heatstroke import assess_dog_heatstroke
@@ -52,4 +62,12 @@ __all__ = [
     "hatch_level",
     "in_hatch_season",
     "nematodirus_applies",
+    "BTV_MIN_C",
+    "BTV_WINDOW_DAYS",
+    "assess_bluetongue",
+    "bluetongue_applies",
+    "bluetongue_history_range",
+    "days_to_develop",
+    "development_per_day",
+    "spread_level",
 ]
