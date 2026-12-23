@@ -4,14 +4,13 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { NavBar } from '../src/components/NavBar';
 import { LOG_OUT, ME_QUERY } from '../src/graphql/auth';
-import { routerFuture } from '../src/routerFuture';
 
 const user = { __typename: 'User', id: 'u1', email: 'ann@example.com' };
 
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter future={routerFuture}>
+      <MemoryRouter>
         <NavBar />
       </MemoryRouter>
     </MockedProvider>,

@@ -11,7 +11,6 @@ import {
   SET_TASK_DONE,
 } from '../src/graphql/briefing';
 import { BriefingPage } from '../src/pages/BriefingPage';
-import { routerFuture } from '../src/routerFuture';
 
 const briefing = (overrides: Record<string, unknown> = {}) => ({
   __typename: 'Briefing',
@@ -88,7 +87,7 @@ const briefingMock = (data: unknown): MockedResponse => ({
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={[...mocks, prefsMock]}>
-      <MemoryRouter initialEntries={['/farms/farm1/briefing']} future={routerFuture}>
+      <MemoryRouter initialEntries={['/farms/farm1/briefing']}>
         <Routes>
           <Route path="/farms/:id/briefing" element={<BriefingPage />} />
         </Routes>

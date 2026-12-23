@@ -7,7 +7,6 @@ import { ADD_CAMERA, FARM_CAMERAS_QUERY } from '../src/graphql/cameras';
 import { ADD_DOCUMENT } from '../src/graphql/documents';
 import { RECORD_OBSERVATION } from '../src/graphql/records';
 import { CamerasPage } from '../src/pages/CamerasPage';
-import { routerFuture } from '../src/routerFuture';
 
 vi.mock('../src/camera', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../src/camera')>()),
@@ -44,7 +43,7 @@ const page = (cameras: unknown[], myRole = 'OWNER'): MockedResponse => ({
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={['/farms/f1/cameras']} future={routerFuture}>
+      <MemoryRouter initialEntries={['/farms/f1/cameras']}>
         <Routes>
           <Route path="/farms/:id/cameras" element={<CamerasPage />} />
         </Routes>

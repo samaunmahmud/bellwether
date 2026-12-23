@@ -5,7 +5,6 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { ToastProvider } from '../src/components/Toasts';
 import { MAP_QUERY, SET_FIELD_PIN } from '../src/graphql/v3';
 import { FarmMapPage, grazingText } from '../src/pages/FarmMapPage';
-import { routerFuture } from '../src/routerFuture';
 
 // Leaflet needs a real browser; stand in a button that "clicks the map" at a fixed point.
 vi.mock('../src/components/FieldMap', () => ({
@@ -81,7 +80,7 @@ describe('FarmMapPage (v3)', () => {
         ]}
       >
         <ToastProvider>
-          <MemoryRouter initialEntries={['/farms/f1/map']} future={routerFuture}>
+          <MemoryRouter initialEntries={['/farms/f1/map']}>
             <Routes>
               <Route path="/farms/:id/map" element={<FarmMapPage />} />
             </Routes>

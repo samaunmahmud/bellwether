@@ -9,7 +9,6 @@ import {
   SET_MEMBER_ROLE,
 } from '../src/graphql/members';
 import { initials, PeoplePage } from '../src/pages/PeoplePage';
-import { routerFuture } from '../src/routerFuture';
 
 const member = (userId: string, email: string, role: string, isMe = false) => ({
   __typename: 'FarmMember',
@@ -43,7 +42,7 @@ const people = (myRole: string) => ({
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={['/farms/farm1/people']} future={routerFuture}>
+      <MemoryRouter initialEntries={['/farms/farm1/people']}>
         <Routes>
           <Route path="/farms/:id/people" element={<PeoplePage />} />
           <Route path="/farms" element={<p>All farms</p>} />

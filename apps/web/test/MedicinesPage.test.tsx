@@ -5,7 +5,6 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { ToastProvider } from '../src/components/Toasts';
 import { ADD_MEDICINE, MEDICINES_QUERY } from '../src/graphql/v3';
 import { MedicinesPage, relativeDays } from '../src/pages/MedicinesPage';
-import { routerFuture } from '../src/routerFuture';
 
 const item = (id: string, productName: string, status: string, extra = {}) => ({
   __typename: 'MedicineItem',
@@ -38,7 +37,7 @@ function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
       <ToastProvider>
-        <MemoryRouter initialEntries={['/farms/f1/medicines']} future={routerFuture}>
+        <MemoryRouter initialEntries={['/farms/f1/medicines']}>
           <Routes>
             <Route path="/farms/:id/medicines" element={<MedicinesPage />} />
           </Routes>

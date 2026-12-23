@@ -25,7 +25,7 @@
     "graphql": "^16.10.0",
     "graphql-yoga": "^5.10.6",
     "ioredis": "^5.4.2",
-    "nodemailer": "10.0.13",
+    "nodemailer": "^10.6.11",
     "prisma": "7.10.1"
   },
   "devDependencies": {

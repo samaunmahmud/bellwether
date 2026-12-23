@@ -3,7 +3,6 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { RequireAuth } from '../src/components/RequireAuth';
 import { ME_QUERY } from '../src/graphql/auth';
-import { routerFuture } from '../src/routerFuture';
 
 function LoginStub() {
   const location = useLocation();
@@ -16,7 +15,7 @@ function renderAt(me: { id: string; email: string } | null) {
   ];
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={['/farms']} future={routerFuture}>
+      <MemoryRouter initialEntries={['/farms']}>
         <Routes>
           <Route path="/login" element={<LoginStub />} />
           <Route

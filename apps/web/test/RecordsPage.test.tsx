@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { TREATMENTS_QUERY } from '../src/graphql/records';
 import { RecordsPage } from '../src/pages/RecordsPage';
-import { routerFuture } from '../src/routerFuture';
 
 const row = {
   __typename: 'Treatment',
@@ -28,10 +27,7 @@ const variables = { farmId: 'farm1', from: '2026-06-01', to: '2026-06-30' };
 function renderWith(mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter
-        initialEntries={['/farms/farm1/records?from=2026-06-01&to=2026-06-30']}
-        future={routerFuture}
-      >
+      <MemoryRouter initialEntries={['/farms/farm1/records?from=2026-06-01&to=2026-06-30']}>
         <Routes>
           <Route path="/farms/:id/records" element={<RecordsPage />} />
         </Routes>

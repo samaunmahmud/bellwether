@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { LOG_IN, ME_QUERY, SIGN_UP, START_DEMO } from '../src/graphql/auth';
 import { AuthPage } from '../src/pages/AuthPage';
-import { routerFuture } from '../src/routerFuture';
 
 const user = { __typename: 'User', id: 'u1', email: 'ann@example.com' };
 const credentials = { email: 'ann@example.com', password: 'correct horse battery' };
@@ -12,7 +11,7 @@ const credentials = { email: 'ann@example.com', password: 'correct horse battery
 function renderAt(url: string, mocks: MockedResponse[]) {
   return render(
     <MockedProvider mocks={mocks}>
-      <MemoryRouter initialEntries={[url]} future={routerFuture}>
+      <MemoryRouter initialEntries={[url]}>
         <Routes>
           <Route path="/login" element={<AuthPage mode="login" />} />
           <Route path="/signup" element={<AuthPage mode="signup" />} />

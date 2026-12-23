@@ -3,7 +3,6 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ANIMALS_QUERY } from '../src/graphql/queries';
 import { AnimalsPage } from '../src/pages/AnimalsPage';
-import { routerFuture } from '../src/routerFuture';
 
 const log = (id: string, type: string, nextDueDate: string | null) => ({
   __typename: 'LogEntry',
@@ -38,7 +37,7 @@ describe('AnimalsPage (v3.2)', () => {
   it('shows each pet as a card with what’s overdue and what’s next, in words', async () => {
     render(
       <MockedProvider mocks={[animals]}>
-        <MemoryRouter future={routerFuture}>
+        <MemoryRouter>
           <AnimalsPage />
         </MemoryRouter>
       </MockedProvider>,

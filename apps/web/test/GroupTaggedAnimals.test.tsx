@@ -3,7 +3,6 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { GroupTaggedAnimals } from '../src/components/GroupTaggedAnimals';
 import { GROUP_TAGGED_QUERY } from '../src/graphql/keeping';
-import { routerFuture } from '../src/routerFuture';
 
 const mock = (taggedAnimals: unknown[]) => ({
   request: { query: GROUP_TAGGED_QUERY, variables: { id: 'g1' } },
@@ -13,7 +12,7 @@ const mock = (taggedAnimals: unknown[]) => ({
 const renderWith = (taggedAnimals: unknown[]) =>
   render(
     <MockedProvider mocks={[mock(taggedAnimals)]}>
-      <MemoryRouter future={routerFuture}>
+      <MemoryRouter>
         <GroupTaggedAnimals groupId="g1" farmId="f1" />
       </MemoryRouter>
     </MockedProvider>,

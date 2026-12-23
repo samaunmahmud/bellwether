@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { RiskHeatmap } from '../src/components/RiskHeatmap';
-import { routerFuture } from '../src/routerFuture';
 
 const groups = [
   {
@@ -26,7 +25,7 @@ const groups = [
 describe('RiskHeatmap (v3)', () => {
   it('shows each level as a letter, not colour alone, and explains a day on tap', async () => {
     render(
-      <MemoryRouter future={routerFuture}>
+      <MemoryRouter>
         <RiskHeatmap groups={groups} />
       </MemoryRouter>,
     );
@@ -40,7 +39,7 @@ describe('RiskHeatmap (v3)', () => {
 
   it('says when there are no groups', () => {
     render(
-      <MemoryRouter future={routerFuture}>
+      <MemoryRouter>
         <RiskHeatmap groups={[]} />
       </MemoryRouter>,
     );
