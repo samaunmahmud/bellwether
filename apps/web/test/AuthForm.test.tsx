@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AuthForm, passwordStrength } from '../src/components/AuthForm';
+import { AuthForm } from '../src/components/AuthForm';
+import { passwordStrength } from '../src/components/PasswordField';
 
 async function fillIn(email: string, password: string) {
   await userEvent.type(screen.getByLabelText('Email'), email);

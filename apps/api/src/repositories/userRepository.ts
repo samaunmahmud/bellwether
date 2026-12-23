@@ -12,6 +12,9 @@ export interface NewSession {
   expiresAt: Date;
 }
 
+/** The same shape as a session: the hash of a secret token, whose it is, and when it ends. */
+export type NewPasswordReset = NewSession;
+
 /** Storage for users and their sessions (FR-8.1). */
 export interface UserRepository {
   /** Returns null if the email is already registered. Emails arrive normalised. */
@@ -22,11 +25,24 @@ export interface UserRepository {
   createSession(session: NewSession): Promise<void>;
   findSession(tokenHash: string): Promise<{ userId: string; expiresAt: Date } | null>;
   deleteSession(tokenHash: string): Promise<void>;
+
+  /** Replaces any earlier reset for the user, so only the newest link works. */
+  createPasswordReset(reset: NewPasswordReset): Promise<void>;
+  /**
+   * Uses up a reset: sets the new password and ends all the user's sessions, together.
+   * Returns null, changing nothing, if the token is unknown, used or expired.
+   */
+  usePasswordReset(input: {
+    tokenHash: string;
+    passwordHash: string;
+    now: Date;
+  }): Promise<User | null>;
 }
 
 export class InMemoryUserRepository implements UserRepository {
   private users = new Map<string, User & { passwordHash: string }>();
   private sessions = new Map<string, { userId: string; expiresAt: Date }>();
+  private resets = new Map<string, NewPasswordReset>(); // by user id
 
   constructor(private newId: () => string = randomUUID) {}
 
@@ -60,5 +76,20 @@ export class InMemoryUserRepository implements UserRepository {
 
   async deleteSession(tokenHash: string) {
     this.sessions.delete(tokenHash);
+  }
+
+  async createPasswordReset(reset: NewPasswordReset) {
+    this.resets.set(reset.userId, { ...reset });
+  }
+
+  async usePasswordReset(input: { tokenHash: string; passwordHash: string; now: Date }) {
+    const reset = [...this.resets.values()].find((r) => r.tokenHash === input.tokenHash);
+    const user = reset && this.users.get(reset.userId);
+    if (!reset || !user || reset.expiresAt <= input.now) return null;
+    this.resets.delete(user.id);
+    user.passwordHash = input.passwordHash;
+    for (const [hash, session] of this.sessions)
+      if (session.userId === user.id) this.sessions.delete(hash);
+    return { id: user.id, email: user.email };
   }
 }

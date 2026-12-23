@@ -8,7 +8,8 @@ export type AppErrorCode =
   | 'BAD_INPUT'
   | 'UNAUTHENTICATED'
   | 'FORBIDDEN'
-  | 'BAD_CREDENTIALS';
+  | 'BAD_CREDENTIALS'
+  | 'TOO_MANY_ATTEMPTS';
 
 /**
  * Errors safe to show to the user. Yoga exposes GraphQL errors and masks everything else.

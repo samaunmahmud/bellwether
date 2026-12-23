@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import type { AppDeps } from './app';
+import { createRedisCounter } from './auth/counter';
 import { createRedisCache, MemoryCache } from './cache/cache';
 import { createPostcodesIoClient } from './clients/postcodesClient';
 import { createOpenMeteoClient } from './clients/weatherClient';
@@ -66,6 +67,8 @@ export function buildRuntime() {
     appUrl: config.appUrl,
     secureCookies: config.secureCookies,
     demoAccounts: config.demoAccounts,
+    counter: config.redisUrl ? createRedisCounter(config.redisUrl) : undefined,
+    trustedProxies: config.trustedProxies,
   };
 
   return { config, logger, deps };

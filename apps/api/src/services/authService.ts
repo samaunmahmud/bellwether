@@ -25,13 +25,23 @@ export interface SignedIn {
   token: string;
 }
 
-const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
+/** Session and reset tokens are stored only as this. */
+export const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
 
 function normaliseEmail(raw: string): string {
   const email = raw.trim().toLowerCase();
   if (email.length > MAX_EMAIL_LENGTH || !EMAIL_SHAPE.test(email))
     throw appError('BAD_INPUT', 'Enter a valid email address');
   return email;
+}
+
+/** A11 */
+export function checkPassword(password: string): void {
+  if (password.length < MIN_PASSWORD_LENGTH || password.length > MAX_PASSWORD_LENGTH)
+    throw appError(
+      'BAD_INPUT',
+      `Password must be ${MIN_PASSWORD_LENGTH} to ${MAX_PASSWORD_LENGTH} characters`,
+    );
 }
 
 export function createAuthService(deps: AuthDeps) {
@@ -53,11 +63,7 @@ export function createAuthService(deps: AuthDeps) {
     /** FR-8.1 */
     async signUp(rawEmail: string, password: string): Promise<SignedIn> {
       const email = normaliseEmail(rawEmail);
-      if (password.length < MIN_PASSWORD_LENGTH || password.length > MAX_PASSWORD_LENGTH)
-        throw appError(
-          'BAD_INPUT',
-          `Password must be ${MIN_PASSWORD_LENGTH} to ${MAX_PASSWORD_LENGTH} characters`,
-        );
+      checkPassword(password);
 
       const user = await deps.users.createUser({
         email,

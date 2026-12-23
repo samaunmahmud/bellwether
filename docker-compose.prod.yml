@@ -35,6 +35,7 @@ services:
       REDIS_URL: redis://redis:6379
       SMTP_URL: smtp://mailpit:1025
       APP_URL: http://localhost:8088
+      TRUSTED_PROXIES: 1 # the web container's nginx
     depends_on:
       postgres:
         condition: service_healthy

@@ -7,7 +7,7 @@ Bellwether runs as two containers plus Postgres:
 | `web`     | `apps/web/Dockerfile` | 8080       | nginx serving the React app and forwarding `/graphql` to the API (same origin, so the session cookie works without CORS) |
 | `api`     | `apps/api/Dockerfile` | 4000       | GraphQL API and the daily briefing job. Applies database migrations on start. Health check: `GET /health`                |
 
-Redis is optional (the API falls back to an in-memory cache). Email needs any SMTP server.
+Redis is optional (the API falls back to an in-memory cache). Email (briefings and password resets) needs any SMTP server.
 
 ## Try the production build locally
 
@@ -18,16 +18,17 @@ docker compose -f docker-compose.prod.yml up --build
 
 ## Environment variables (API)
 
-| Variable               | Required  | Example                                                       | Purpose                                             |
-| ---------------------- | --------- | ------------------------------------------------------------- | --------------------------------------------------- |
-| `DATABASE_URL`         | yes       | `postgresql://user:pass@host:5432/bellwether?sslmode=require` | Postgres                                            |
-| `NODE_ENV`             | yes       | `production`                                                  | Turns on `Secure` session cookies                   |
-| `APP_URL`              | yes       | `https://bellwether.example.com`                              | Links in emails                                     |
-| `SMTP_URL`             | for email | `smtps://user:pass@smtp.example.com:465`                      | Daily briefing email. Unset: emails are only logged |
-| `EMAIL_FROM`           | for email | `Bellwether <briefing@example.com>`                           | Sender                                              |
-| `REDIS_URL`            | no        | `rediss://:pass@host:6380`                                    | Cache for postcodes and weather                     |
-| `BRIEFING_JOB_MINUTES` | no        | `5`                                                           | How often the briefing job runs; `0` turns it off   |
-| `LOG_LEVEL`            | no        | `info`                                                        | `debug` shows cache hits and misses                 |
+| Variable               | Required       | Example                                                       | Purpose                                                                                                             |
+| ---------------------- | -------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`         | yes            | `postgresql://user:pass@host:5432/bellwether?sslmode=require` | Postgres                                                                                                            |
+| `NODE_ENV`             | yes            | `production`                                                  | Turns on `Secure` session cookies                                                                                   |
+| `APP_URL`              | yes            | `https://bellwether.example.com`                              | Links in emails                                                                                                     |
+| `SMTP_URL`             | for email      | `smtps://user:pass@smtp.example.com:465`                      | Daily briefing and password reset emails. Unset: emails are only logged                                             |
+| `EMAIL_FROM`           | for email      | `Bellwether <briefing@example.com>`                           | Sender                                                                                                              |
+| `REDIS_URL`            | no             | `rediss://:pass@host:6380`                                    | Cache for postcodes and weather                                                                                     |
+| `TRUSTED_PROXIES`      | behind a proxy | `1`                                                           | How many of your own proxies are in front of the API. With `0` behind a proxy, all visitors share one sign-in limit |
+| `BRIEFING_JOB_MINUTES` | no             | `5`                                                           | How often the briefing job runs; `0` turns it off                                                                   |
+| `LOG_LEVEL`            | no             | `info`                                                        | `debug` shows cache hits and misses                                                                                 |
 
 The web container needs only `API_URL`, the API's internal address (e.g. `http://bellwether-api`).
 

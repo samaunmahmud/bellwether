@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/samaunmahmud/bellwether/actions/workflows/ci.yml"><img src="https://github.com/samaunmahmud/bellwether/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/tests-1%2C134_passing-2d6a4f?style=flat-square" alt="1,134 tests passing" />
+  <img src="https://img.shields.io/badge/tests-1%2C220_passing-2d6a4f?style=flat-square" alt="1,220 tests passing" />
   <img src="https://img.shields.io/badge/risk_engine_coverage-100%25-2d6a4f?style=flat-square" alt="Risk engine coverage 100%" />
   <img src="https://img.shields.io/badge/status-working_prototype-b5651d?style=flat-square" alt="Status: working prototype" />
 </p>
@@ -44,7 +44,7 @@
 - **What it is:** a web app (installable on a phone) for UK livestock farmers and pet owners. Enter a postcode, or set up your farm, and see the next 14 days as **Low / Medium / High risk per animal group, per day, with the reason in words**.
 - **Who it's for:** sheep and cattle farmers, the people who work with them, their vets and advisers, and dog and cat owners.
 - **What makes it different:** the risk engine is **deterministic and explainable**. No machine learning, no black box: every level comes from a named rule with a named threshold, and the reason says which weather caused it ("Peak THI 74 around 3pm: heat stress likely"). It is honest about what it doesn't know.
-- **What it's built from:** a pure TypeScript risk engine with **100% test coverage**, a GraphQL API on Node with Postgres (Prisma) and Redis, a React front end, and **1,134 automated tests** run by GitHub Actions on every push, including a contract suite against a real Postgres.
+- **What it's built from:** a pure TypeScript risk engine with **100% test coverage**, a GraphQL API on Node with Postgres (Prisma) and Redis, a React front end, and **1,220 automated tests** run by GitHub Actions on every push, including a contract suite against a real Postgres.
 
 ## Contents
 
@@ -102,12 +102,12 @@ Many of the costliest problems on a livestock farm are driven by the weather, an
 |                      |                                                                                                                                                         |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Risk modules**     | **7 modules**: tick activity, dog heatstroke, cattle heat stress (THI), sheep blowfly strike, newborn lamb chill, liver fluke season, nematodirus hatch |
-| **Tests**            | **1,134 passing**: 154 risk engine, 689 API (including 84 repository contract tests run against real Postgres), 291 frontend                            |
+| **Tests**            | **1,220 passing**: 188 risk engine, 735 API (including 88 repository contract tests run against real Postgres), 297 frontend                            |
 | **Coverage**         | risk engine **100%** of statements, branches, functions and lines (CI fails below 95%)                                                                  |
 | **Forecast**         | **14 days**, daily and hourly, per livestock group, at the most precise location known (map pin, then field postcode, then farm postcode)               |
 | **Caching**          | postcode lookups kept **30 days**, weather **1 hour**, keyed on rounded coordinates; the app keeps working if Redis is down                             |
-| **Code**             | about **850 lines** of risk engine, **10,200** of API and **13,300** of React (TypeScript, strict mode); 16 database migrations                         |
-| **Decisions**        | **103 recorded decisions** with the reason for each, in [docs/decisions.md](docs/decisions.md)                                                          |
+| **Code**             | about **1,000 lines** of risk engine, **10,700** of API and **13,500** of React (TypeScript, strict mode); 17 database migrations                       |
+| **Decisions**        | **108 recorded decisions** with the reason for each, in [docs/decisions.md](docs/decisions.md)                                                          |
 | **Machine learning** | **None**, by design. Every result can be traced to a rule and a number.                                                                                 |
 
 ---
@@ -432,6 +432,8 @@ interface RiskModule {
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 🔑 **Passwords done properly**        | Hashed with **scrypt** and a random salt per user; never stored or logged. Login failures never reveal whether the email or the password was wrong.                                                         |
 | 🍪 **Revocable sessions**             | A random 256-bit token in an **httpOnly, SameSite=Lax** cookie (Secure in production). The database stores only its SHA-256 hash, and logging out deletes it.                                               |
+| 🚦 **Limits on guessing**             | Five wrong passwords pause log-in to that account from that address for 15 minutes, with wider limits per address and per account. Counted in Redis, and in memory if Redis is down.                        |
+| ✉️ **Safe password reset**            | A single-use emailed link that lasts an hour. Only its hash is stored, asking never reveals who has an account, and a reset logs out every device.                                                          |
 | 🧑‍🤝‍🧑 **Farm-scoped by default**         | Every query and mutation that touches user data checks membership and role (Owner, Worker, Viewer). Someone else's farm simply comes back as "not found".                                                   |
 | 🧪 **A test that can't be forgotten** | A second user tries **every operation in the GraphQL schema** against the first user's farm, field, group, pet and log, and checks nothing changed. Adding an operation without covering it fails the test. |
 | 📄 **Safe uploads**                   | Only PDF, JPEG, PNG and WebP up to 5 MB, with the type read from the file's **first bytes**; file names stripped of paths and control characters. Documents are never cached for offline use.               |
@@ -526,7 +528,7 @@ Then open http://localhost:5173 and click **Explore a demo account**. Briefing a
 
 #### Environment
 
-All configuration is in environment variables; see [.env.example](.env.example): `DATABASE_URL`, `REDIS_URL`, `TEST_DATABASE_URL`, the postcode and weather API base URLs, `SMTP_URL`, `APP_URL`, `BRIEFING_JOB_MINUTES`, `DEMO_ACCOUNTS` and `LOG_LEVEL` (`debug` logs cache hits and misses). The external APIs are free and need no keys.
+All configuration is in environment variables; see [.env.example](.env.example): `DATABASE_URL`, `REDIS_URL`, `TEST_DATABASE_URL`, the postcode and weather API base URLs, `SMTP_URL`, `APP_URL`, `BRIEFING_JOB_MINUTES`, `DEMO_ACCOUNTS`, `TRUSTED_PROXIES` (how many of your own proxies are in front of the API) and `LOG_LEVEL` (`debug` logs cache hits and misses). The external APIs are free and need no keys.
 
 #### Production images
 
@@ -541,8 +543,8 @@ All configuration is in environment variables; see [.env.example](.env.example):
 GitHub Actions runs lint, format check, typecheck, all tests with coverage (against a Postgres service container) and the production build on every push and pull request, then builds both Docker images.
 
 ```bash
-npm test                                  # 1,134 tests (Postgres contract tests run when TEST_DATABASE_URL is set)
-npm run test:coverage -w @bellwether/risk-engine   # 154 tests, 100% coverage
+npm test                                  # 1,220 tests (Postgres contract tests run when TEST_DATABASE_URL is set)
+npm run test:coverage -w @bellwether/risk-engine   # 188 tests, 100% coverage
 ```
 
 - **Risk engine (154):** written test-first. Boundary tests just below, on and just above every threshold; hand-worked THI, chill and fluke values; a contract test that runs every registered module over a grid of weather and checks each result has a valid level, a 0–100 score and a non-empty reason; registry tests for unique ids.
@@ -571,12 +573,12 @@ bellwether/
 │   │   │   ├── repositories/ Postgres (Prisma) and in-memory, one contract
 │   │   │   ├── auth/         scrypt passwords, hashed session tokens
 │   │   │   ├── jobs/         daily briefing, pet reminders
-│   │   │   └── email/        briefing and reminder emails
-│   │   ├── prisma/           schema and 16 migrations
+│   │   │   └── email/        briefing, reminder and password reset emails
+│   │   ├── prisma/           schema and 17 migrations
 │   │   └── test/
 │   └── web/                  React front end (Vite, Apollo Client)
 │       ├── src/
-│       │   ├── pages/        25 pages: forecast, dashboard, briefing, map, register, medicines, pets…
+│       │   ├── pages/        27 pages: forecast, dashboard, briefing, map, register, medicines, pets…
 │       │   ├── components/   risk cards, charts, heatmap, command palette, app shell…
 │       │   └── assets/       farm photography and brand
 │       └── test/
@@ -593,7 +595,7 @@ bellwether/
 - **Daily averages hide peaks.** Heat stress uses hourly data; the other modules use daily values.
 - **Lamb chill uses 10 m wind,** while the index was developed with wind nearer the ground, so it will tend to overstate chill.
 - **Not live yet.** The containers and deploy guide are ready, but there is no hosted demo; run it locally in a few minutes.
-- **Some sign-in hardening is deferred:** login rate limiting, email verification and password reset are listed in the decisions log for before a real launch.
+- **Email addresses are not verified** at sign-up; this is listed in the decisions log for before a real launch.
 
 ## What's next
 

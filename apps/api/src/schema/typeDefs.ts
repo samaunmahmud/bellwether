@@ -1013,6 +1013,10 @@ export const typeDefs = /* GraphQL */ `
     signUp(email: String!, password: String!): User!
     "Signs in (sets the session cookie)."
     logIn(email: String!, password: String!): User!
+    "Emails a link for choosing a new password. Always true, so it never says who has an account."
+    requestPasswordReset(email: String!): Boolean!
+    "Sets a new password with the token from the email, and logs the account out everywhere."
+    resetPassword(token: String!, password: String!): Boolean!
     "Ends the session and clears the cookie."
     logOut: Boolean!
     recordTreatment(input: RecordTreatmentInput!): Treatment!
