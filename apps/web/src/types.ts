@@ -291,7 +291,40 @@ export interface HeatmapRisk {
 export interface HeatmapGroup {
   id: string;
   name: string;
-  forecast: { risks: HeatmapRisk[] };
+  forecast: { risks: HeatmapRisk[]; vaccination?: VaccinationLeadTime | null };
+}
+
+/**
+ * Whether there is still time to vaccinate before the bluetongue risk arrives. A risk level is no
+ * use on its own when the course that answers it takes up to seven weeks to work.
+ */
+export interface VaccinationLeadTime {
+  species: string;
+  /** The first day the forecast reaches riskLevel, or null if it never does. */
+  riskArrives: string | null;
+  riskLevel: string;
+  courses: VaccineCourseTiming[];
+  anyInTime: boolean;
+  summary: string;
+}
+
+export interface VaccineCourseTiming {
+  vaccine: {
+    id: string;
+    name: string;
+    doses: number;
+    daysBetweenDoses: number;
+    onsetDays: number;
+    /** False when the datasheet says the onset of immunity is not established for this species. */
+    onsetEstablished: boolean;
+    totalDays: number;
+  };
+  verdict: 'NO_RISK_FORECAST' | 'TIME_TO_START' | 'START_TODAY' | 'TOO_LATE';
+  startBy: string | null;
+  daysSpare: number | null;
+  secondDoseOn: string | null;
+  protectedFrom: string;
+  advice: string;
 }
 
 export type RegisterEventKind =

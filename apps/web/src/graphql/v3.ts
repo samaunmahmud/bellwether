@@ -94,6 +94,29 @@ export const OUTLOOK_QUERY = gql`
           risks {
             ...HeatmapRisk
           }
+          vaccination {
+            riskArrives
+            riskLevel
+            anyInTime
+            summary
+            courses {
+              verdict
+              startBy
+              daysSpare
+              secondDoseOn
+              protectedFrom
+              advice
+              vaccine {
+                id
+                name
+                doses
+                daysBetweenDoses
+                onsetDays
+                onsetEstablished
+                totalDays
+              }
+            }
+          }
         }
       }
     }

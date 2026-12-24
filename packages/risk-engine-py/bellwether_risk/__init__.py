@@ -30,6 +30,7 @@ from .nematodirus import (
 )
 from .sheep_blowfly import assess_sheep_blowfly
 from .tick import assess_tick
+from .vaccination import COURSES, CourseTiming, LeadTime, VaccineCourse, vaccination_lead_time
 from .types import DailyRisk, DailyWeather, DateRange, GroupContext, RiskLevel
 
 __all__ = [
@@ -41,6 +42,11 @@ __all__ = [
     "LEVEL_SCORE",
     "raise_level",
     "add_days",
+    "COURSES",
+    "CourseTiming",
+    "LeadTime",
+    "VaccineCourse",
+    "vaccination_lead_time",
     "days_between",
     "assess_tick",
     "assess_dog_heatstroke",

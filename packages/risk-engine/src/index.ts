@@ -14,4 +14,12 @@ export { liverFlukeRisk } from './risks/liverFlukeRisk';
 export { nematodirusRisk } from './risks/nematodirusRisk';
 export { bluetongueRisk } from './risks/bluetongueRisk';
 export { addDays, daysBetween } from './dates';
+export { vaccinationLeadTime, COURSES } from './vaccinationLeadTime';
+export type {
+  VaccineId,
+  VaccineCourse,
+  CourseTiming,
+  LeadTime,
+  Verdict,
+} from './vaccinationLeadTime';
 export { suggestedChecks } from './checks';
