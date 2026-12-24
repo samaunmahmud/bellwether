@@ -33,7 +33,7 @@
 </p>
 
 > [!IMPORTANT]
-> **An awareness tool, not veterinary advice.** Every risk comes from simple, published-style weather rules, not from examining an animal. The thresholds are starting heuristics, each marked `TODO(verify source)` in the code and [listed below](#thresholds-still-to-verify). Bellwether never names products, drugs or doses, and every forecast page says: _"Speak to your vet."_ All farms, people and records in the screenshots are fictional.
+> **An awareness tool, not veterinary advice.** Every risk comes from simple weather rules, not from examining an animal. Each threshold says where it came from: published guidance, our own judgement, or still to be checked — [every one of them is listed](docs/thresholds.md), and the ones we have not verified still say so in the code. Bellwether never names products, drugs or doses, and every forecast page says: _"Speak to your vet."_ All farms, people and records in the screenshots are fictional.
 
 <p align="center"><b><i>Flystrike, heat stress and chilled lambs all follow the weather, and the weather is forecast days ahead.<br>Bellwether exists so a farmer sees the risky days coming, for each group in each field, while there is still time to act.</i></b></p>
 
@@ -390,7 +390,7 @@ interface RiskModule {
 | **Sheep blowfly strike** | Sheep            | Mean < 9°C → Low · mean ≥ 15°C and humidity ≥ 70% → High · else Medium · ≥ 2 mm rain the day before raises one step · unshorn, or shorn more than 42 days before, raises one step                                                                                            |
 | **Newborn lamb chill**   | Sheep at lambing | Chill index C = (11.7 + 3.1√v)(40 − T) + 481 + 418(1 − e^(−0.04R)) kJ/m²/h · < 1000 Low · 1000–1100 Medium · ≥ 1100 High · only from lambing start to 3 days after it ends                                                                                                   |
 | **Liver fluke season**   | Sheep, cattle    | Ollerenshaw index: for each month May–Oct, Mt = n(R − P + 5), capped, summed over the season · < 300 Low · 300–400 Medium · > 400 High · refreshed weekly from past weather                                                                                                  |
-| **Nematodirus hatch**    | Lambs at grass   | 6 cm soil temperature (air if missing), March–June only · < 8°C Low · 8–10°C Medium · ≥ 10°C High (mass hatch likely) · stays High for 14 days after a hatch in the forecast                                                                                                 |
+| **Nematodirus hatch**    | Lambs at grass   | 6 cm soil temperature (air if missing), March–June only · < 8°C Low · 8–10°C Medium · 10–17°C High (mass hatch likely) · above 17°C Medium, too warm to hatch together · stays High for 14 days after a hatch in the forecast                                                |
 | **Bluetongue**           | Sheep, cattle    | Virus development in the midge at 0.019 per degree-day above 12°C, averaged over 28 days → days the virus needs · ≤ 14 High · ≤ 28 Medium · else Low · after a warm spell, Medium for up to 90 days while infected midges may still be biting · below 4°C they aren't flying |
 
 `calculateTHI`, the chill index and the Ollerenshaw sum are exported as their own functions and tested against hand-worked values.
@@ -403,31 +403,20 @@ interface RiskModule {
 - **Some risks are deliberately not modelled.** Fleas live indoors with central heating all year, so weather is a poor predictor; Bellwether doesn't pretend otherwise.
 - **No product or dose advice, enforced by a test.** Suggested checks are general husbandry ("Check the flock daily for signs of strike", "Speak to your vet or adviser about flystrike prevention"), and a test fails if any of them mentions mg, ml/kg or a dose.
 
-### Thresholds still to verify
+### Where the numbers come from
 
-| Module             | Constant                                            | Value                         | Notes                                                                                                |
-| ------------------ | --------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Tick               | `TICK_COLD_MEAN_C`                                  | 5 °C                          | Below this mean, Low                                                                                 |
-| Tick               | `TICK_ACTIVE_MEAN_C` / `TICK_HUMID_PCT`             | 7 °C / 80 %                   | At or above both, High                                                                               |
-| Tick               | `TICK_HOT_MAX_C` / `TICK_DRY_PCT`                   | 28 °C / 60 %                  | Hot and dry, Low                                                                                     |
-| Dog heatstroke     | `HEATSTROKE_MEDIUM_MAX_C` / `HEATSTROKE_HIGH_MAX_C` | 20 °C / 25 °C                 | Daily max                                                                                            |
-| Cattle heat stress | `THI_MEDIUM` / `THI_HIGH`                           | 68 / 72                       | Dairy cattle are often given lower bands                                                             |
-| Sheep blowfly      | `BLOWFLY_COLD_MEAN_C`                               | 9 °C                          | Below this mean, Low                                                                                 |
-| Sheep blowfly      | `BLOWFLY_WARM_MEAN_C` / `BLOWFLY_HUMID_PCT`         | 15 °C / 70 %                  | At or above both, High                                                                               |
-| Sheep blowfly      | `BLOWFLY_RAIN_MM`                                   | 2 mm                          | Previous day's rain raises one step                                                                  |
-| Sheep blowfly      | `BLOWFLY_FLEECE_DAYS`                               | 42 days                       | Fleece regrowth after shearing (~6 weeks)                                                            |
-| Lamb chill         | Formula coefficients                                | 11.7, 3.1, 40, 481, 418, 0.04 | From secondary sources (Nixon-Smith 1972; Donnelly 1984); originals not checked                      |
-| Lamb chill         | `CHILL_MEDIUM` / `CHILL_HIGH`                       | 1000 / 1100 kJ/m²/h           | Band edges                                                                                           |
-| Lamb chill         | `NEWBORN_DAYS`                                      | 3 days                        | How long after the last lambing date lambs count as newborn                                          |
-| Liver fluke        | Formula `n(R − P + 5)` in inches                    | —                             | From secondary sources, not the 1959 paper (Ollerenshaw & Rowlands)                                  |
-| Liver fluke        | `FLUKE_RAIN_DAY_MM`                                 | 0.2 mm                        | Rain-day threshold (Met Éireann's; others use 1 mm)                                                  |
-| Liver fluke        | `FLUKE_MONTH_CAP` / `FLUKE_SHOULDER_MONTH_CAP`      | 100 / 50                      | Monthly cap; May and October halved                                                                  |
-| Liver fluke        | `FLUKE_MEDIUM` / `FLUKE_HIGH`                       | 300 / 400                     | Season-total bands                                                                                   |
-| Nematodirus        | `NEMATODIRUS_WARMING_C` / `NEMATODIRUS_HATCH_C`     | 8 / 10 °C                     | Soil temperature bands; ~10 °C is the commonly quoted mass-hatch trigger                             |
-| Nematodirus        | `HATCH_CARRY_OVER_DAYS`, season months              | 14 days, March–June           | How long larvae count as on pasture after a hatch; the usual spring window                           |
-| Bluetongue         | `BTV_MIN_C` / `BTV_RATE_PER_DEGREE_DAY`             | 12 °C / 0.019                 | Middle of Carpenter et al. 2011 (11–13 °C, 0.017–0.021 per degree-day); Pirbright also quotes ~12 °C |
-| Bluetongue         | `BTV_WINDOW_DAYS` / `BTV_HIGH_DAYS`                 | 28 / 14 days                  | Days of weather averaged, and the band edges, both ours                                              |
-| Bluetongue         | `BTV_CARRY_OVER_DAYS` / `MIDGE_ACTIVE_C`            | 90 days / 4 °C                | From Pirbright's "into January" warning and a vet quoted by Farmers Weekly                           |
+Every threshold in the engine is listed in **[docs/thresholds.md](docs/thresholds.md)** with its source. The short version:
+
+| Module             | Verified against published guidance                                          | Still ours, or still to check                                      |
+| ------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Cattle heat stress | THI formula; 68 mild, 72 moderate (Cornell; NADIS for UK herds)              | the 55–85 range the chart score is drawn over                      |
+| Sheep blowfly      | 9 °C emergence of overwintered pupae, 15 °C maggot development (Elanco)      | 70 % humidity, 2 mm rain, 42 fleece days (Wall 2002; MacLeod 1943) |
+| Tick               | 7 °C questing threshold, 80 % humidity (Perret 2000; Randolph & Šumilo 2007) | 5 °C warning band, and the hot-and-dry pair                        |
+| Nematodirus        | hatch between 10 °C and 17 °C (SCOPS; AHDB)                                  | 8 °C warning band, 14-day carry-over, March–June season            |
+| Bluetongue         | 12 °C and 0.019 per degree-day (Carpenter et al. 2011; Pirbright)            | the 28/14-day windows and the 90-day carry-over                    |
+| Lamb chill         | —                                                                            | the whole formula: read from secondary sources, not the originals  |
+| Liver fluke        | —                                                                            | the Ollerenshaw index, likewise, and its bands                     |
+| Dog heatstroke     | —                                                                            | 20 °C and 25 °C: UK guidance is written as advice, not as bands    |
 
 ---
 
@@ -594,7 +583,7 @@ bellwether/
 
 ## Limitations
 
-- **Heuristic thresholds.** Every number in the engine is a starting heuristic until checked against UK veterinary and farming guidance (see [the list](#thresholds-still-to-verify)).
+- **Thresholds, not diagnoses.** Half the engine's numbers now come from published guidance and say so; the rest are our own judgement or still to be checked, and [the list](docs/thresholds.md) says which is which. A figure that is right on average can still be wrong for a particular farm, breed or field.
 - **Weather, not animals.** Risk comes from the forecast only. Breed, age, body condition, local habitat and what's been done on the farm are not modelled, and housing is noted rather than modelled.
 - **Forecast accuracy falls after about a week.** Days 8–14 are a guide, not a plan.
 - **Daily averages hide peaks.** Heat stress uses hourly data; the other modules use daily values.
@@ -606,7 +595,7 @@ bellwether/
 ## What's next
 
 1. **A hosted demo** on Azure Container Apps (or a free tier), with real email.
-2. **Verify and cite every threshold** against UK veterinary and farming guidance, and replace each `TODO(verify source)` with a reference.
+2. **Finish verifying the thresholds.** Cattle heat stress, blowfly, tick, nematodirus and bluetongue now cite their sources in [docs/thresholds.md](docs/thresholds.md); lamb chill and liver fluke still implement formulas read from secondary sources, and the dog heatstroke bands are ours.
 3. **More risk modules,** for example coccidiosis, each one file plus tests (nematodirus and bluetongue were added this way).
 4. **A vet or adviser view** of risk across the farms they look after.
 5. **Optional plain-English weekly summary** written by a language model, with the rule-based score kept as the source of truth.

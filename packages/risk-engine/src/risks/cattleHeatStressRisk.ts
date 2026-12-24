@@ -9,8 +9,10 @@ import type {
   SuggestedChecks,
 } from '../types';
 
-// Band thresholds vary in the literature (dairy cattle are often given lower ones).
-// heuristic TODO(verify source): confirm which THI bands to use and cite them in the README.
+// The bands most of the dairy literature uses: below 68 no obvious stress, 68-71 mild, 72 and
+// above moderate (Cornell Dairy Environmental Systems, "Environmental stress in dairy cattle",
+// which notes that 72 was the older figure and is now read as when the effects become
+// noticeable rather than when they begin). NADIS gives the same 68-72 range for UK herds.
 export const THI_MEDIUM = 68;
 export const THI_HIGH = 72;
 
@@ -21,7 +23,7 @@ const THI_SCORE_MAX = 85;
 const HOUSED_NOTE = ' (housed: shed conditions may differ from outdoor weather)';
 
 /**
- * Temperature-Humidity Index.
+ * Temperature-Humidity Index, in the form the dairy literature uses for cattle:
  * THI = (1.8T + 32) - (0.55 - 0.0055RH)(1.8T - 26), with T in °C and RH in %.
  */
 export function calculateTHI(tempC: number, humidityPct: number): number {
