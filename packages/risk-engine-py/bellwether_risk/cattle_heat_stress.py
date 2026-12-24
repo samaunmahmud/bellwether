@@ -1,8 +1,8 @@
 from .levels import clamp_score, to_fixed
 from .types import DailyRisk, DailyWeather, RiskLevel
 
-# Band thresholds vary in the literature (dairy cattle are often given lower ones).
-# heuristic TODO(verify source): confirm which THI bands to use and cite them in the README.
+# The bands most of the dairy literature uses: below 68 no obvious stress, 68-71 mild, 72 and
+# above moderate (Cornell Dairy Environmental Systems; NADIS gives the same range for UK herds).
 THI_MEDIUM = 68
 THI_HIGH = 72
 

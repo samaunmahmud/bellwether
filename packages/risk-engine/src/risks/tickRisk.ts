@@ -10,12 +10,17 @@ import type {
 
 // Heuristic thresholds. Ticks are most active in mild, humid conditions and
 // quieter when cold, or when hot and dry.
-// heuristic TODO(verify source): check these against UK veterinary / parasitology guidance.
-export const TICK_COLD_MEAN_C = 5;
-export const TICK_ACTIVE_MEAN_C = 7;
-export const TICK_HUMID_PCT = 80;
-export const TICK_HOT_MAX_C = 28;
-export const TICK_DRY_PCT = 60;
+// Ixodes ricinus, the UK sheep tick. The questing threshold of about 7 °C is the one the
+// field studies converge on (Perret et al. 2000, confirmed by Randolph & Šumilo 2007), and
+// questing needs a damp mat: relative humidity at or above about 80% keeps a tick from drying
+// out, below that it climbs down (Medlock et al.; Gilbert). The cold figure below is ours, a
+// band for "not yet questing but close". The hot and dry pair is ours as well: ticks stop
+// questing when the air dries, but the exact figures are a judgement.
+export const TICK_COLD_MEAN_C = 5; // ours
+export const TICK_ACTIVE_MEAN_C = 7; // Perret et al. 2000; Randolph & Šumilo 2007
+export const TICK_HUMID_PCT = 80; // the critical humidity for questing
+export const TICK_HOT_MAX_C = 28; // ours, heuristic TODO(verify source)
+export const TICK_DRY_PCT = 60; // ours, heuristic TODO(verify source)
 
 function assessDay(day: DailyWeather, ctx: RiskContext): DailyRisk {
   let level: RiskLevel;

@@ -13,18 +13,30 @@ import type {
  * Nematodirus battus in lambs: spring hatch risk from soil temperature.
  *
  * Eggs left on pasture by last year's lambs overwinter and hatch together once the soil
- * warms after the cold, putting young lambs grazing that pasture at risk. UK forecasts
- * describe this as a mass hatch when soil temperature reaches about 10 °C.
- * TODO(verify source): confirm the trigger and how forecasts treat a cold snap afterwards.
+ * warms after the cold, putting young lambs grazing that pasture at risk.
+ *
+ * SCOPS: hatching follows "a period of chill followed by a mean day/night temperature of more
+ * than 10 °C, but below 17 °C" (Internal Parasites technical manual, §2.3.1), which is the rule
+ * behind the SCOPS Nematodirus Forecast. Above the upper figure the synchronising stimulus is
+ * gone, so a warm spell late in the season no longer starts a mass hatch; larvae from a hatch
+ * that has already happened are still counted, by the carry-over below.
+ *
+ * Van Dijk & Morgan (Parasites & Vectors, 2020) found eggs from 90 UK farms varying from 0 to
+ * 87% hatching with no chill at all, so the chill is treated as usual rather than required: the
+ * module looks only at the warming, which is the part a forecast can see.
  *
  * We use Open-Meteo's 6 cm soil temperature (daily mean of the hourly values), or the mean
  * air temperature when there is no soil reading. Only the forecast days are looked at, so a
  * hatch that started before the forecast isn't seen (docs/decisions.md).
  */
-export const NEMATODIRUS_WARMING_C = 8; // heuristic TODO(verify source)
-export const NEMATODIRUS_HATCH_C = 10; // heuristic TODO(verify source)
-/** Days after a likely hatch that larvae are treated as still on pasture. */
-export const HATCH_CARRY_OVER_DAYS = 14; // heuristic TODO(verify source)
+/** Warming towards the trigger: ours, to give a day's warning before the hatch figure. */
+export const NEMATODIRUS_WARMING_C = 8;
+/** SCOPS: a mean day/night temperature above this hatches the overwintered eggs. */
+export const NEMATODIRUS_HATCH_C = 10;
+/** SCOPS: and below this. Warmer than this, and the hatch is no longer synchronised. */
+export const NEMATODIRUS_MAX_HATCH_C = 17;
+/** Days after a likely hatch that larvae are treated as still on pasture. heuristic TODO(verify source) */
+export const HATCH_CARRY_OVER_DAYS = 14;
 // The usual spring hatch period, in months (1–12). heuristic TODO(verify source)
 const SEASON_FIRST_MONTH = 3; // March
 const SEASON_LAST_MONTH = 6; // June
@@ -35,7 +47,10 @@ const SCORE_MAX_C = 12;
 
 export function hatchLevel(tempC: number): RiskLevel {
   if (tempC < NEMATODIRUS_WARMING_C) return 'LOW';
-  return tempC < NEMATODIRUS_HATCH_C ? 'MEDIUM' : 'HIGH';
+  if (tempC < NEMATODIRUS_HATCH_C) return 'MEDIUM';
+  // Above the ceiling the eggs are not hatching together any more, so the day on its own is not
+  // a mass-hatch day. A hatch earlier in the forecast still carries over.
+  return tempC <= NEMATODIRUS_MAX_HATCH_C ? 'HIGH' : 'MEDIUM';
 }
 
 export function inHatchSeason(date: string): boolean {
@@ -48,6 +63,9 @@ const OUTCOME: Record<RiskLevel, string> = {
   MEDIUM: `warming towards the ${NEMATODIRUS_HATCH_C}°C hatch trigger`,
   HIGH: `at or above the ${NEMATODIRUS_HATCH_C}°C hatch trigger: mass hatch likely`,
 };
+
+/** Said instead when the day is past the ceiling the hatch needs. */
+const TOO_WARM = `above ${NEMATODIRUS_MAX_HATCH_C}°C: too warm for eggs to hatch together`;
 
 function temperature(day: DailyWeather): { tempC: number; label: string } {
   if (day.soilTempMeanC !== undefined) {
@@ -82,6 +100,8 @@ function assessDays(days: DailyWeather[], ctx: RiskContext): DailyRisk[] {
       level = 'HIGH';
       score = Math.max(score, LEVEL_SCORE.HIGH);
       reason = `${label}, but a hatch was likely from ${hatchDate}: larvae may still be on pasture`;
+    } else if (level === 'MEDIUM' && tempC > NEMATODIRUS_MAX_HATCH_C) {
+      reason = `${label}, ${TOO_WARM}`;
     } else {
       reason = `${label}: ${OUTCOME[level]}`;
     }

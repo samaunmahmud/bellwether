@@ -2,16 +2,18 @@ from .dates import days_between
 from .levels import LEVEL_SCORE, raise_level
 from .types import DailyRisk, DailyWeather, GroupContext, RiskLevel
 
-# Heuristic thresholds. Blowfly strike risk rises in warm, humid weather,
-# especially after rain.
-# heuristic TODO(verify source): check against UK sheep health / flystrike guidance.
-BLOWFLY_COLD_MEAN_C = 9
-BLOWFLY_WARM_MEAN_C = 15
-BLOWFLY_HUMID_PCT = 70
-BLOWFLY_RAIN_MM = 2
-# Fleece regrowth after which shorn sheep are treated as unshorn again (~6 weeks).
-# heuristic TODO(verify source)
-BLOWFLY_FLEECE_DAYS = 42
+# Lucilia sericata, the UK green bottle. Overwintered pupae emerge once the soil reaches about
+# 9 °C (Elanco's blowfly guide) and maggot development needs about 15 °C. Eggs and first-stage
+# larvae need a humid fleece, which is why humidity and yesterday's rain count too: Wall's
+# validated UK strike model drives susceptibility through a fleece humidity index built from
+# fleece length and rainfall (Medical and Veterinary Entomology, 2002).
+BLOWFLY_COLD_MEAN_C = 9  # emergence of overwintered pupae
+BLOWFLY_WARM_MEAN_C = 15  # maggot development
+BLOWFLY_HUMID_PCT = 70  # ours: the fleece is damper than the air above it
+BLOWFLY_RAIN_MM = 2  # ours, heuristic TODO(verify source)
+# Fleece regrowth after which shorn sheep are treated as unshorn again (~6 weeks). Ours:
+# MacLeod (1943) made wool length the dominant factor but gives no week count.
+BLOWFLY_FLEECE_DAYS = 42  # heuristic TODO(verify source)
 
 
 def _fleece_note(date: str, group: GroupContext | None) -> str | None:

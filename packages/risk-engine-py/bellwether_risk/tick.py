@@ -1,14 +1,14 @@
 from .levels import LEVEL_SCORE, raise_level
 from .types import DailyRisk, DailyWeather, RiskLevel
 
-# Heuristic thresholds. Ticks are most active in mild, humid conditions and
-# quieter when cold, or when hot and dry.
-# heuristic TODO(verify source): check these against UK veterinary / parasitology guidance.
-TICK_COLD_MEAN_C = 5
-TICK_ACTIVE_MEAN_C = 7
-TICK_HUMID_PCT = 80
-TICK_HOT_MAX_C = 28
-TICK_DRY_PCT = 60
+# Ixodes ricinus, the UK sheep tick. About 7 °C is the questing threshold the field studies
+# converge on (Perret et al. 2000; Randolph & Šumilo 2007), and questing needs a damp mat:
+# at or above about 80% relative humidity a tick stays out, below that it climbs down.
+TICK_COLD_MEAN_C = 5  # ours: not yet questing, but close
+TICK_ACTIVE_MEAN_C = 7  # Perret et al. 2000; Randolph & Šumilo 2007
+TICK_HUMID_PCT = 80  # the critical humidity for questing
+TICK_HOT_MAX_C = 28  # ours, heuristic TODO(verify source)
+TICK_DRY_PCT = 60  # ours, heuristic TODO(verify source)
 
 
 def _assess_day(day: DailyWeather, high_exposure_habitat: bool) -> DailyRisk:

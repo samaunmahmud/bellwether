@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { LEVEL_SCORE } from '../src/levels';
 import {
   NEMATODIRUS_HATCH_C,
+  NEMATODIRUS_MAX_HATCH_C,
   NEMATODIRUS_WARMING_C,
   hatchLevel,
   inHatchSeason,
@@ -16,6 +17,7 @@ describe('hatchLevel (soil 8 and 10 °C)', () => {
   it('uses the named thresholds', () => {
     expect(NEMATODIRUS_WARMING_C).toBe(8);
     expect(NEMATODIRUS_HATCH_C).toBe(10);
+    expect(NEMATODIRUS_MAX_HATCH_C).toBe(17);
   });
 
   it.each([
@@ -25,8 +27,36 @@ describe('hatchLevel (soil 8 and 10 °C)', () => {
     [9.9, 'MEDIUM'],
     [10, 'HIGH'],
     [10.1, 'HIGH'],
+    // SCOPS puts the hatch between 10 °C and 17 °C: warmer than that and it is not synchronised.
+    [17, 'HIGH'],
+    [17.1, 'MEDIUM'],
+    [24, 'MEDIUM'],
   ])('%s °C → %s', (temp, level) => {
     expect(hatchLevel(temp)).toBe(level);
+  });
+});
+
+describe('a spell too warm for a synchronised hatch', () => {
+  it('does not start one, and says why', () => {
+    const results = nematodirusRisk.assess([day({ date: '2026-06-02', soilTempMeanC: 19 })], {
+      group: lambsAtGrass,
+    });
+
+    expect(results[0]?.level).toBe('MEDIUM');
+    expect(results[0]?.reason).toContain('too warm for eggs to hatch together');
+  });
+
+  it('still carries over larvae from a hatch that already happened', () => {
+    const days = [
+      day({ date: '2026-05-20', soilTempMeanC: 11 }),
+      day({ date: '2026-05-25', soilTempMeanC: 21 }),
+    ];
+
+    const results = nematodirusRisk.assess(days, { group: lambsAtGrass });
+
+    expect(results[0]?.level).toBe('HIGH');
+    expect(results[1]?.level).toBe('HIGH');
+    expect(results[1]?.reason).toContain('a hatch was likely from 2026-05-20');
   });
 });
 

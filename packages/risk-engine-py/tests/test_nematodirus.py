@@ -15,10 +15,40 @@ LAMBS_AT_GRASS = GroupContext(species="sheep", lambs_at_grass_this_spring=True)
 
 @pytest.mark.parametrize(
     ("temp", "expected"),
-    [(7.9, "LOW"), (8, "MEDIUM"), (9.9, "MEDIUM"), (10, "HIGH"), (10.1, "HIGH")],
+    [
+        (7.9, "LOW"),
+        (8, "MEDIUM"),
+        (9.9, "MEDIUM"),
+        (10, "HIGH"),
+        (10.1, "HIGH"),
+        # SCOPS puts the hatch between 10 °C and 17 °C; warmer than that is not synchronised.
+        (17, "HIGH"),
+        (17.1, "MEDIUM"),
+        (24, "MEDIUM"),
+    ],
 )
 def test_hatch_bands(temp: float, expected: str) -> None:
     assert hatch_level(temp) == expected
+
+
+def test_a_spell_too_warm_does_not_start_a_hatch() -> None:
+    results = assess_nematodirus([day(date="2026-06-02", soil_temp_mean_c=19)], LAMBS_AT_GRASS)
+
+    assert results[0].level == "MEDIUM"
+    assert "too warm for eggs to hatch together" in results[0].reason
+
+
+def test_a_warm_spell_still_carries_over_an_earlier_hatch() -> None:
+    days = [
+        day(date="2026-05-20", soil_temp_mean_c=11),
+        day(date="2026-05-25", soil_temp_mean_c=21),
+    ]
+
+    hatch, too_warm = assess_nematodirus(days, LAMBS_AT_GRASS)
+
+    assert hatch.level == "HIGH"
+    assert too_warm.level == "HIGH"
+    assert "a hatch was likely from 2026-05-20" in too_warm.reason
 
 
 @pytest.mark.parametrize(

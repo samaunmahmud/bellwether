@@ -9,15 +9,20 @@ import type {
   SuggestedChecks,
 } from '../types';
 
-// Heuristic thresholds. Blowfly strike risk rises in warm, humid weather,
-// especially after rain.
-// heuristic TODO(verify source): check against UK sheep health / flystrike guidance.
-export const BLOWFLY_COLD_MEAN_C = 9;
-export const BLOWFLY_WARM_MEAN_C = 15;
-export const BLOWFLY_HUMID_PCT = 70;
-export const BLOWFLY_RAIN_MM = 2;
+// Lucilia sericata, the UK green bottle. Overwintered pupae emerge once the soil reaches about
+// 9 °C (Elanco's blowfly guide), and maggot development needs about 15 °C, so below the first
+// figure there is nothing flying and at the second a strike can go the whole way. Eggs and
+// first-stage larvae need a humid fleece to survive, which is why humidity and the previous
+// day's rain count too: Wall's validated UK strike model drives susceptibility through a fleece
+// humidity index built from fleece length and rainfall (Medical and Veterinary Entomology, 2002),
+// and shearing cuts ewe strike by about 95% by drying the fleece out.
+export const BLOWFLY_COLD_MEAN_C = 9; // Elanco blowfly guide: emergence of overwintered pupae
+export const BLOWFLY_WARM_MEAN_C = 15; // maggot development
+export const BLOWFLY_HUMID_PCT = 70; // ours: the fleece is damper than the air above it
+export const BLOWFLY_RAIN_MM = 2; // ours, heuristic TODO(verify source)
 // FR-3.4: fleece regrowth after which shorn sheep are treated as unshorn again (~6 weeks).
-// heuristic TODO(verify source)
+// Ours: MacLeod (1943) identified wool length as the factor that dominates susceptibility, but
+// gives no week count for a UK fleece. heuristic TODO(verify source)
 export const BLOWFLY_FLEECE_DAYS = 42;
 
 /** Why a flock's fleece raises the risk on this day, or null if it doesn't (FR-3.4). */
