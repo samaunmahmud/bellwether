@@ -6,7 +6,7 @@
 
 <p align="center">
   Animal health risk forecasts for UK farms and pet owners.<br>
-  Bellwether turns the next 14 days of weather into day-by-day risk of <b>heat stress, blowfly strike, newborn lamb chill, liver fluke, nematodirus in lambs, bluetongue midge weather, ticks and dog heatstroke</b>, each with a plain-English reason.<br>
+  Bellwether turns the next 14 days of weather into day-by-day risk of <b>heat stress, blowfly strike, newborn lamb chill, liver fluke, nematodirus in lambs, bluetongue midge weather, calf cold stress, ticks and dog heatstroke</b>, each with a plain-English reason.<br>
   Around the forecast it keeps the records a small farm needs: holding register, medicine book, tasks, documents and the farm's team.
 </p>
 
@@ -101,16 +101,16 @@ Many of the costliest problems on a livestock farm are driven by the weather, an
 
 ## Results in numbers
 
-|                      |                                                                                                                                                                                   |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Risk modules**     | **8 modules**: tick activity, dog heatstroke, cattle heat stress (THI), sheep blowfly strike, newborn lamb chill, liver fluke season, nematodirus hatch, bluetongue midge weather |
-| **Tests**            | **1,251 passing**: 218 risk engine, 736 API (including 88 repository contract tests run against real Postgres), 297 frontend                                                      |
-| **Coverage**         | risk engine **100%** of statements, branches, functions and lines (CI fails below 95%)                                                                                            |
-| **Forecast**         | **14 days**, daily and hourly, per livestock group, at the most precise location known (map pin, then field postcode, then farm postcode)                                         |
-| **Caching**          | postcode lookups kept **30 days**, weather **1 hour**, keyed on rounded coordinates; the app keeps working if Redis is down                                                       |
-| **Code**             | about **1,000 lines** of risk engine, **10,700** of API and **13,500** of React (TypeScript, strict mode); 17 database migrations                                                 |
-| **Decisions**        | **108 recorded decisions** with the reason for each, in [docs/decisions.md](docs/decisions.md)                                                                                    |
-| **Machine learning** | **None**, by design. Every result can be traced to a rule and a number.                                                                                                           |
+|                      |                                                                                                                                                                                                     |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Risk modules**     | **9 modules**: tick activity, dog heatstroke, cattle heat stress (THI), sheep blowfly strike, newborn lamb chill, liver fluke season, nematodirus hatch, bluetongue midge weather, calf cold stress |
+| **Tests**            | **1,251 passing**: 218 risk engine, 736 API (including 88 repository contract tests run against real Postgres), 297 frontend                                                                        |
+| **Coverage**         | risk engine **100%** of statements, branches, functions and lines (CI fails below 95%)                                                                                                              |
+| **Forecast**         | **14 days**, daily and hourly, per livestock group, at the most precise location known (map pin, then field postcode, then farm postcode)                                                           |
+| **Caching**          | postcode lookups kept **30 days**, weather **1 hour**, keyed on rounded coordinates; the app keeps working if Redis is down                                                                         |
+| **Code**             | about **1,000 lines** of risk engine, **10,700** of API and **13,500** of React (TypeScript, strict mode); 17 database migrations                                                                   |
+| **Decisions**        | **108 recorded decisions** with the reason for each, in [docs/decisions.md](docs/decisions.md)                                                                                                      |
+| **Machine learning** | **None**, by design. Every result can be traced to a rule and a number.                                                                                                                             |
 
 ---
 
@@ -383,16 +383,17 @@ interface RiskModule {
 
 **Adding a risk means one new file, one line in `registry.ts`, and its tests.** Nothing else in the codebase changes: the API, briefing, heatmap and charts pick it up from the registry.
 
-| Module                   | For              | Rule summary                                                                                                                                                                                                                                                                 |
-| ------------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Tick activity**        | Dogs, cats       | Mean < 5°C → Low · max ≥ 28°C and humidity < 60% → Low · mean ≥ 7°C and humidity ≥ 80% → High · else Medium · long grass/woodland raises one step                                                                                                                            |
-| **Dog heatstroke**       | Dogs             | Max < 20°C → Low · 20–25°C → Medium · > 25°C → High · the reason suggests the cooler hours, never treatment                                                                                                                                                                  |
-| **Cattle heat stress**   | Cattle           | THI = (1.8T + 32) − (0.55 − 0.0055RH)(1.8T − 26). With hourly data: peak hourly THI and hours ≥ 72 · < 68 Low · 68–72 Medium · ≥ 72 High · housed groups get a note                                                                                                          |
-| **Sheep blowfly strike** | Sheep            | Mean < 9°C → Low · mean ≥ 15°C and humidity ≥ 70% → High · else Medium · ≥ 2 mm rain the day before raises one step · unshorn, or shorn more than 42 days before, raises one step                                                                                            |
-| **Newborn lamb chill**   | Sheep at lambing | Chill index C = (11.7 + 3.1√v)(40 − T) + 481 + 418(1 − e^(−0.04R)) kJ/m²/h · < 1000 Low · 1000–1100 Medium · ≥ 1100 High · only from lambing start to 3 days after it ends                                                                                                   |
-| **Liver fluke season**   | Sheep, cattle    | Ollerenshaw index: for each month May–Oct, Mt = n(R − P + 5), capped, summed over the season · < 300 Low · 300–400 Medium · > 400 High · refreshed weekly from past weather                                                                                                  |
-| **Nematodirus hatch**    | Lambs at grass   | 6 cm soil temperature (air if missing), March–June only · < 8°C Low · 8–10°C Medium · 10–17°C High (mass hatch likely) · above 17°C Medium, too warm to hatch together · stays High for 14 days after a hatch in the forecast                                                |
-| **Bluetongue**           | Sheep, cattle    | Virus development in the midge at 0.019 per degree-day above 12°C, averaged over 28 days → days the virus needs · ≤ 14 High · ≤ 28 Medium · else Low · after a warm spell, Medium for up to 90 days while infected midges may still be biting · below 4°C they aren't flying |
+| Module                   | For              | Rule summary                                                                                                                                                                                                                                                                               |
+| ------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Tick activity**        | Dogs, cats       | Mean < 5°C → Low · max ≥ 28°C and humidity < 60% → Low · mean ≥ 7°C and humidity ≥ 80% → High · else Medium · long grass/woodland raises one step                                                                                                                                          |
+| **Dog heatstroke**       | Dogs             | Max < 20°C → Low · 20–25°C → Medium · > 25°C → High · the reason suggests the cooler hours, never treatment                                                                                                                                                                                |
+| **Cattle heat stress**   | Cattle           | THI = (1.8T + 32) − (0.55 − 0.0055RH)(1.8T − 26). With hourly data: peak hourly THI and hours ≥ 72 · < 68 Low · 68–72 Medium · ≥ 72 High · housed groups get a note                                                                                                                        |
+| **Sheep blowfly strike** | Sheep            | Mean < 9°C → Low · mean ≥ 15°C and humidity ≥ 70% → High · else Medium · ≥ 2 mm rain the day before raises one step · unshorn, or shorn more than 42 days before, raises one step                                                                                                          |
+| **Newborn lamb chill**   | Sheep at lambing | Chill index C = (11.7 + 3.1√v)(40 − T) + 481 + 418(1 − e^(−0.04R)) kJ/m²/h · < 1000 Low · 1000–1100 Medium · ≥ 1100 High · only from lambing start to 3 days after it ends                                                                                                                 |
+| **Liver fluke season**   | Sheep, cattle    | Ollerenshaw index: for each month May–Oct, Mt = n(R − P + 5), capped, summed over the season · < 300 Low · 300–400 Medium · > 400 High · refreshed weekly from past weather                                                                                                                |
+| **Nematodirus hatch**    | Lambs at grass   | 6 cm soil temperature (air if missing), March–June only · < 8°C Low · 8–10°C Medium · 10–17°C High (mass hatch likely) · above 17°C Medium, too warm to hatch together · stays High for 14 days after a hatch in the forecast                                                              |
+| **Bluetongue**           | Sheep, cattle    | Virus development in the midge at 0.019 per degree-day above 12°C, averaged over 28 days → days the virus needs · ≤ 14 High · ≤ 28 Medium · else Low · after a warm spell, Medium for up to 90 days while infected midges may still be biting · below 4°C they aren't flying               |
+| **Calf cold stress**     | Cattle, calving  | Night minimum against AHDB's lower critical temperature for the youngest calf, read off its published table by age (0–28 days) and air speed (0.2–2.0 m/s) · at or above it Low · up to 5°C below Medium · 5°C or more below High · gives the extra milk AHDB's feeding guide works out at |
 
 `calculateTHI`, the chill index and the Ollerenshaw sum are exported as their own functions and tested against hand-worked values.
 
@@ -415,6 +416,7 @@ Every threshold in the engine is listed in **[docs/thresholds.md](docs/threshold
 | Tick               | 7 °C questing threshold, 80 % humidity (Perret 2000; Randolph & Šumilo 2007) | 5 °C warning band, and the hot-and-dry pair                        |
 | Nematodirus        | hatch between 10 °C and 17 °C (SCOPS; AHDB)                                  | 8 °C warning band, 14-day carry-over, March–June season            |
 | Bluetongue         | 12 °C and 0.019 per degree-day (Carpenter et al. 2011; Pirbright)            | the 28/14-day windows and the 90-day carry-over                    |
+| Calf cold stress   | the LCT table and feeding rule (AHDB, with the RVC, citing Webster 1981)     | reading between the table's four corners; the outdoor wind mapping |
 | Lamb chill         | —                                                                            | the whole formula: read from secondary sources, not the originals  |
 | Liver fluke        | —                                                                            | the Ollerenshaw index, likewise, and its bands                     |
 | Dog heatstroke     | —                                                                            | 20 °C and 25 °C: UK guidance is written as advice, not as bands    |
@@ -588,6 +590,7 @@ bellwether/
 - **Weather, not animals.** Risk comes from the forecast only. Breed, age, body condition, local habitat and what's been done on the farm are not modelled, and housing is noted rather than modelled.
 - **Forecast accuracy falls after about a week.** Days 8–14 are a guide, not a plan.
 - **Daily averages hide peaks.** Heat stress uses hourly data; the other modules use daily values.
+- **Calf cold stress assumes a draught-free shed.** For a housed group nobody has measured the air speed at calf height, so the forecast assumes the best case and says so. A real draught raises a newborn's lower critical temperature by 8 °C on AHDB's own figures, so a shed with a draught is worse than the number shown. Outdoors, the 10 m forecast wind is not what the calf feels either.
 - **Bluetongue is weather, not disease.** The module says whether midges could spread the virus where you are, not whether it is there. It doesn't use case data, zones or vaccination, and a Low day doesn't mean a clear farm.
 - **Lamb chill uses 10 m wind,** while the index was developed with wind nearer the ground, so it will tend to overstate chill.
 - **Not live yet.** The containers and deploy guide are ready, but there is no hosted demo; run it locally in a few minutes.
@@ -597,7 +600,7 @@ bellwether/
 
 1. **A hosted demo** on Azure Container Apps (or a free tier), with real email.
 2. **Finish verifying the thresholds.** Cattle heat stress, blowfly, tick, nematodirus and bluetongue now cite their sources in [docs/thresholds.md](docs/thresholds.md); lamb chill and liver fluke still implement formulas read from secondary sources, and the dog heatstroke bands are ours.
-3. **More risk modules,** for example coccidiosis, each one file plus tests (nematodirus and bluetongue were added this way).
+3. **More risk modules,** for example coccidiosis, each one file plus tests (nematodirus, bluetongue and calf cold stress were added this way).
 4. **A vet or adviser view** of risk across the farms they look after.
 5. **Optional plain-English weekly summary** written by a language model, with the rule-based score kept as the source of truth.
 

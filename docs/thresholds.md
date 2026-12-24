@@ -85,6 +85,44 @@ original paper, so every constant in them is **still to verify**:
 | Liver fluke | `FLUKE_MONTH_CAP` / `FLUKE_SHOULDER_MONTH_CAP` | 100 / 50                      | Monthly cap, halved for May and October.                                                                                                                                                                                                  |
 | Liver fluke | `FLUKE_MEDIUM` / `FLUKE_HIGH`                  | 300 / 400                     | Season-total bands.                                                                                                                                                                                                                       |
 
+## Calf cold stress
+
+AHDB's _Managing calves in cold weather_ (produced with the Royal Veterinary College, citing
+Webster 1981) gives the lower critical temperature (LCT) by age **and** by air speed at calf
+height. We use that table rather than AHDB's own one-line rules of thumb, because the table says
+what air speed it assumes and the rules of thumb do not.
+
+| Constant                                                 | Value                   | Where it comes from                                                                                                                                                                                                                              |
+| -------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `LCT_TABLE.newbornStill` / `newbornWindy`                | 9 °C / 17 °C            | **Published.** AHDB Table 1, newborn (35 kg), at 0.2 m/s and 2.0 m/s.                                                                                                                                                                            |
+| `LCT_TABLE.monthOldStill` / `monthOldWindy`              | 0 °C / 9 °C             | **Published.** AHDB Table 1, 1 month (50 kg), at the same two air speeds.                                                                                                                                                                        |
+| `LCT_STILL_MS` / `LCT_WINDY_MS`                          | 0.2 / 2.0 m/s           | **Published.** The two air speeds the table is measured at. AHDB elsewhere calls 0.2 m/s "draught-free" and 0.3 m/s "draught on calf — calf will become chilled".                                                                                |
+| Interpolation between the four corners                   | linear in age and speed | **Ours.** The table has four corners and no more. Reading it as a plane is our choice; AHDB publishes no curve. We do not extrapolate past the corners.                                                                                          |
+| `LCT_MONTH_OLD_DAYS` / `CALF_MAX_AGE_DAYS`               | 28 days                 | **Ours.** AHDB says "1 month"; we read that as 28 days, and stop assessing once the youngest calf is past it, rather than extrapolating.                                                                                                         |
+| `HOUSED_AIR_SPEED_MS`                                    | 0.2 m/s                 | **Ours.** Nobody has measured the air speed in the user's shed, so we assume draught-free, which is the kindest reading, and say so in the forecast. A real draught raises a newborn's LCT by 8 °C on AHDB's own figures.                        |
+| Outdoor air speed                                        | 10 m wind, clamped      | **Still to verify.** The forecast's 10 m wind is not air speed at calf height, and a hedge or a shelter means the calf feels far less than the mast does. We clamp it into the table's range instead of extrapolating, but the mapping is a gap. |
+| `COLD_DEFICIT_HIGH_C`                                    | 5 °C                    | **Ours.** How far below its LCT a calf has to be before HIGH rather than MEDIUM. AHDB steps its feeding advice in 5 °C, so we band in 5 °C.                                                                                                      |
+| `FEED_BASE_UNDER_3_WEEKS_C` / `FEED_BASE_OVER_3_WEEKS_C` | 15 °C / 10 °C           | **Published.** AHDB: "Feed an extra 50 g of milk replacer or 0.33 l of whole milk per day for each 5 °C drop below 15 °C" under three weeks, and below 10 °C over three weeks.                                                                   |
+| `FEED_STEP_REPLACER_G` / `FEED_STEP_WHOLE_MILK_L`        | 50 g / ⅓ l per 5 °C     | **Published.** The same rule. `extraMilk` reproduces every value in AHDB's own feeding table from it, and the tests check it against that published table rather than against our code.                                                          |
+
+Two things worth knowing about the source:
+
+- **AHDB contradicts itself on the rules of thumb.** The 2015 PDF says the LCT for calves over
+  three weeks is "between 6-10 °C"; the current web page says "5-10 °C". Both say "10-15 °C" under
+  three weeks. None of those agree with the table's draught-free figures (9 °C newborn, 0 °C at a
+  month), because the rules of thumb fold a typical air speed in. We follow the table and say which
+  air speed we used.
+- **AHDB's feeding table has a rounding slip.** At −5 °C it prints 1.01 l of whole milk for a calf
+  over three weeks where the stated rule gives 1.00. Every other cell matches the rule exactly.
+
+The two implementations are checked against each other as well as against the source: the
+TypeScript and Python modules were compared over 1,000 combinations of age, air speed, temperature
+and housing, and agree on level, score and wording in every one.
+
+Not modelled, because no source we found gives a number for it: the effect of a wet coat or wet
+bedding, humidity, and the lag between a cold spell and pneumonia appearing. AHDB and NADIS are
+qualitative on all three.
+
 ## Dog heatstroke
 
 | Constant                                            | Value         | Where it comes from                                                                                                                                                    |
@@ -106,3 +144,6 @@ original paper, so every constant in them is **still to verify**:
 - Carpenter, S. et al. (2011), on temperature and bluetongue virus replication in _Culicoides_.
 - Ollerenshaw, C. B. & Rowlands, W. T. (1959), the liver fluke forecast index.
 - Nixon-Smith, W. F. (1972) and Donnelly, J. R. (1984), the lamb chill index.
+- AHDB, _Managing calves in cold weather_ (2015, with the Royal Veterinary College), citing Webster (1981). https://media.ahdb.org.uk/media/Default/Imported%20Publication%20Docs/Managing%20calves%20in%20cold%20weather.pdf
+- AHDB, _Calves in cold weather_ (knowledge library, read December 2026). https://ahdb.org.uk/knowledge-library/calves-in-cold-weather
+- NADIS, _Viral Pneumonia in Cattle_ (published 19 July 2025), for why a cold, draughty calf is the one that gets pneumonia. https://www.nadis.org.uk/disease-a-z/cattle/viral-pneumonia-in-cattle/

@@ -11,5 +11,7 @@ export function toGroupContext(group: LivestockGroup): GroupContext {
     lambingStart: group.lambingStart,
     lambingEnd: group.lambingEnd,
     lambsAtGrassThisSpring: group.lambsAtGrassThisSpring,
+    calvingStart: group.calvingStart,
+    calvingEnd: group.calvingEnd,
   };
 }

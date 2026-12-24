@@ -8,6 +8,16 @@ from .bluetongue import (
     development_per_day,
     spread_level,
 )
+from .calf_cold_stress import (
+    CALF_MAX_AGE_DAYS,
+    air_speed_for_group,
+    assess_calf_cold_stress,
+    calf_cold_stress_applies,
+    cold_level,
+    extra_milk,
+    lower_critical_temp,
+    youngest_calf_age_days,
+)
 from .cattle_heat_stress import assess_cattle_heat_stress, calculate_thi
 from .dates import add_days, days_between
 from .dog_heatstroke import assess_dog_heatstroke
@@ -76,4 +86,12 @@ __all__ = [
     "days_to_develop",
     "development_per_day",
     "spread_level",
+    "CALF_MAX_AGE_DAYS",
+    "air_speed_for_group",
+    "assess_calf_cold_stress",
+    "calf_cold_stress_applies",
+    "cold_level",
+    "extra_milk",
+    "lower_critical_temp",
+    "youngest_calf_age_days",
 ]
