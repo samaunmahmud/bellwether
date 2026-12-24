@@ -6,6 +6,7 @@ import { BarChart } from '../components/charts/BarChart';
 import { LineChart } from '../components/charts/LineChart';
 import { Disclaimer } from '../components/Disclaimer';
 import { RiskHeatmap } from '../components/RiskHeatmap';
+import { VaccinationWindow } from '../components/VaccinationWindow';
 import { shortDay } from '../dates';
 import { OUTLOOK_QUERY } from '../graphql/v3';
 import type { HeatmapGroup, WeatherDay } from '../types';
@@ -126,6 +127,7 @@ export function OutlookPage() {
       <section className="panel" aria-labelledby="heatmap-heading">
         <h2 id="heatmap-heading">Risk for each group, 14 days</h2>
         <RiskHeatmap groups={farm.groups} />
+        <VaccinationWindow groups={farm.groups} />
       </section>
       <Disclaimer />
     </section>

@@ -4,6 +4,7 @@ import {
   historyRangeFor,
   modulesForGroup,
   suggestedChecks,
+  vaccinationLeadTime,
   type AnimalCategory,
   type DailyRisk,
   type DailyWeather,
@@ -11,6 +12,7 @@ import {
   type GroupContext,
   type RiskContext,
   type RiskModule,
+  type Species,
 } from '@bellwether/risk-engine';
 import { getOrLoad, TTL, type Cache } from '../cache/cache';
 import type { Location } from '../clients/postcodesClient';
@@ -111,6 +113,17 @@ export function createForecastService(deps: ForecastDeps) {
     }
   }
 
+  /**
+   * The deadline that goes with the bluetongue forecast: a risk level is no use on its own when
+   * the thing you would do about it takes up to seven weeks to work. Left out entirely when
+   * bluetongue is not among the risks, rather than answered with an empty shape.
+   */
+  const vaccinationFor = (risks: ReturnType<typeof assess>, species: Species) => {
+    const bluetongue = risks.find((risk) => risk.riskId === 'bluetongue');
+    if (!bluetongue) return null;
+    return vaccinationLeadTime(bluetongue.days, species, now().toISOString().slice(0, 10));
+  };
+
   const assess = (modules: RiskModule[], days: DailyWeather[], ctx: RiskContext) =>
     modules.map((module) => ({
       riskId: module.id,
@@ -151,7 +164,11 @@ export function createForecastService(deps: ForecastDeps) {
       const history = await pastDays(latitude, longitude, candidates, days);
       const ctx: RiskContext = { group, history };
       const risks = assess(modulesForGroup({ ...ctx, group }, days), days, ctx);
-      return { generatedAt: now().toISOString(), risks };
+      return {
+        generatedAt: now().toISOString(),
+        risks,
+        vaccination: vaccinationFor(risks, group.species),
+      };
     },
   };
 }

@@ -653,6 +653,54 @@ export const typeDefs = /* GraphQL */ `
     location: ResolvedLocation!
     generatedAt: String!
     risks: [RiskForecast!]!
+    "How long is left to vaccinate before the bluetongue risk arrives. Null when bluetongue is not among the risks."
+    vaccination: VaccinationLeadTime
+  }
+
+  """
+  Whether there is still time to vaccinate before the forecast risk arrives. A risk level is no
+  use on its own when the course that answers it takes up to seven weeks to work.
+  """
+  type VaccinationLeadTime {
+    species: String!
+    "The first day the forecast reaches riskLevel, or null if it never does."
+    riskArrives: String
+    riskLevel: String!
+    courses: [VaccineCourseTiming!]!
+    "True when at least one course could still be finished in time."
+    anyInTime: Boolean!
+    summary: String!
+  }
+
+  type VaccineCourseTiming {
+    vaccine: VaccineCourse!
+    "NO_RISK_FORECAST, TIME_TO_START, START_TODAY or TOO_LATE."
+    verdict: String!
+    "The last day the first injection could be given."
+    startBy: String
+    "Days from today to that date; negative once it has passed."
+    daysSpare: Int
+    "When the second injection would be due, or null for a single-dose course."
+    secondDoseOn: String
+    "When they would be covered if the course started today."
+    protectedFrom: String!
+    advice: String!
+  }
+
+  "A primary vaccination course, as its Summary of Product Characteristics describes it."
+  type VaccineCourse {
+    id: String!
+    name: String!
+    doses: Int!
+    daysBetweenDoses: Int!
+    onsetDays: Int!
+    """
+    False when the datasheet says the onset of immunity is not established for this species, as
+    all three do for cattle: the figure used then is the UK veterinary guidance's working one.
+    """
+    onsetEstablished: Boolean!
+    "From the first injection to being protected."
+    totalDays: Int!
   }
 
   input CreateFarmInput {
