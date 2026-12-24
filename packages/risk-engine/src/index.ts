@@ -13,6 +13,7 @@ export { lambChillRisk, calculateChillIndex } from './risks/lambChillRisk';
 export { liverFlukeRisk } from './risks/liverFlukeRisk';
 export { nematodirusRisk } from './risks/nematodirusRisk';
 export { bluetongueRisk } from './risks/bluetongueRisk';
+export * from './risks/calfColdStressRisk';
 export { addDays, daysBetween } from './dates';
 export { vaccinationLeadTime, COURSES } from './vaccinationLeadTime';
 export type {

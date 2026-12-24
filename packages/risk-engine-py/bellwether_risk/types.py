@@ -32,6 +32,8 @@ class GroupContext:
     lambing_start: str | None = None
     lambing_end: str | None = None
     lambs_at_grass_this_spring: bool = False
+    calving_start: str | None = None
+    calving_end: str | None = None
 
 
 @dataclass(frozen=True)

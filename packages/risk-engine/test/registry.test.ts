@@ -18,6 +18,7 @@ describe('registry', () => {
       'liver-fluke',
       'nematodirus',
       'bluetongue',
+      'calf-cold-stress',
     ]);
     expect(getRiskModules()).toHaveLength(riskModules.length);
   });

@@ -42,6 +42,9 @@ export interface GroupContext {
   lambingStart?: string | null;
   lambingEnd?: string | null;
   lambsAtGrassThisSpring?: boolean;
+  /** FR-3.0: the first and last calving date for a cattle group */
+  calvingStart?: string | null;
+  calvingEnd?: string | null;
 }
 
 export interface RiskContext {
