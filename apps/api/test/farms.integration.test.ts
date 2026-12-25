@@ -193,7 +193,7 @@ describe('farms, fields and livestock groups', () => {
     const [a, b] = res.data!.farm.groups;
     expect(a!.forecast.location.source).toBe('FIELD_POSTCODE');
     expect(b!.forecast.location.source).toBe('FARM_POSTCODE');
-    expect(a!.forecast.risks.map((r) => r.riskId)).toEqual(['cattle-heat-stress']);
+    expect(a!.forecast.risks.map((r) => r.riskId)).toEqual(['cattle-heat-stress', 'lungworm']);
     // Groups resolve in parallel, so the call order isn't fixed.
     expect(weather.calls).toHaveLength(2);
     expect(weather.calls).toEqual(

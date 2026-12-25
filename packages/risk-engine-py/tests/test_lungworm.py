@@ -215,7 +215,18 @@ def test_does_not_apply(name: str, group, days) -> None:
 
 def test_history_range() -> None:
     got = lungworm_history_range("2026-07-01")
+    assert got is not None
     assert (got.start, got.end) == ("2026-06-03", "2026-06-30")
+
+
+def test_history_range_is_none_in_winter() -> None:
+    assert lungworm_history_range("2026-01-10") is None
+    assert lungworm_history_range("2026-12-25") is None
+
+
+def test_history_range_once_the_season_is_in_reach() -> None:
+    assert lungworm_history_range("2026-05-20") is not None  # 16 days on is June
+    assert lungworm_history_range("2026-05-01") is None
 
 
 def test_rain_total_rounds_like_javascript() -> None:

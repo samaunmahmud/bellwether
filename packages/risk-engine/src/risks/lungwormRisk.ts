@@ -71,6 +71,11 @@ export const LUNGWORM_HIGH = 0.35;
 /** Lag from peak pasture infectivity to clinical signs, in days (McCarthy et al. 2022). */
 export const SIGNS_LAG_MIN_DAYS = 22;
 export const SIGNS_LAG_MAX_DAYS = 26;
+/**
+ * How far past the first forecast day the season is still worth fetching history for. The app
+ * asks for 14 days; a little more costs nothing and keeps this from depending on that exactly.
+ */
+export const SEASON_LOOKAHEAD_DAYS = 16;
 /** The risk season, in months (1–12), from COWS: June until November. */
 const SEASON_FIRST_MONTH = 6;
 const SEASON_LAST_MONTH = 11;
@@ -217,8 +222,17 @@ export const lungwormRisk: RiskModule = {
     if (g?.species !== 'cattle' || g.housed) return false;
     return days.some((d) => inLungwormSeason(d.date));
   },
-  /** The four weeks before the forecast, so the first forecast day has a full window. */
+  /**
+   * The four weeks before the forecast, so the first forecast day has a full window.
+   * Nothing when the season is out of reach of the forecast: the caller works the range out
+   * before it knows whether a module applies, so without this the app would ask the weather
+   * archive for four extra weeks all winter and never use them.
+   */
   historyRange(firstForecastDay) {
+    const inReach =
+      inLungwormSeason(firstForecastDay) ||
+      inLungwormSeason(addDays(firstForecastDay, SEASON_LOOKAHEAD_DAYS));
+    if (!inReach) return null;
     return {
       start: addDays(firstForecastDay, -LUNGWORM_WINDOW_DAYS),
       end: addDays(firstForecastDay, -1),

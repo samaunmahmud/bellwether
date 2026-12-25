@@ -40,6 +40,8 @@ LUNGWORM_MEDIUM = 0.2  # heuristic TODO(verify source)
 LUNGWORM_HIGH = 0.35  # heuristic TODO(verify source)
 SIGNS_LAG_MIN_DAYS = 22
 SIGNS_LAG_MAX_DAYS = 26
+# How far past the first forecast day the season is still worth fetching history for.
+SEASON_LOOKAHEAD_DAYS = 16
 _SEASON_FIRST_MONTH = 6  # June
 _SEASON_LAST_MONTH = 11  # November
 
@@ -185,8 +187,17 @@ def lungworm_applies(group: GroupContext | None, days: list[DailyWeather]) -> bo
     return any(in_lungworm_season(d.date) for d in days)
 
 
-def lungworm_history_range(first_forecast_day: str) -> DateRange:
-    """The four weeks before the forecast, so the first forecast day has a full window."""
+def lungworm_history_range(first_forecast_day: str) -> DateRange | None:
+    """The four weeks before the forecast, so the first forecast day has a full window.
+
+    None when the season is out of reach of the forecast, so the app does not ask the weather
+    archive for four extra weeks all winter and never use them.
+    """
+    in_reach = in_lungworm_season(first_forecast_day) or in_lungworm_season(
+        add_days(first_forecast_day, SEASON_LOOKAHEAD_DAYS)
+    )
+    if not in_reach:
+        return None
     return DateRange(
         start=add_days(first_forecast_day, -LUNGWORM_WINDOW_DAYS),
         end=add_days(first_forecast_day, -1),

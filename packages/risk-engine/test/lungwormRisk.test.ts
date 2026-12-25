@@ -256,6 +256,19 @@ describe('historyRange', () => {
       end: '2026-06-30',
     });
   });
+
+  it('asks for nothing in winter, when the season is out of reach', () => {
+    // The caller works the range out before it knows whether a module applies, so asking
+    // here would fetch four weeks of archive all winter and never use it.
+    expect(lungwormRisk.historyRange!('2026-01-10')).toBeNull();
+    expect(lungwormRisk.historyRange!('2026-12-25')).toBeNull();
+  });
+
+  it('asks once the season is within the forecast, before it starts', () => {
+    // 16 days ahead of 2026-05-20 is June, so the history is wanted already.
+    expect(lungwormRisk.historyRange!('2026-05-20')).not.toBeNull();
+    expect(lungwormRisk.historyRange!('2026-05-01')).toBeNull();
+  });
 });
 
 describe('checks', () => {
