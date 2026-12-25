@@ -18,11 +18,33 @@ from .nematodirus import (
     in_hatch_season,
     nematodirus_applies,
 )
+from .registry import (
+    RISK_MODULES,
+    RiskModule,
+    get_risk_modules,
+    history_range_for,
+    modules_for_group,
+)
 from .sheep_blowfly import assess_sheep_blowfly
 from .tick import assess_tick
-from .types import DailyRisk, DailyWeather, DateRange, GroupContext, RiskLevel
+from .types import (
+    AnimalCategory,
+    DailyRisk,
+    DailyWeather,
+    DateRange,
+    GroupContext,
+    RiskContext,
+    RiskLevel,
+)
 
 __all__ = [
+    "RISK_MODULES",
+    "AnimalCategory",
+    "RiskContext",
+    "RiskModule",
+    "get_risk_modules",
+    "history_range_for",
+    "modules_for_group",
     "DailyRisk",
     "DailyWeather",
     "DateRange",
