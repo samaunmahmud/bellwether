@@ -12,5 +12,13 @@ export { sheepBlowflyRisk } from './risks/sheepBlowflyRisk';
 export { lambChillRisk, calculateChillIndex } from './risks/lambChillRisk';
 export { liverFlukeRisk } from './risks/liverFlukeRisk';
 export { nematodirusRisk } from './risks/nematodirusRisk';
+export {
+  lungwormRisk,
+  dailyDispersal,
+  dispersalWindow,
+  pilobolusFactor,
+  lungwormLevel,
+  inLungwormSeason,
+} from './risks/lungwormRisk';
 export { addDays, daysBetween } from './dates';
 export { suggestedChecks } from './checks';
