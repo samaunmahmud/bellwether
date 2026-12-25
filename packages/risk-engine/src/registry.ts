@@ -2,6 +2,7 @@ import { cattleHeatStressRisk } from './risks/cattleHeatStressRisk';
 import { dogHeatstrokeRisk } from './risks/dogHeatstrokeRisk';
 import { lambChillRisk } from './risks/lambChillRisk';
 import { liverFlukeRisk } from './risks/liverFlukeRisk';
+import { lungwormRisk } from './risks/lungwormRisk';
 import { nematodirusRisk } from './risks/nematodirusRisk';
 import { sheepBlowflyRisk } from './risks/sheepBlowflyRisk';
 import { tickRisk } from './risks/tickRisk';
@@ -19,6 +20,7 @@ export const riskModules: readonly RiskModule[] = [
   lambChillRisk,
   liverFlukeRisk,
   nematodirusRisk,
+  lungwormRisk,
 ];
 
 export function getRiskModules(category?: AnimalCategory): RiskModule[] {

@@ -6,7 +6,7 @@
 
 <p align="center">
   Animal health risk forecasts for UK farms and pet owners.<br>
-  Bellwether turns the next 14 days of weather into day-by-day risk of <b>heat stress, blowfly strike, newborn lamb chill, liver fluke, nematodirus in lambs, ticks and dog heatstroke</b>, each with a plain-English reason.<br>
+  Bellwether turns the next 14 days of weather into day-by-day risk of <b>heat stress, blowfly strike, newborn lamb chill, liver fluke, nematodirus in lambs, lungworm pasture loading, ticks and dog heatstroke</b>, each with a plain-English reason.<br>
   Around the forecast it keeps the records a small farm needs: holding register, medicine book, tasks, documents and the farm's team.
 </p>
 
@@ -82,7 +82,7 @@ Many of the costliest problems on a livestock farm are driven by the weather, an
 
 1. **You tell it where.** A UK postcode for a quick forecast, or a farm with fields (by postcode or a pin on the map) and livestock groups: species, class, head count, which field, shearing and lambing dates, housed or out.
 2. **It fetches the weather.** 14 days of daily and hourly forecast from Open-Meteo, plus the season's past weather from the archive for liver fluke, cached in Redis so repeat visits are instant.
-3. **The risk engine scores each day.** Each group only gets the modules that apply to its species and situation: blowfly takes days since shearing into account, lamb chill only runs around lambing, nematodirus only for lambs at grass in spring, heat stress uses the hourly peak. Each day gets a level, a 0–100 score for charts, and a reason.
+3. **The risk engine scores each day.** Each group only gets the modules that apply to its species and situation: blowfly takes days since shearing into account, lamb chill only runs around lambing, nematodirus only for lambs at grass in spring, lungworm only for cattle at grass June–November, heat stress uses the hourly peak. Each day gets a level, a 0–100 score for charts, and a reason.
 4. **It tells you what matters this week.** A morning briefing (on the page and by email, at the time you choose) lists overdue tasks, then every Medium or High risk in the next 7 days, most severe first, with general husbandry checks. One tap turns a check into a task.
 5. **You record what you did.** Treatments with withdrawal periods, checks, births, deaths and moves, weights and worm egg counts, documents and photos. Everything is shared with the farm's team, by role.
 
@@ -99,16 +99,16 @@ Many of the costliest problems on a livestock farm are driven by the weather, an
 
 ## Results in numbers
 
-|                      |                                                                                                                                                         |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Risk modules**     | **7 modules**: tick activity, dog heatstroke, cattle heat stress (THI), sheep blowfly strike, newborn lamb chill, liver fluke season, nematodirus hatch |
-| **Tests**            | **1,134 passing**: 154 risk engine, 689 API (including 84 repository contract tests run against real Postgres), 291 frontend                            |
-| **Coverage**         | risk engine **100%** of statements, branches, functions and lines (CI fails below 95%)                                                                  |
-| **Forecast**         | **14 days**, daily and hourly, per livestock group, at the most precise location known (map pin, then field postcode, then farm postcode)               |
-| **Caching**          | postcode lookups kept **30 days**, weather **1 hour**, keyed on rounded coordinates; the app keeps working if Redis is down                             |
-| **Code**             | about **850 lines** of risk engine, **10,200** of API and **13,300** of React (TypeScript, strict mode); 16 database migrations                         |
-| **Decisions**        | **103 recorded decisions** with the reason for each, in [docs/decisions.md](docs/decisions.md)                                                          |
-| **Machine learning** | **None**, by design. Every result can be traced to a rule and a number.                                                                                 |
+|                      |                                                                                                                                                                                   |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Risk modules**     | **8 modules**: tick activity, dog heatstroke, cattle heat stress (THI), sheep blowfly strike, newborn lamb chill, liver fluke season, nematodirus hatch, lungworm pasture loading |
+| **Tests**            | **1,134 passing**: 154 risk engine, 689 API (including 84 repository contract tests run against real Postgres), 291 frontend                                                      |
+| **Coverage**         | risk engine **100%** of statements, branches, functions and lines (CI fails below 95%)                                                                                            |
+| **Forecast**         | **14 days**, daily and hourly, per livestock group, at the most precise location known (map pin, then field postcode, then farm postcode)                                         |
+| **Caching**          | postcode lookups kept **30 days**, weather **1 hour**, keyed on rounded coordinates; the app keeps working if Redis is down                                                       |
+| **Code**             | about **850 lines** of risk engine, **10,200** of API and **13,300** of React (TypeScript, strict mode); 16 database migrations                                                   |
+| **Decisions**        | **103 recorded decisions** with the reason for each, in [docs/decisions.md](docs/decisions.md)                                                                                    |
+| **Machine learning** | **None**, by design. Every result can be traced to a rule and a number.                                                                                                           |
 
 ---
 
@@ -381,15 +381,16 @@ interface RiskModule {
 
 **Adding a risk means one new file, one line in `registry.ts`, and its tests.** Nothing else in the codebase changes: the API, briefing, heatmap and charts pick it up from the registry.
 
-| Module                   | For              | Rule summary                                                                                                                                                                      |
-| ------------------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Tick activity**        | Dogs, cats       | Mean < 5°C → Low · max ≥ 28°C and humidity < 60% → Low · mean ≥ 7°C and humidity ≥ 80% → High · else Medium · long grass/woodland raises one step                                 |
-| **Dog heatstroke**       | Dogs             | Max < 20°C → Low · 20–25°C → Medium · > 25°C → High · the reason suggests the cooler hours, never treatment                                                                       |
-| **Cattle heat stress**   | Cattle           | THI = (1.8T + 32) − (0.55 − 0.0055RH)(1.8T − 26). With hourly data: peak hourly THI and hours ≥ 72 · < 68 Low · 68–72 Medium · ≥ 72 High · housed groups get a note               |
-| **Sheep blowfly strike** | Sheep            | Mean < 9°C → Low · mean ≥ 15°C and humidity ≥ 70% → High · else Medium · ≥ 2 mm rain the day before raises one step · unshorn, or shorn more than 42 days before, raises one step |
-| **Newborn lamb chill**   | Sheep at lambing | Chill index C = (11.7 + 3.1√v)(40 − T) + 481 + 418(1 − e^(−0.04R)) kJ/m²/h · < 1000 Low · 1000–1100 Medium · ≥ 1100 High · only from lambing start to 3 days after it ends        |
-| **Liver fluke season**   | Sheep, cattle    | Ollerenshaw index: for each month May–Oct, Mt = n(R − P + 5), capped, summed over the season · < 300 Low · 300–400 Medium · > 400 High · refreshed weekly from past weather       |
-| **Nematodirus hatch**    | Lambs at grass   | 6 cm soil temperature (air if missing), March–June only · < 8°C Low · 8–10°C Medium · ≥ 10°C High (mass hatch likely) · stays High for 14 days after a hatch in the forecast      |
+| Module                   | For              | Rule summary                                                                                                                                                                                                                                                                               |
+| ------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Tick activity**        | Dogs, cats       | Mean < 5°C → Low · max ≥ 28°C and humidity < 60% → Low · mean ≥ 7°C and humidity ≥ 80% → High · else Medium · long grass/woodland raises one step                                                                                                                                          |
+| **Dog heatstroke**       | Dogs             | Max < 20°C → Low · 20–25°C → Medium · > 25°C → High · the reason suggests the cooler hours, never treatment                                                                                                                                                                                |
+| **Cattle heat stress**   | Cattle           | THI = (1.8T + 32) − (0.55 − 0.0055RH)(1.8T − 26). With hourly data: peak hourly THI and hours ≥ 72 · < 68 Low · 68–72 Medium · ≥ 72 High · housed groups get a note                                                                                                                        |
+| **Sheep blowfly strike** | Sheep            | Mean < 9°C → Low · mean ≥ 15°C and humidity ≥ 70% → High · else Medium · ≥ 2 mm rain the day before raises one step · unshorn, or shorn more than 42 days before, raises one step                                                                                                          |
+| **Newborn lamb chill**   | Sheep at lambing | Chill index C = (11.7 + 3.1√v)(40 − T) + 481 + 418(1 − e^(−0.04R)) kJ/m²/h · < 1000 Low · 1000–1100 Medium · ≥ 1100 High · only from lambing start to 3 days after it ends                                                                                                                 |
+| **Liver fluke season**   | Sheep, cattle    | Ollerenshaw index: for each month May–Oct, Mt = n(R − P + 5), capped, summed over the season · < 300 Low · 300–400 Medium · > 400 High · refreshed weekly from past weather                                                                                                                |
+| **Nematodirus hatch**    | Lambs at grass   | 6 cm soil temperature (air if missing), March–June only · < 8°C Low · 8–10°C Medium · ≥ 10°C High (mass hatch likely) · stays High for 14 days after a hatch in the forecast                                                                                                               |
+| **Lungworm loading**     | Cattle at grass  | Larval dispersal per day, June–November only: needs ≥ 2 mm rain and ≥ 1.4°C, scored as max(rain splash 0.5, Pilobolus 0 at 8.8°C → 1 at 20°C → 0 at 30.7°C) · averaged over 28 days · < 0.20 Low · 0.20–0.35 Medium · ≥ 0.35 High · names the date coughing would follow (+22 to +26 days) |
 
 `calculateTHI`, the chill index and the Ollerenshaw sum are exported as their own functions and tested against hand-worked values.
 
@@ -403,26 +404,30 @@ interface RiskModule {
 
 ### Thresholds still to verify
 
-| Module             | Constant                                            | Value                         | Notes                                                                           |
-| ------------------ | --------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------- |
-| Tick               | `TICK_COLD_MEAN_C`                                  | 5 °C                          | Below this mean, Low                                                            |
-| Tick               | `TICK_ACTIVE_MEAN_C` / `TICK_HUMID_PCT`             | 7 °C / 80 %                   | At or above both, High                                                          |
-| Tick               | `TICK_HOT_MAX_C` / `TICK_DRY_PCT`                   | 28 °C / 60 %                  | Hot and dry, Low                                                                |
-| Dog heatstroke     | `HEATSTROKE_MEDIUM_MAX_C` / `HEATSTROKE_HIGH_MAX_C` | 20 °C / 25 °C                 | Daily max                                                                       |
-| Cattle heat stress | `THI_MEDIUM` / `THI_HIGH`                           | 68 / 72                       | Dairy cattle are often given lower bands                                        |
-| Sheep blowfly      | `BLOWFLY_COLD_MEAN_C`                               | 9 °C                          | Below this mean, Low                                                            |
-| Sheep blowfly      | `BLOWFLY_WARM_MEAN_C` / `BLOWFLY_HUMID_PCT`         | 15 °C / 70 %                  | At or above both, High                                                          |
-| Sheep blowfly      | `BLOWFLY_RAIN_MM`                                   | 2 mm                          | Previous day's rain raises one step                                             |
-| Sheep blowfly      | `BLOWFLY_FLEECE_DAYS`                               | 42 days                       | Fleece regrowth after shearing (~6 weeks)                                       |
-| Lamb chill         | Formula coefficients                                | 11.7, 3.1, 40, 481, 418, 0.04 | From secondary sources (Nixon-Smith 1972; Donnelly 1984); originals not checked |
-| Lamb chill         | `CHILL_MEDIUM` / `CHILL_HIGH`                       | 1000 / 1100 kJ/m²/h           | Band edges                                                                      |
-| Lamb chill         | `NEWBORN_DAYS`                                      | 3 days                        | How long after the last lambing date lambs count as newborn                     |
-| Liver fluke        | Formula `n(R − P + 5)` in inches                    | —                             | From secondary sources, not the 1959 paper (Ollerenshaw & Rowlands)             |
-| Liver fluke        | `FLUKE_RAIN_DAY_MM`                                 | 0.2 mm                        | Rain-day threshold (Met Éireann's; others use 1 mm)                             |
-| Liver fluke        | `FLUKE_MONTH_CAP` / `FLUKE_SHOULDER_MONTH_CAP`      | 100 / 50                      | Monthly cap; May and October halved                                             |
-| Liver fluke        | `FLUKE_MEDIUM` / `FLUKE_HIGH`                       | 300 / 400                     | Season-total bands                                                              |
-| Nematodirus        | `NEMATODIRUS_WARMING_C` / `NEMATODIRUS_HATCH_C`     | 8 / 10 °C                     | Soil temperature bands; ~10 °C is the commonly quoted mass-hatch trigger        |
-| Nematodirus        | `HATCH_CARRY_OVER_DAYS`, season months              | 14 days, March–June           | How long larvae count as on pasture after a hatch; the usual spring window      |
+| Module             | Constant                                            | Value                                      | Notes                                                                           |
+| ------------------ | --------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------- |
+| Tick               | `TICK_COLD_MEAN_C`                                  | 5 °C                                       | Below this mean, Low                                                            |
+| Tick               | `TICK_ACTIVE_MEAN_C` / `TICK_HUMID_PCT`             | 7 °C / 80 %                                | At or above both, High                                                          |
+| Tick               | `TICK_HOT_MAX_C` / `TICK_DRY_PCT`                   | 28 °C / 60 %                               | Hot and dry, Low                                                                |
+| Dog heatstroke     | `HEATSTROKE_MEDIUM_MAX_C` / `HEATSTROKE_HIGH_MAX_C` | 20 °C / 25 °C                              | Daily max                                                                       |
+| Cattle heat stress | `THI_MEDIUM` / `THI_HIGH`                           | 68 / 72                                    | Dairy cattle are often given lower bands                                        |
+| Sheep blowfly      | `BLOWFLY_COLD_MEAN_C`                               | 9 °C                                       | Below this mean, Low                                                            |
+| Sheep blowfly      | `BLOWFLY_WARM_MEAN_C` / `BLOWFLY_HUMID_PCT`         | 15 °C / 70 %                               | At or above both, High                                                          |
+| Sheep blowfly      | `BLOWFLY_RAIN_MM`                                   | 2 mm                                       | Previous day's rain raises one step                                             |
+| Sheep blowfly      | `BLOWFLY_FLEECE_DAYS`                               | 42 days                                    | Fleece regrowth after shearing (~6 weeks)                                       |
+| Lamb chill         | Formula coefficients                                | 11.7, 3.1, 40, 481, 418, 0.04              | From secondary sources (Nixon-Smith 1972; Donnelly 1984); originals not checked |
+| Lamb chill         | `CHILL_MEDIUM` / `CHILL_HIGH`                       | 1000 / 1100 kJ/m²/h                        | Band edges                                                                      |
+| Lamb chill         | `NEWBORN_DAYS`                                      | 3 days                                     | How long after the last lambing date lambs count as newborn                     |
+| Liver fluke        | Formula `n(R − P + 5)` in inches                    | —                                          | From secondary sources, not the 1959 paper (Ollerenshaw & Rowlands)             |
+| Liver fluke        | `FLUKE_RAIN_DAY_MM`                                 | 0.2 mm                                     | Rain-day threshold (Met Éireann's; others use 1 mm)                             |
+| Liver fluke        | `FLUKE_MONTH_CAP` / `FLUKE_SHOULDER_MONTH_CAP`      | 100 / 50                                   | Monthly cap; May and October halved                                             |
+| Liver fluke        | `FLUKE_MEDIUM` / `FLUKE_HIGH`                       | 300 / 400                                  | Season-total bands                                                              |
+| Nematodirus        | `NEMATODIRUS_WARMING_C` / `NEMATODIRUS_HATCH_C`     | 8 / 10 °C                                  | Soil temperature bands; ~10 °C is the commonly quoted mass-hatch trigger        |
+| Nematodirus        | `HATCH_CARRY_OVER_DAYS`, season months              | 14 days, March–June                        | How long larvae count as on pasture after a hatch; the usual spring window      |
+| Lungworm           | Temperatures, `RAIN_SPLASH_MM`, signs lag           | 1.4 / 8.8 / 20 / 30.7 °C, 2 mm, 22–26 days | **Published, not guessed:** McCarthy et al. 2022, Vet Parasitol 309:109770      |
+| Lungworm           | `RAIN_SPLASH_WEIGHT`                                | 0.5                                        | How much of a day's dispersal splash accounts for without Pilobolus — ours      |
+| Lungworm           | `LUNGWORM_WINDOW_DAYS` / `LUNGWORM_MIN_WINDOW_DAYS` | 28 / 7 days                                | Trailing window, and the fewest days before a level is given at all — ours      |
+| Lungworm           | `LUNGWORM_MEDIUM` / `LUNGWORM_HIGH`                 | 0.20 / 0.35                                | Bands on mean daily dispersal, set against UK rain-day frequencies — ours       |
 
 ---
 

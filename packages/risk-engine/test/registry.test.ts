@@ -17,6 +17,7 @@ describe('registry', () => {
       'lamb-chill',
       'liver-fluke',
       'nematodirus',
+      'lungworm',
     ]);
     expect(getRiskModules()).toHaveLength(riskModules.length);
   });
