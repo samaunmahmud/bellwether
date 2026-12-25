@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 RiskLevel = Literal["LOW", "MEDIUM", "HIGH"]
+AnimalCategory = Literal["pet", "farm"]
 
 
 @dataclass(frozen=True)
@@ -48,3 +49,15 @@ class DailyRisk:
     level: RiskLevel
     score: int  # 0–100, used for charts
     reason: str
+
+
+@dataclass(frozen=True)
+class RiskContext:
+    """Everything a module may be given besides the forecast itself (mirrors RiskContext in TS)."""
+
+    # Pet regularly walks in long grass or woodland
+    high_exposure_habitat: bool = False
+    # The livestock group being assessed
+    group: GroupContext | None = None
+    # Observed weather before the forecast, oldest first
+    history: list[DailyWeather] | None = None
