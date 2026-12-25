@@ -12,6 +12,16 @@ from .liver_fluke import (
     monthly_fluke_value,
     season_fluke_index,
 )
+from .lungworm import (
+    assess_lungworm,
+    daily_dispersal,
+    dispersal_window,
+    in_lungworm_season,
+    lungworm_applies,
+    lungworm_history_range,
+    lungworm_level,
+    pilobolus_factor,
+)
 from .nematodirus import (
     assess_nematodirus,
     hatch_level,
@@ -52,4 +62,12 @@ __all__ = [
     "hatch_level",
     "in_hatch_season",
     "nematodirus_applies",
+    "assess_lungworm",
+    "daily_dispersal",
+    "dispersal_window",
+    "in_lungworm_season",
+    "lungworm_applies",
+    "lungworm_history_range",
+    "lungworm_level",
+    "pilobolus_factor",
 ]
