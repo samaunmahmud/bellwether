@@ -5,6 +5,7 @@ import { liverFlukeRisk } from './risks/liverFlukeRisk';
 import { nematodirusRisk } from './risks/nematodirusRisk';
 import { sheepBlowflyRisk } from './risks/sheepBlowflyRisk';
 import { tickRisk } from './risks/tickRisk';
+import { transportHeatRisk } from './risks/transportHeatRisk';
 import type { AnimalCategory, DailyWeather, DateRange, RiskContext, RiskModule } from './types';
 
 /**
@@ -19,6 +20,7 @@ export const riskModules: readonly RiskModule[] = [
   lambChillRisk,
   liverFlukeRisk,
   nematodirusRisk,
+  transportHeatRisk,
 ];
 
 export function getRiskModules(category?: AnimalCategory): RiskModule[] {

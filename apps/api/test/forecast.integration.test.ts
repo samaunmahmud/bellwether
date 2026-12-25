@@ -67,6 +67,24 @@ describe('forecast query', () => {
     ]);
   });
 
+  it('leaves the transport module out when nothing comes near the 30°C guidance', async () => {
+    const { gql } = buildTestApp();
+    const res = await gql<ForecastData>(FORECAST, { postcode: 'UB8 3PH', category: 'FARM' });
+    expect(res.data!.forecast.risks.map((r) => r.riskId)).not.toContain('transport-heat');
+  });
+
+  it('adds the transport module on a hot forecast (FR-3.7)', async () => {
+    const { gql } = buildTestApp({
+      weather: fakeWeather(fakeDays(14, { tempMeanC: 27, tempMaxC: 32, humidityMeanPct: 50 }))
+        .client,
+    });
+    const res = await gql<ForecastData>(FORECAST, { postcode: 'UB8 3PH', category: 'FARM' });
+    const transport = res.data!.forecast.risks.find((r) => r.riskId === 'transport-heat')!;
+    expect(transport).toBeDefined();
+    expect(transport.days[0]).toMatchObject({ level: 'HIGH' });
+    expect(transport.days[0]!.reason).toContain('30°C guidance');
+  });
+
   it('passes the long grass / woodland option through to the tick module', async () => {
     const { gql } = buildTestApp({
       weather: fakeWeather(fakeDays(14, { humidityMeanPct: 60 })).client,

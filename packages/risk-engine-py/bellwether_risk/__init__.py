@@ -20,6 +20,15 @@ from .nematodirus import (
 )
 from .sheep_blowfly import assess_sheep_blowfly
 from .tick import assess_tick
+from .transport_heat import (
+    TRANSPORT_DENSITY_CUT_PCT,
+    TRANSPORT_FULL_FLEECE_DAYS,
+    TRANSPORT_GUIDANCE_MAX_C,
+    TRANSPORT_MARGIN_C,
+    apparent_temperature_c,
+    assess_transport_heat,
+    transport_heat_applies,
+)
 from .types import DailyRisk, DailyWeather, DateRange, GroupContext, RiskLevel
 
 __all__ = [
@@ -52,4 +61,11 @@ __all__ = [
     "hatch_level",
     "in_hatch_season",
     "nematodirus_applies",
+    "assess_transport_heat",
+    "apparent_temperature_c",
+    "transport_heat_applies",
+    "TRANSPORT_GUIDANCE_MAX_C",
+    "TRANSPORT_MARGIN_C",
+    "TRANSPORT_DENSITY_CUT_PCT",
+    "TRANSPORT_FULL_FLEECE_DAYS",
 ]

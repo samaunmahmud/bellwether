@@ -12,5 +12,14 @@ export { sheepBlowflyRisk } from './risks/sheepBlowflyRisk';
 export { lambChillRisk, calculateChillIndex } from './risks/lambChillRisk';
 export { liverFlukeRisk } from './risks/liverFlukeRisk';
 export { nematodirusRisk } from './risks/nematodirusRisk';
+export {
+  transportHeatRisk,
+  apparentTemperatureC,
+  transportHeatApplies,
+  TRANSPORT_GUIDANCE_MAX_C,
+  TRANSPORT_MARGIN_C,
+  TRANSPORT_DENSITY_CUT_PCT,
+  TRANSPORT_FULL_FLEECE_DAYS,
+} from './risks/transportHeatRisk';
 export { addDays, daysBetween } from './dates';
 export { suggestedChecks } from './checks';
