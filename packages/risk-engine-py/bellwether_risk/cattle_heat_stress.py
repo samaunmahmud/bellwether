@@ -1,5 +1,7 @@
+from dataclasses import replace
+
 from .levels import clamp_score, to_fixed
-from .types import DailyRisk, DailyWeather, RiskLevel
+from .types import DailyRisk, DailyWeather, GroupContext, RiskLevel
 
 # Band thresholds vary in the literature (dairy cattle are often given lower ones).
 # heuristic TODO(verify source): confirm which THI bands to use and cite them in the README.
@@ -9,6 +11,8 @@ THI_HIGH = 72
 # Range used to map THI onto the 0–100 chart score.
 _THI_SCORE_MIN = 55
 _THI_SCORE_MAX = 85
+
+_HOUSED_NOTE = " (housed: shed conditions may differ from outdoor weather)"
 
 _OUTCOME: dict[RiskLevel, str] = {
     "LOW": "heat stress unlikely",
@@ -36,5 +40,10 @@ def _assess_day(day: DailyWeather) -> DailyRisk:
     return DailyRisk(day.date, level, score, f"THI {to_fixed(thi, 1)}: {_OUTCOME[level]}")
 
 
-def assess_cattle_heat_stress(days: list[DailyWeather]) -> list[DailyRisk]:
-    return [_assess_day(day) for day in days]
+def assess_cattle_heat_stress(
+    days: list[DailyWeather], group: GroupContext | None = None
+) -> list[DailyRisk]:
+    risks = [_assess_day(day) for day in days]
+    if group and group.housed:
+        risks = [replace(r, reason=r.reason + _HOUSED_NOTE) for r in risks]
+    return risks
