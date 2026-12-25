@@ -20,7 +20,8 @@
     "db:test:prepare": "npm run db:test:prepare --workspace=@bellwether/api",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "parity:generate": "npm run parity:generate --workspace=@bellwether/risk-engine"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

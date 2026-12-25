@@ -9,10 +9,13 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "parity:generate": "tsx test/parity/generate.ts"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^2.1.8",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
     "vitest": "^2.1.8"
   }
 }
