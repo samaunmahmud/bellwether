@@ -99,16 +99,16 @@ Many of the costliest problems on a livestock farm are driven by the weather, an
 
 ## Results in numbers
 
-|                      |                                                                                                                                                         |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Risk modules**     | **7 modules**: tick activity, dog heatstroke, cattle heat stress (THI), sheep blowfly strike, newborn lamb chill, liver fluke season, nematodirus hatch |
-| **Tests**            | **1,134 passing**: 154 risk engine, 689 API (including 84 repository contract tests run against real Postgres), 291 frontend                            |
-| **Coverage**         | risk engine **100%** of statements, branches, functions and lines (CI fails below 95%)                                                                  |
-| **Forecast**         | **14 days**, daily and hourly, per livestock group, at the most precise location known (map pin, then field postcode, then farm postcode)               |
-| **Caching**          | postcode lookups kept **30 days**, weather **1 hour**, keyed on rounded coordinates; the app keeps working if Redis is down                             |
-| **Code**             | about **850 lines** of risk engine, **10,200** of API and **13,300** of React (TypeScript, strict mode); 16 database migrations                         |
-| **Decisions**        | **103 recorded decisions** with the reason for each, in [docs/decisions.md](docs/decisions.md)                                                          |
-| **Machine learning** | **None**, by design. Every result can be traced to a rule and a number.                                                                                 |
+|                      |                                                                                                                                                                                                                                         |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Risk modules**     | **7 modules**: tick activity, dog heatstroke, cattle heat stress (THI), sheep blowfly strike, newborn lamb chill, liver fluke season, nematodirus hatch · plus **1 planner**: the silage cutting window                                 |
+| **Tests**            | **1,237 passing** in CI: 233 risk engine, 705 API (including repository contract tests run against real Postgres), 299 frontend · plus a cross-check of the silage arithmetic against an independent implementation, over 2,666 windows |
+| **Coverage**         | risk engine **100%** of statements, branches, functions and lines (CI fails below 95%)                                                                                                                                                  |
+| **Forecast**         | **14 days**, daily and hourly, per livestock group, at the most precise location known (map pin, then field postcode, then farm postcode)                                                                                               |
+| **Caching**          | postcode lookups kept **30 days**, weather **1 hour**, keyed on rounded coordinates; the app keeps working if Redis is down                                                                                                             |
+| **Code**             | about **1,400 lines** of risk engine, **10,400** of API and **13,700** of React (TypeScript, strict mode); 16 database migrations                                                                                                       |
+| **Decisions**        | **110 recorded decisions** with the reason for each, in [docs/decisions.md](docs/decisions.md)                                                                                                                                          |
+| **Machine learning** | **None**, by design. Every result can be traced to a rule and a number.                                                                                                                                                                 |
 
 ---
 
