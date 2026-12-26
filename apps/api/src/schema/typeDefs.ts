@@ -195,6 +195,87 @@ export const typeDefs = /* GraphQL */ `
     precipitationMm: Float!
   }
 
+  "v4.3: what the grass is being cut for — the dry matter band and wilt both depend on it"
+  enum SilageCrop {
+    CLAMP
+    BALE
+  }
+
+  "v4.3: how the cut grass is left — spread wide across the field, or raked into a tight row"
+  enum SwathTreatment {
+    SPREAD
+    ROW
+  }
+
+  enum WindowVerdict {
+    GOOD
+    MARGINAL
+    POOR
+  }
+
+  "v4.3: which ceiling held the drying back over the permitted wilt"
+  enum DryingLimit {
+    WEATHER
+    PLANT
+  }
+
+  input SilageCutInput {
+    crop: SilageCrop!
+    swath: SwathTreatment!
+    "Dry matter of the standing crop, % of fresh weight (test it before cutting)"
+    startingDryMatterPct: Float!
+    "Fresh weight standing in the field, tonnes per hectare"
+    freshYieldTPerHa: Float!
+    "Hour of the day mowing would start, local time"
+    mowHour: Int
+  }
+
+  type DryMatterBand {
+    min: Float!
+    max: Float!
+  }
+
+  type SilageWindow {
+    "The day mowing would start, and the hour, local time"
+    mowDate: String!
+    mowHour: Int!
+    verdict: WindowVerdict!
+    "Hours from mowing to the target band; null when it is not reached inside the wilt"
+    readyAfterHours: Int
+    "Local date and time the crop would be picked up; null when it never gets there"
+    readyAt: String
+    "Hours until the crop passes the top of the band, if it would"
+    tooDryAfterHours: Int
+    maxWiltHours: Int!
+    "Millimetres of water that have to leave the crop to reach the band"
+    waterToRemoveMm: Float!
+    "Millimetres the weather and the plant together allow over the permitted wilt"
+    dryingAvailableMm: Float!
+    limitedBy: DryingLimit!
+    rainOnSwathMm: Float!
+    rainBeforeMowMm: Float!
+    "Dry matter at pick-up, %. Indicative: it is weather, not a measurement"
+    projectedDryMatterPct: Float!
+    reason: String!
+  }
+
+  type SilagePlan {
+    "Where the forecast was taken, and which field it belongs to"
+    location: GeoPoint!
+    fieldId: ID
+    fieldName: String
+    generatedAt: String!
+    crop: SilageCrop!
+    swath: SwathTreatment!
+    "The dry matter the crop is aiming for, from AHDB and BRP Manual 5"
+    band: DryMatterBand!
+    maxWiltHours: Int!
+    "Every mowing day the forecast can answer for, soonest first"
+    windows: [SilageWindow!]!
+    "The best of them: the best verdict, earliest first. Null when there are none"
+    best: SilageWindow
+  }
+
   type FarmStats {
     totalHead: Int!
     sheep: Int!
@@ -972,6 +1053,8 @@ export const typeDefs = /* GraphQL */ `
     registerEvents(farmId: ID!): [RegisterEvent!]!
     "v3: the medicine cabinet, soonest expiry first"
     medicines(farmId: ID!): [MedicineItem!]!
+    "v4.3: when the weather allows grass to be cut and wilted to target dry matter"
+    silagePlan(farmId: ID!, fieldId: ID, input: SilageCutInput!): SilagePlan!
   }
 
   type Mutation {

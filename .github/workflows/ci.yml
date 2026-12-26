@@ -54,6 +54,22 @@ jobs:
       - run: pip install -e '.[dev]'
       - run: pytest
 
+  # The silage planner's arithmetic, checked against an implementation written from the same
+  # sources but keeping an explicit book of masses rather than millimetres (v4.3).
+  silage-reference:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - run: python3 packages/risk-engine/reference/silage_reference.py
+
   # The production images must keep building (deploy prep, step 7).
   docker:
     runs-on: ubuntu-24.04
