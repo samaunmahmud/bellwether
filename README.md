@@ -158,7 +158,15 @@ One page, and one email a day, that answers: **which animals, in which fields, n
   <img src="docs/screenshots/heatmap.webp" alt="The risk heatmap with Mule ewes, Monday 19 October selected: High, mild conditions, raised because the flock was shorn 120 days ago" width="820" />
 </p>
 
-### 6. Fields, groups and grazing
+### 6. When can we cut?
+
+Cutting silage is a bet on the weather. This page reads the fortnight ahead and, for every day the grass could be mown, says **when it would be ready, when it would be too dry, and what would go wrong** — with the arithmetic shown rather than only a verdict.
+
+The sourced constraints do the deciding: the dry matter bands ([AHDB](https://ahdb.org.uk/knowledge-library/adapting-silage-making-to-dry-weather): clamp 28–32%, baled 35–45%) and the maximum wilt (24 hours for a clamp, 48 for bales — [Making grass silage for Better Returns](https://projectblue.blob.core.windows.net/media/Default/Beef%20&%20Lamb/MakingGrassBR_191002_WEB-1.pdf)). How much water has to leave the crop is arithmetic from the farmer's own figures, and two independent ceilings cap how fast it can go: the weather's drying demand, and the rate cut grass can physically lose water at ([Farmers Weekly](https://www.fwi.co.uk/livestock/grassland-management/6-tips-on-producing-grass-silage-at-optimal-dry-matter): 100 litres per tonne per hour for two hours, then 20). The page says which of the two was the limit, so the farmer knows whether to wait for better weather or spread the swath.
+
+It is also honest about its edges. The share of reference evapotranspiration a lying swath achieves, and how much rain spoils it, are **our assumptions, not a source's** — the page says so and links all three sources so the farmer can disagree. Growth stage is not modelled at all, and AHDB says it matters more to the feed value than anything else under the farmer's control.
+
+### 7. Fields, groups and grazing
 
 Fields on an OpenStreetMap map, coloured by whether they are grazed or resting and for how long, so the farmer can plan rotations. Moving a pin or a group is one click.
 
@@ -172,13 +180,13 @@ A group's own page charts its worm egg counts and body condition, lists its trea
 
 ![Mule ewes group: worm egg count and body condition charts, tagged animals, treatment and check forms](docs/screenshots/group.webp)
 
-### 7. Tagged animals
+### 8. Tagged animals
 
 Groups stay the unit for head counts and forecasts, but a cow, a ram or a pedigree ewe can be followed on its own: ear tag, name, sex, breed, age and group.
 
 ![Tagged animals: cattle and sheep with UK ear tags, breeds, ages and groups](docs/screenshots/tagged.webp)
 
-### 8. Tasks, with a board and a calendar
+### 9. Tasks, with a board and a calendar
 
 Tasks for the whole farm or a group, assigned to a team member, repeating if needed. A list or a board, and a progress ring at the top.
 
@@ -190,7 +198,7 @@ The calendar puts tasks, withdrawal end dates, seasons (lambing, calving), recor
 
 ![Farm calendar for October 2026 with tasks, records and withdrawal ends](docs/screenshots/calendar.webp)
 
-### 9. Ready for inspection: register, medicines and treatments
+### 10. Ready for inspection: register, medicines and treatments
 
 The **holding register** keeps births, deaths, moves on and off, and tag replacements with a running head count, plus weights, worm egg counts and condition scores. Download as CSV or print. Mistakes are voided with a reason, never silently deleted.
 
@@ -204,19 +212,19 @@ The **medicine cabinet** flags what's out of date or expiring soon. Treatments f
 
 ![Treatment records: date, group, product, batch, animals, given by, reason and withdrawal end dates, with CSV and print](docs/screenshots/records.webp)
 
-### 10. Documents
+### 11. Documents
 
 Vet reports, passports, TB test certificates, movement licences, insurance and receipts, attached to the farm, a group or a tagged animal. Anything expiring within 30 days is flagged at the top. File types are checked from the file's first bytes, not its name.
 
 ![Documents: expiring-soon list, and cards for a TB test certificate, feed invoice, insurance schedule, movement licence, cattle passport and flock health plan](docs/screenshots/documents.webp)
 
-### 11. Cameras and counting
+### 12. Cameras and counting
 
 Use the phone as a camera on the animals (snapshots are saved to the farm's documents) and count a group through a gate with **tap-to-count**, compared with the head count on record. CCTV cameras are links to their own viewer pages. No machine learning: Bellwether doesn't try to diagnose or count from images.
 
 ![Cameras and counting: phone camera panel, tap-to-count tally, CCTV links](docs/screenshots/cameras.webp)
 
-### 12. The farm's people, contacts and emergencies
+### 13. The farm's people, contacts and emergencies
 
 Share a farm by email invitation as **Owner**, **Worker** (records treatments, moves groups, does tasks) or **Viewer** (reads only).
 
@@ -230,7 +238,7 @@ The **Emergency** button is on every page. It lists out-of-hours numbers first, 
 
 ![Emergency page: call your vet now, out-of-hours lines first](docs/screenshots/emergency.webp)
 
-### 13. Pets
+### 14. Pets
 
 Each pet has a record card (date of birth, breed, sex, microchip), a health plan with countdowns and opt-in email reminders, a weight chart, a **walk planner** that picks the cooler hours, its own tick and heatstroke forecast, a log and private documents.
 
@@ -238,13 +246,13 @@ Each pet has a record card (date of birth, breed, sex, microchip), a health plan
 
 ![My pets: Bess, worming due today, and Tom, worming overdue](docs/screenshots/pets.webp)
 
-### 14. Command palette
+### 15. Command palette
 
 `⌘K` / `Ctrl+K` jumps to any page, farm, group or pet.
 
 ![Command palette finding the medicine cabinet](docs/screenshots/command.webp)
 
-### 15. Dark mode and four colour schemes
+### 16. Dark mode and four colour schemes
 
 The theme follows the device, or switches with one click. Each scheme (Pasture, Heather, Loch, Peat) has its own light and dark palette, and risk colours stay the same in all of them.
 
@@ -260,7 +268,7 @@ The theme follows the device, or switches with one click. Each scheme (Pasture, 
 | :----------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------: |
 | <img src="docs/screenshots/dark-briefing.webp" alt="Morning briefing in the dark theme" width="270" /> | <img src="docs/screenshots/dark-map.webp" alt="Farm map in the dark theme" width="270" /> | <img src="docs/screenshots/dark-login.webp" alt="Login page in the dark theme" width="270" /> |
 
-### 16. On a phone, in the field
+### 17. On a phone, in the field
 
 Bellwether is built phone-first for people standing in a field: big tap targets, the Emergency button in the header, and nothing that scrolls sideways. It **installs to the Home Screen** and still shows pages you've opened when there's no signal (saving waits for a connection, and says so).
 
@@ -393,12 +401,23 @@ interface RiskModule {
 
 `calculateTHI`, the chill index and the Ollerenshaw sum are exported as their own functions and tested against hand-worked values.
 
+### Planners: a different shape of answer
+
+A risk module scores each day. Some questions are not shaped like that, so they live in `src/planners` instead of the registry and have their own return type.
+
+| Planner           | Question                                           | How it answers                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Silage window** | Can we cut, and when would it be ready to pick up? | Walks each possible wilt hour by hour. Water to remove = fresh yield (kg/m²) × (1 − DM_start / DM_target). Each hour the crop may lose the lower of the weather's drying demand (FAO-56 ET0, less a swath factor) and the plant's own ceiling (100 L/t/h for 2 h, then 20), minus the rain to dry off again. Reports the hour the band is reached, the hour it is passed, and which ceiling bound it. |
+
+**The maths is written twice.** `packages/risk-engine/reference/silage_reference.py` implements the silage planner independently — from the same sources, but keeping an explicit book of kilogrammes of dry matter and water instead of working in millimetres — and CI compares the two over 400 generated forecasts. Writing it twice caught a fixed 24-hour wilt that over-dried in good weather, and floating-point ties at the threshold that moved the pick-up by a whole hour.
+
 ### Honesty over false precision
 
 - **Every threshold is a named constant** at the top of its module, commented as a heuristic and marked `TODO(verify source)`. None is presented as validated.
 - **No invented citations.** Where a formula was read from secondary sources (the chill index, the Ollerenshaw index) the code and this README say so.
 - **Known weak spots are stated.** A 2023 evaluation in the _Veterinary Record_ (Howell et al.) found the Ollerenshaw index not sensitive enough to rely on alone as an early warning, so Bellwether shows it as one season-level signal among several.
 - **Some risks are deliberately not modelled.** Fleas live indoors with central heating all year, so weather is a poor predictor; Bellwether doesn't pretend otherwise.
+- **Sourced and unsourced figures are kept apart, in the code and on the page.** The silage planner's dry matter bands and wilt limits are cited to AHDB and Farmers Weekly; the swath and rain factors are ours, and the page says so rather than letting them pass as agronomy.
 - **No product or dose advice, enforced by a test.** Suggested checks are general husbandry ("Check the flock daily for signs of strike", "Speak to your vet or adviser about flystrike prevention"), and a test fails if any of them mentions mg, ml/kg or a dose.
 
 ### Thresholds still to verify
@@ -423,6 +442,11 @@ interface RiskModule {
 | Liver fluke        | `FLUKE_MEDIUM` / `FLUKE_HIGH`                       | 300 / 400                     | Season-total bands                                                              |
 | Nematodirus        | `NEMATODIRUS_WARMING_C` / `NEMATODIRUS_HATCH_C`     | 8 / 10 °C                     | Soil temperature bands; ~10 °C is the commonly quoted mass-hatch trigger        |
 | Nematodirus        | `HATCH_CARRY_OVER_DAYS`, season months              | 14 days, March–June           | How long larvae count as on pasture after a hatch; the usual spring window      |
+| Silage window      | `SWATH_FACTOR`                                      | 0.9 spread / 0.5 in a row     | Share of reference evapotranspiration a lying swath is credited with; ours      |
+| Silage window      | `RAIN_RETENTION`                                    | 0.5 spread / 1.0 in a row     | Share of rain on the swath that must be dried off again; ours                   |
+| Silage window      | `RAIN_MARGINAL_MM` / `RAIN_SPOILED_MM`              | 1 mm / 5 mm                   | No source gives millimetres of rain that spoil a swath                          |
+| Silage window      | `DRYING_START_HOUR` / `DRYING_END_HOUR`             | 07:00 / 19:00                 | The day's ET0 is spread evenly across these hours                               |
+| Silage window      | `WET_GROUND_RAIN_MM`                                | 25 mm over 3 days             | Rough stand-in for whether the ground will carry machinery                      |
 
 ---
 

@@ -24,11 +24,13 @@ import { createFarmResolvers } from './resolvers/farms';
 import { createMemberResolvers } from './resolvers/members';
 import { createRecordsResolvers } from './resolvers/records';
 import { createRegisterResolvers } from './resolvers/register';
+import { createSilageResolvers } from './resolvers/silage';
 import { typeDefs } from './schema/typeDefs';
 import { createAuthService } from './services/authService';
 import { createDemoFarmService } from './services/demoFarmService';
 import { createInsightsService } from './services/insightsService';
 import { createRegisterService } from './services/registerService';
+import { createSilageService } from './services/silageService';
 import { createBriefingService } from './services/briefingService';
 import { createFarmService } from './services/farmService';
 import { createForecastService } from './services/forecastService';
@@ -122,6 +124,12 @@ export function createServices(deps: AppDeps) {
     locations,
     now: deps.now,
   });
+  const silageService = createSilageService({
+    farmService,
+    forecastService,
+    locations,
+    now: deps.now,
+  });
   const keepingService = createKeepingService({
     keeping: deps.keeping,
     animals: deps.animals,
@@ -143,6 +151,7 @@ export function createServices(deps: AppDeps) {
   });
   return {
     keepingService,
+    silageService,
     demoAccountService,
     forecastService,
     registerService,
@@ -188,6 +197,7 @@ export function createApp(deps: AppDeps, services: AppServices = createServices(
       animals: deps.animals,
       keepingService: services.keepingService,
     }),
+    createSilageResolvers({ silageService: services.silageService }),
     createBriefingResolvers({
       farmService,
       taskService,

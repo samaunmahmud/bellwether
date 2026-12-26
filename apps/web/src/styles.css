@@ -5353,3 +5353,86 @@ a.contact__call--urgent {
 .camera-links .panel__head button {
   gap: 6px;
 }
+
+/* --- When can we cut? (v4.3) --- */
+.silage-form fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.silage-form__help {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.silage-table {
+  margin-top: 8px;
+}
+
+.silage-table__date {
+  display: block;
+  font-weight: 600;
+}
+
+.silage-table__hour {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* The word in the pill carries the verdict; colour only repeats it (A44). */
+.pill--good {
+  border: 2px solid var(--low);
+  background: var(--low-bg);
+  color: var(--low);
+  font-weight: 700;
+}
+
+.pill--marginal {
+  border: 2px solid var(--medium);
+  background: var(--medium-bg);
+  color: var(--medium);
+  font-weight: 700;
+}
+
+.pill--poor {
+  border: 2px solid var(--high);
+  background: var(--high-bg);
+  color: var(--high);
+  font-weight: 700;
+}
+
+.silage-working {
+  margin: 16px 0;
+}
+
+.silage-working summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.silage-working p {
+  max-width: 70ch;
+}
+
+@media (min-width: 700px) {
+  .silage-form fieldset {
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .silage-form fieldset > legend {
+    grid-column: 1 / -1;
+  }
+
+  .silage-form__help {
+    grid-column: 2;
+  }
+}

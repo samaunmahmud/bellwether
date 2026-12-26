@@ -8,6 +8,7 @@ export const FARM_PAGES: ReadonlyArray<{ label: string; path: string; icon: Icon
   { label: 'Livestock', path: '/livestock', icon: 'livestock' },
   { label: 'Tagged animals', path: '/animals', icon: 'tag' },
   { label: 'Weather and risk', path: '/outlook', icon: 'outlook' },
+  { label: 'When can we cut?', path: '/silage', icon: 'grass' },
   { label: 'Calendar', path: '/calendar', icon: 'calendar' },
   { label: 'Tasks', path: '/tasks', icon: 'tasks' },
   { label: 'Holding register', path: '/register', icon: 'register' },

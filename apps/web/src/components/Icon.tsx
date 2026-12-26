@@ -50,6 +50,8 @@ const PATHS = {
   download: 'M12 4v11m-5-5 5 5 5-5M5 20h14',
   camera: 'M4 8h3l2-3h6l2 3h3v11H4zm8 2.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',
   cctv: 'M3 7l13-3 2 6-13 3zm4 5 1 4H4m14-7 3 1',
+  grass:
+    'M3 20h18M7 20c0-4-1-6-3-8 3 0 5 2 5 5m3 3c0-6-1-9-3-12 3 1 5 5 5 9m3 3c0-4 1-7 3-9-3 0-5 3-5 6',
 } as const;
 
 export type IconName = keyof typeof PATHS;

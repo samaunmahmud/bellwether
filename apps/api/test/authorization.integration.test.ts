@@ -366,6 +366,18 @@ const CROSS_USER: Record<string, Attempt> = {
     const res = await bob(`query ($id: ID!) { medicines(farmId: $id) { id } }`, { id: ann.farmId });
     expect(code(res)).toBe('NOT_FOUND');
   },
+  silagePlan: async (bob, ann) => {
+    const res = await bob(
+      `query ($id: ID!) {
+        silagePlan(
+          farmId: $id
+          input: { crop: CLAMP, swath: SPREAD, startingDryMatterPct: 18, freshYieldTPerHa: 25 }
+        ) { maxWiltHours }
+      }`,
+      { id: ann.farmId },
+    );
+    expect(code(res)).toBe('NOT_FOUND');
+  },
   recordRegisterEvent: async (bob, ann) => {
     const res = await bob(
       `mutation ($groupId: ID!) {
@@ -543,6 +555,7 @@ const ANONYMOUS_CALLS: Record<string, string> = {
   holdingRegister: `query { holdingRegister(farmId: "x") { headCountAfter } }`,
   registerEvents: `query { registerEvents(farmId: "x") { id } }`,
   medicines: `query { medicines(farmId: "x") { id } }`,
+  silagePlan: `query { silagePlan(farmId: "x", input: { crop: CLAMP, swath: SPREAD, startingDryMatterPct: 18, freshYieldTPerHa: 25 }) { maxWiltHours } }`,
   recordRegisterEvent: `mutation { recordRegisterEvent(input: { groupId: "x", kind: DEATH, date: "2026-06-01", count: 1 }) { id } }`,
   voidRegisterEvent: `mutation { voidRegisterEvent(id: "x", reason: "x") { id } }`,
   addMedicine: `mutation { addMedicine(farmId: "x", input: { productName: "X" }) { id } }`,

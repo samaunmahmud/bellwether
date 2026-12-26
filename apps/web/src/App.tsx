@@ -17,6 +17,7 @@ import { FarmDashboardPage } from './pages/FarmDashboardPage';
 import { FarmMapPage } from './pages/FarmMapPage';
 import { MedicinesPage } from './pages/MedicinesPage';
 import { OutlookPage } from './pages/OutlookPage';
+import { SilagePage } from './pages/SilagePage';
 import { RegisterPage } from './pages/RegisterPage';
 import { FarmPage } from './pages/FarmPage';
 import { FarmSettingsPage } from './pages/FarmSettingsPage';
@@ -47,6 +48,7 @@ export function App() {
           <Route path="/farms/:id/livestock" element={signedIn(<FarmPage />)} />
           <Route path="/farms/:id/map" element={signedIn(<FarmMapPage />)} />
           <Route path="/farms/:id/outlook" element={signedIn(<OutlookPage />)} />
+          <Route path="/farms/:id/silage" element={signedIn(<SilagePage />)} />
           <Route path="/farms/:id/calendar" element={signedIn(<CalendarPage />)} />
           <Route path="/farms/:id/register" element={signedIn(<RegisterPage />)} />
           <Route path="/farms/:id/medicines" element={signedIn(<MedicinesPage />)} />
