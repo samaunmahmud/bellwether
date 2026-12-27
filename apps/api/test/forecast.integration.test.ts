@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MemoryCache } from '../src/cache/cache';
 import type { WeatherClient } from '../src/clients/weatherClient';
-import { brokenCache, buildTestApp, fakeDays, fakeWeather } from './fakes';
+import { brokenCache, buildTestApp, fakeDays, fakeEnsemble, fakeWeather } from './fakes';
 
 const FORECAST = /* GraphQL */ `
   query Forecast($postcode: String!, $category: AnimalCategory!, $exposure: Boolean) {
@@ -134,5 +134,122 @@ describe('forecast query', () => {
       expect(res.errors).toBeUndefined();
       expect(res.data!.forecast.risks).toHaveLength(2);
     });
+  });
+});
+
+const CONFIDENCE = /* GraphQL */ `
+  query Confidence($postcode: String!, $category: AnimalCategory!) {
+    forecast(postcode: $postcode, category: $category) {
+      risks {
+        riskId
+        days {
+          date
+          level
+          confidence {
+            memberCount
+            agreement
+            agreementLabel
+            probability {
+              LOW
+              MEDIUM
+              HIGH
+            }
+            atOrAbove {
+              MEDIUM
+              HIGH
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+interface ConfidenceData {
+  forecast: {
+    risks: Array<{
+      riskId: string;
+      days: Array<{
+        date: string;
+        level: string;
+        confidence: {
+          memberCount: number;
+          agreement: number;
+          agreementLabel: string;
+          probability: { LOW: number; MEDIUM: number; HIGH: number };
+          atOrAbove: { MEDIUM: number; HIGH: number };
+        };
+      }>;
+    }>;
+  };
+}
+
+const tickDays = (data: ConfidenceData) =>
+  data.forecast.risks.find((r) => r.riskId === 'tick')!.days;
+
+describe('forecast confidence', () => {
+  const ask = async (gql: ReturnType<typeof buildTestApp>['gql']) => {
+    const res = await gql<ConfidenceData>(CONFIDENCE, { postcode: 'UB8 3PH', category: 'PET' });
+    expect(res.errors).toBeUndefined();
+    return res.data!;
+  };
+
+  it('reports the spread across ensemble members', async () => {
+    // Tick risk is HIGH at mean >= 7C with humidity >= 80%. fakeDays is 12C and 85%, so
+    // members shifted more than 5C down fall below the threshold: 1 of 4 here.
+    const ensemble = fakeEnsemble([0, -1, -2, -6]);
+    const { gql } = buildTestApp({ ensemble: ensemble.client });
+
+    const day = tickDays(await ask(gql))[0]!;
+
+    expect(day.level).toBe('HIGH');
+    expect(day.confidence.memberCount).toBe(4);
+    expect(day.confidence.probability.HIGH).toBeCloseTo(0.75, 10);
+    expect(day.confidence.atOrAbove.MEDIUM).toBeCloseTo(1, 10);
+    expect(day.confidence.agreementLabel).toBe('STRONG');
+  });
+
+  it('falls back to the single forecast when the ensemble service is down', async () => {
+    const ensemble = fakeEnsemble([0], fakeDays(), { fails: true });
+    const { gql } = buildTestApp({ ensemble: ensemble.client });
+
+    const day = tickDays(await ask(gql))[0]!;
+
+    // The user still gets their forecast; it just claims no spread.
+    expect(day.level).toBe('HIGH');
+    expect(day.confidence.memberCount).toBe(1);
+    expect(day.confidence.agreementLabel).toBe('SINGLE_FORECAST');
+    expect(ensemble.calls).toHaveLength(1);
+  });
+
+  it('reports SINGLE_FORECAST when no ensemble client is configured at all', async () => {
+    const { gql } = buildTestApp();
+
+    const day = tickDays(await ask(gql))[0]!;
+
+    expect(day.confidence.agreementLabel).toBe('SINGLE_FORECAST');
+    expect(day.confidence.memberCount).toBe(1);
+  });
+
+  it('stops at the last day at least half the members reach', async () => {
+    // Four members: one runs the full 14 days, three stop at day 10, so days 11-14 are left
+    // to a single member and dropped rather than shown as a one-member probability.
+    const ensemble = fakeEnsemble([0, 0, 0, 0], fakeDays(), { horizons: [14, 10, 10, 10] });
+    const { gql } = buildTestApp({ ensemble: ensemble.client });
+
+    const days = tickDays(await ask(gql));
+
+    expect(days).toHaveLength(10);
+    expect(days.at(-1)!.confidence.memberCount).toBe(4);
+  });
+
+  it('asks the ensemble service once per location, then serves it from the cache', async () => {
+    const ensemble = fakeEnsemble([0, -1]);
+    const { gql } = buildTestApp({ ensemble: ensemble.client });
+
+    await ask(gql);
+    await ask(gql);
+
+    expect(ensemble.calls).toHaveLength(1);
   });
 });

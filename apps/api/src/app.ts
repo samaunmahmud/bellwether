@@ -4,6 +4,7 @@ import { readCookie, SESSION_COOKIE } from './auth/cookies';
 import { createScryptHasher, type PasswordHasher } from './auth/passwords';
 import type { Cache } from './cache/cache';
 import type { PostcodeClient } from './clients/postcodesClient';
+import type { EnsembleWeatherClient } from './clients/ensembleWeatherClient';
 import type { WeatherClient } from './clients/weatherClient';
 import type { EmailSender } from './email/emailSender';
 import type { Logger } from './logger';
@@ -41,6 +42,8 @@ import { createTaskService } from './services/taskService';
 export interface AppDeps {
   postcodes: PostcodeClient;
   weather: WeatherClient;
+  /** Optional: without it, risks come from the single deterministic forecast. */
+  ensemble?: EnsembleWeatherClient;
   cache: Cache;
   animals: AnimalRepository;
   farms: FarmRepository;
