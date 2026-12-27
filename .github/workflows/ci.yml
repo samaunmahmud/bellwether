@@ -54,6 +54,32 @@ jobs:
       - run: pip install -e '.[dev]'
       - run: pytest
 
+  # The ensemble statistics are checked against an independent implementation: the TypeScript
+  # engine writes what it makes of the shared fixture, then numpy recomputes the same figures in
+  # Python and compares. The committed golden file must not move unnoticed either.
+  ensemble-reference:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run test/ensembleReference.export.test.ts
+        working-directory: packages/risk-engine
+      - name: The committed statistics match what the engine produces now
+        run: git diff --exit-code -- packages/risk-engine/test/fixtures/ensemble-stats.json
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[dev]'
+        working-directory: packages/risk-engine-py
+      - run: pytest tests/test_ensemble_reference.py -v
+        working-directory: packages/risk-engine-py
+
   # The production images must keep building (deploy prep, step 7).
   docker:
     runs-on: ubuntu-24.04

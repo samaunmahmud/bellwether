@@ -1,11 +1,24 @@
 export type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH';
 export type AnimalCategory = 'PET' | 'FARM';
 
+/** How much the members of the ensemble forecast agree about a day. */
+export type Agreement = 'SINGLE_FORECAST' | 'UNANIMOUS' | 'STRONG' | 'SPLIT';
+
+export interface RiskConfidence {
+  memberCount: number;
+  probability: Record<RiskLevel, number>;
+  atOrAbove: { MEDIUM: number; HIGH: number };
+  agreement: number;
+  agreementLabel: Agreement;
+}
+
 export interface DailyRisk {
   date: string;
   level: RiskLevel;
   score: number;
   reason: string;
+  /** Absent where a query does not ask for it, e.g. the farm heatmap. */
+  confidence?: RiskConfidence;
 }
 
 export interface RiskForecast {

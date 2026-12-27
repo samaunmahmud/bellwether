@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/samaunmahmud/bellwether/actions/workflows/ci.yml"><img src="https://github.com/samaunmahmud/bellwether/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/tests-1%2C134_passing-2d6a4f?style=flat-square" alt="1,134 tests passing" />
+  <img src="https://img.shields.io/badge/tests-1%2C227_passing-2d6a4f?style=flat-square" alt="1,227 tests passing" />
   <img src="https://img.shields.io/badge/risk_engine_coverage-100%25-2d6a4f?style=flat-square" alt="Risk engine coverage 100%" />
   <img src="https://img.shields.io/badge/status-working_prototype-b5651d?style=flat-square" alt="Status: working prototype" />
 </p>
@@ -44,7 +44,7 @@
 - **What it is:** a web app (installable on a phone) for UK livestock farmers and pet owners. Enter a postcode, or set up your farm, and see the next 14 days as **Low / Medium / High risk per animal group, per day, with the reason in words**.
 - **Who it's for:** sheep and cattle farmers, the people who work with them, their vets and advisers, and dog and cat owners.
 - **What makes it different:** the risk engine is **deterministic and explainable**. No machine learning, no black box: every level comes from a named rule with a named threshold, and the reason says which weather caused it ("Peak THI 74 around 3pm: heat stress likely"). It is honest about what it doesn't know.
-- **What it's built from:** a pure TypeScript risk engine with **100% test coverage**, a GraphQL API on Node with Postgres (Prisma) and Redis, a React front end, and **1,134 automated tests** run by GitHub Actions on every push, including a contract suite against a real Postgres.
+- **What it's built from:** a pure TypeScript risk engine with **100% test coverage**, a GraphQL API on Node with Postgres (Prisma) and Redis, a React front end, and **1,227 automated tests** run by GitHub Actions on every push, including a contract suite against a real Postgres.
 
 ## Contents
 
@@ -99,16 +99,16 @@ Many of the costliest problems on a livestock farm are driven by the weather, an
 
 ## Results in numbers
 
-|                      |                                                                                                                                                         |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Risk modules**     | **7 modules**: tick activity, dog heatstroke, cattle heat stress (THI), sheep blowfly strike, newborn lamb chill, liver fluke season, nematodirus hatch |
-| **Tests**            | **1,134 passing**: 154 risk engine, 689 API (including 84 repository contract tests run against real Postgres), 291 frontend                            |
-| **Coverage**         | risk engine **100%** of statements, branches, functions and lines (CI fails below 95%)                                                                  |
-| **Forecast**         | **14 days**, daily and hourly, per livestock group, at the most precise location known (map pin, then field postcode, then farm postcode)               |
-| **Caching**          | postcode lookups kept **30 days**, weather **1 hour**, keyed on rounded coordinates; the app keeps working if Redis is down                             |
-| **Code**             | about **850 lines** of risk engine, **10,200** of API and **13,300** of React (TypeScript, strict mode); 16 database migrations                         |
-| **Decisions**        | **103 recorded decisions** with the reason for each, in [docs/decisions.md](docs/decisions.md)                                                          |
-| **Machine learning** | **None**, by design. Every result can be traced to a rule and a number.                                                                                 |
+|                      |                                                                                                                                                          |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Risk modules**     | **7 modules**: tick activity, dog heatstroke, cattle heat stress (THI), sheep blowfly strike, newborn lamb chill, liver fluke season, nematodirus hatch  |
+| **Tests**            | **1,227 passing**: 214 risk engine, 708 API (including 84 repository contract tests run against real Postgres), 305 frontend, plus 86 in the Python port |
+| **Coverage**         | risk engine **100%** of statements, branches, functions and lines (CI fails below 95%)                                                                   |
+| **Forecast**         | **14 days**, daily and hourly, per livestock group, at the most precise location known (map pin, then field postcode, then farm postcode)                |
+| **Caching**          | postcode lookups kept **30 days**, weather **1 hour**, keyed on rounded coordinates; the app keeps working if Redis is down                              |
+| **Code**             | about **850 lines** of risk engine, **10,200** of API and **13,300** of React (TypeScript, strict mode); 16 database migrations                          |
+| **Decisions**        | **103 recorded decisions** with the reason for each, in [docs/decisions.md](docs/decisions.md)                                                           |
+| **Machine learning** | **None**, by design. Every result can be traced to a rule and a number.                                                                                  |
 
 ---
 
@@ -393,6 +393,30 @@ interface RiskModule {
 
 `calculateTHI`, the chill index and the Ollerenshaw sum are exported as their own functions and tested against hand-worked values.
 
+### How sure the forecast is
+
+The rules are deterministic. The weather they read is not, and a Low/Medium/High for day 13 from one forecast run claims a confidence nobody has. So Bellwether reads an **ensemble** forecast — the same weather model run many times from slightly different starting points — and runs the same rules over **every member**:
+
+```ts
+assessEnsemble(sheepBlowflyRisk, members, ctx); // → level, plus the share of members behind it
+```
+
+Each day then carries how much the forecast agrees with itself:
+
+| Field            | Meaning                                                      |
+| ---------------- | ------------------------------------------------------------ |
+| `probability`    | share of members at Low, Medium and High (sums to 1)         |
+| `atOrAbove`      | share reaching at least Medium, at least High                |
+| `agreement`      | share agreeing with the level shown                          |
+| `agreementLabel` | `UNANIMOUS` · `STRONG` (≥ 70%) · `SPLIT` · `SINGLE_FORECAST` |
+| `memberCount`    | how many members covered the day                             |
+
+The interface says it in words before colour: _"19 of 31 forecasts say High"_, and under a Medium headline, _"9 of 31 forecasts go as far as High"_ — a minority worth planning around is never averaged away. Day one is usually unanimous; day twelve usually is not, and now it looks like it.
+
+If the ensemble service is down, the single forecast is wrapped as one member and labelled `SINGLE_FORECAST`: the forecast still arrives, it just claims no spread it hasn't got.
+
+**The statistics are checked against an independent implementation.** The TypeScript engine writes what it makes of a shared fixture; the Python port in `packages/risk-engine-py` reassesses the same members and recomputes the probabilities, survival function, headline level and agreement with numpy, then compares. The `ensemble-reference` CI job runs both and also fails if the committed figures move unnoticed. Injecting a deliberate error into the TypeScript output makes four of the nine checks fail, so the comparison is doing work.
+
 ### Honesty over false precision
 
 - **Every threshold is a named constant** at the top of its module, commented as a heuristic and marked `TODO(verify source)`. None is presented as validated.
@@ -541,7 +565,7 @@ All configuration is in environment variables; see [.env.example](.env.example):
 GitHub Actions runs lint, format check, typecheck, all tests with coverage (against a Postgres service container) and the production build on every push and pull request, then builds both Docker images.
 
 ```bash
-npm test                                  # 1,134 tests (Postgres contract tests run when TEST_DATABASE_URL is set)
+npm test                                  # 1,227 tests (Postgres contract tests run when TEST_DATABASE_URL is set)
 npm run test:coverage -w @bellwether/risk-engine   # 154 tests, 100% coverage
 ```
 

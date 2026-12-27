@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { shortDay } from '../dates';
 import type { RiskForecast } from '../types';
+import { ConfidenceNote } from './ConfidenceNote';
 import { RiskBadge } from './RiskBadge';
 import { RiskChart } from './RiskChart';
 
@@ -22,6 +23,7 @@ export function RiskCard({ risk }: { risk: RiskForecast }) {
       </header>
 
       {today && <p className="card__reason">{today.reason}</p>}
+      {today?.confidence && <ConfidenceNote confidence={today.confidence} level={today.level} />}
 
       <RiskChart days={risk.days} title={risk.name} />
 
@@ -30,7 +32,14 @@ export function RiskCard({ risk }: { risk: RiskForecast }) {
           <li key={d.date} className="days__row">
             <span className="days__date">{shortDay(d.date)}</span>
             <RiskBadge level={d.level} />
-            <span className="days__reason">{d.reason}</span>
+            <span className="days__reason">
+              {d.reason}
+              {d.confidence && d.confidence.agreementLabel !== 'SINGLE_FORECAST' && (
+                <span className="days__agreement">
+                  {Math.round(d.confidence.agreement * 100)}% of forecasts agree
+                </span>
+              )}
+            </span>
           </li>
         ))}
       </ul>

@@ -27,3 +27,26 @@ describe('RiskCard', () => {
     expect(rows()).toHaveLength(3);
   });
 });
+
+describe('RiskCard confidence', () => {
+  it('shows how much the forecast agrees with itself for today', () => {
+    render(<RiskCard risk={tickForecast} />);
+
+    expect(screen.getByText('95% agree')).toBeInTheDocument();
+    expect(screen.getByText('29 of 31 forecasts say High.')).toBeInTheDocument();
+  });
+
+  it('shows the agreement beside each day in the list', () => {
+    render(<RiskCard risk={tickForecast} />);
+
+    expect(screen.getAllByText(/% of forecasts agree/).length).toBeGreaterThan(1);
+  });
+
+  it('shows the spread for every day once the list is expanded', async () => {
+    render(<RiskCard risk={tickForecast} />);
+
+    await userEvent.click(screen.getByRole('button', { name: /show all 14 days/i }));
+
+    expect(screen.getAllByText(/% of forecasts agree/)).toHaveLength(14);
+  });
+});

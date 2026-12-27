@@ -2,7 +2,8 @@ import { existsSync } from 'node:fs';
 import type { AppDeps } from './app';
 import { createRedisCache, MemoryCache } from './cache/cache';
 import { createPostcodesIoClient } from './clients/postcodesClient';
-import { createOpenMeteoClient } from './clients/weatherClient';
+import { createOpenMeteoEnsembleClient } from './clients/ensembleWeatherClient';
+import { createOpenMeteoClient, FORECAST_DAYS } from './clients/weatherClient';
 import { loadConfig } from './config';
 import { createPrismaClient } from './db/prisma';
 import { createLoggingSender, createSmtpSender } from './email/emailSender';
@@ -47,9 +48,18 @@ export function buildRuntime() {
   if (!prisma) logger.warn('DATABASE_URL not set, all data is kept in memory only');
   if (!config.smtpUrl) logger.warn('SMTP_URL not set, briefing emails are logged, not sent');
 
+  const ensembleOff = config.weatherEnsembleModel === 'off';
+  if (ensembleOff) logger.warn('WEATHER_ENSEMBLE_MODEL=off, risks come from one forecast only');
+
   const deps: AppDeps = {
     postcodes: createPostcodesIoClient(config.postcodesApiBase),
     weather: createOpenMeteoClient(config.weatherApiBase, fetch, config.weatherArchiveApiBase),
+    ensemble: ensembleOff
+      ? undefined
+      : createOpenMeteoEnsembleClient(config.weatherEnsembleApiBase, {
+          model: config.weatherEnsembleModel,
+          forecastDays: FORECAST_DAYS,
+        }),
     cache,
     animals: prisma ? new PrismaAnimalRepository(prisma) : new InMemoryAnimalRepository(),
     farms: prisma ? new PrismaFarmRepository(prisma) : new InMemoryFarmRepository(),

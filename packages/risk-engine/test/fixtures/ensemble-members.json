@@ -1,0 +1,3505 @@
+{
+  "model": "synthetic",
+  "firstDate": "2026-04-06",
+  "members": [
+    {
+      "memberId": 0,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.2,
+          "tempMaxC": 11,
+          "tempMinC": 1.7,
+          "humidityMeanPct": 77.5,
+          "precipitationMm": 2.1
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.7,
+          "tempMaxC": 11.9,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 81.7,
+          "precipitationMm": 2.3
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.3,
+          "tempMaxC": 13.1,
+          "tempMinC": 2.6,
+          "humidityMeanPct": 81.7,
+          "precipitationMm": 1.4
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 8.4,
+          "tempMaxC": 14,
+          "tempMinC": 2.9,
+          "humidityMeanPct": 81.5,
+          "precipitationMm": 1.3
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 6.8,
+          "tempMaxC": 12.5,
+          "tempMinC": 2.5,
+          "humidityMeanPct": 77.7,
+          "precipitationMm": 3
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 5.9,
+          "tempMaxC": 10.2,
+          "tempMinC": 0.6,
+          "humidityMeanPct": 73.6,
+          "precipitationMm": 5.5
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 5.1,
+          "tempMaxC": 9.3,
+          "tempMinC": -0.2,
+          "humidityMeanPct": 71.7,
+          "precipitationMm": 0.9
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 8.4,
+          "tempMaxC": 13.4,
+          "tempMinC": 2.9,
+          "humidityMeanPct": 80.9,
+          "precipitationMm": 5
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 9.1,
+          "tempMaxC": 14.7,
+          "tempMinC": 3.7,
+          "humidityMeanPct": 90.5,
+          "precipitationMm": 3.9
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 9.4,
+          "tempMaxC": 14.4,
+          "tempMinC": 3.5,
+          "humidityMeanPct": 76.7,
+          "precipitationMm": 2
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 6.9,
+          "tempMaxC": 11.5,
+          "tempMinC": 2.7,
+          "humidityMeanPct": 75.8,
+          "precipitationMm": 1.8
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 6.3,
+          "tempMaxC": 10.5,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 79,
+          "precipitationMm": 4.6
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 8,
+          "tempMaxC": 13.5,
+          "tempMinC": 3.2,
+          "humidityMeanPct": 78.7,
+          "precipitationMm": 0.2
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 8.7,
+          "tempMaxC": 14.2,
+          "tempMinC": 3.4,
+          "humidityMeanPct": 78,
+          "precipitationMm": 3.2
+        }
+      ]
+    },
+    {
+      "memberId": 1,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.4,
+          "tempMaxC": 12.4,
+          "tempMinC": 1.1,
+          "humidityMeanPct": 77.8,
+          "precipitationMm": 2.5
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.5,
+          "tempMaxC": 12.2,
+          "tempMinC": 3.1,
+          "humidityMeanPct": 80.5,
+          "precipitationMm": 0.2
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 6.9,
+          "tempMaxC": 12.4,
+          "tempMinC": 2,
+          "humidityMeanPct": 86.4,
+          "precipitationMm": 1.7
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 8.4,
+          "tempMaxC": 13.2,
+          "tempMinC": 3.4,
+          "humidityMeanPct": 84.9,
+          "precipitationMm": 2.4
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 6.9,
+          "tempMaxC": 12.9,
+          "tempMinC": 1.1,
+          "humidityMeanPct": 83.5,
+          "precipitationMm": 2.9
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 7.4,
+          "tempMaxC": 11.5,
+          "tempMinC": 3,
+          "humidityMeanPct": 72.9,
+          "precipitationMm": 3.9
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 7.3,
+          "tempMaxC": 12.8,
+          "tempMinC": 3,
+          "humidityMeanPct": 79.7,
+          "precipitationMm": 2.7
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 6.4,
+          "tempMaxC": 11.3,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 81.4,
+          "precipitationMm": 4.4
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 8.7,
+          "tempMaxC": 14.1,
+          "tempMinC": 3,
+          "humidityMeanPct": 77,
+          "precipitationMm": 3.7
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 7.2,
+          "tempMaxC": 12.4,
+          "tempMinC": 2.3,
+          "humidityMeanPct": 82.3,
+          "precipitationMm": 0.1
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 7.5,
+          "tempMaxC": 12.2,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 88.7,
+          "precipitationMm": 0.6
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 8.8,
+          "tempMaxC": 14.8,
+          "tempMinC": 4,
+          "humidityMeanPct": 87.9,
+          "precipitationMm": 0.7
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 8.9,
+          "tempMaxC": 14.2,
+          "tempMinC": 4.6,
+          "humidityMeanPct": 66.3,
+          "precipitationMm": 3.4
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 6.4,
+          "tempMaxC": 11,
+          "tempMinC": 1.1,
+          "humidityMeanPct": 71.4,
+          "precipitationMm": 2.7
+        }
+      ]
+    },
+    {
+      "memberId": 2,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.5,
+          "tempMaxC": 11,
+          "tempMinC": 2,
+          "humidityMeanPct": 76.3,
+          "precipitationMm": 5.2
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.1,
+          "tempMaxC": 11.1,
+          "tempMinC": 2.5,
+          "humidityMeanPct": 79.8,
+          "precipitationMm": 0.8
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 6.6,
+          "tempMaxC": 12.3,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 84.8,
+          "precipitationMm": 3.9
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7.4,
+          "tempMaxC": 11.9,
+          "tempMinC": 2.9,
+          "humidityMeanPct": 82,
+          "precipitationMm": 5.8
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 6.2,
+          "tempMaxC": 10.5,
+          "tempMinC": 0.6,
+          "humidityMeanPct": 85.1,
+          "precipitationMm": 4.1
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 6.9,
+          "tempMaxC": 11.4,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 80.8,
+          "precipitationMm": 3.1
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 6,
+          "tempMaxC": 11.9,
+          "tempMinC": 0.8,
+          "humidityMeanPct": 76.1,
+          "precipitationMm": 3.1
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 6.5,
+          "tempMaxC": 10.9,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 81.4,
+          "precipitationMm": 3.4
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 9.1,
+          "tempMaxC": 14,
+          "tempMinC": 3.5,
+          "humidityMeanPct": 81.5,
+          "precipitationMm": 3.5
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 6.7,
+          "tempMaxC": 11.2,
+          "tempMinC": 2.5,
+          "humidityMeanPct": 94.7,
+          "precipitationMm": 0.5
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 5.6,
+          "tempMaxC": 10.8,
+          "tempMinC": -0.1,
+          "humidityMeanPct": 92.8,
+          "precipitationMm": 4
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 5.3,
+          "tempMaxC": 10.7,
+          "tempMinC": -0.1,
+          "humidityMeanPct": 77.5,
+          "precipitationMm": 3.3
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 4.9,
+          "tempMaxC": 9,
+          "tempMinC": 0.4,
+          "humidityMeanPct": 90.7,
+          "precipitationMm": 5.8
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 7.5,
+          "tempMaxC": 12.8,
+          "tempMinC": 2.2,
+          "humidityMeanPct": 92.5,
+          "precipitationMm": 4.5
+        }
+      ]
+    },
+    {
+      "memberId": 3,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.1,
+          "tempMaxC": 10.1,
+          "tempMinC": 1.1,
+          "humidityMeanPct": 79.4,
+          "precipitationMm": 3.9
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.4,
+          "tempMaxC": 12.1,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 79.4,
+          "precipitationMm": 3.1
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.1,
+          "tempMaxC": 11.3,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 82,
+          "precipitationMm": 2.9
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7.4,
+          "tempMaxC": 11.4,
+          "tempMinC": 3.1,
+          "humidityMeanPct": 85.7,
+          "precipitationMm": 4.7
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 6,
+          "tempMaxC": 11.9,
+          "tempMinC": 1,
+          "humidityMeanPct": 83.6,
+          "precipitationMm": 2.8
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 6.4,
+          "tempMaxC": 11,
+          "tempMinC": 1,
+          "humidityMeanPct": 77.5,
+          "precipitationMm": 1.3
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 5.5,
+          "tempMaxC": 9.6,
+          "tempMinC": 1.3,
+          "humidityMeanPct": 83.3,
+          "precipitationMm": 0.1
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 7,
+          "tempMaxC": 11.4,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 82.8,
+          "precipitationMm": 1.6
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 8.2,
+          "tempMaxC": 13.7,
+          "tempMinC": 3.7,
+          "humidityMeanPct": 80.5,
+          "precipitationMm": 3.1
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 8.8,
+          "tempMaxC": 14.3,
+          "tempMinC": 3.7,
+          "humidityMeanPct": 79.9,
+          "precipitationMm": 2.8
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 5.8,
+          "tempMaxC": 10.4,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 89.8,
+          "precipitationMm": 3.2
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 7.4,
+          "tempMaxC": 11.5,
+          "tempMinC": 1.5,
+          "humidityMeanPct": 80.2,
+          "precipitationMm": 1.3
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 4.3,
+          "tempMaxC": 9.9,
+          "tempMinC": -0.1,
+          "humidityMeanPct": 79.6,
+          "precipitationMm": 1.3
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 4.2,
+          "tempMaxC": 8.2,
+          "tempMinC": -0.7,
+          "humidityMeanPct": 77.8,
+          "precipitationMm": 3.4
+        }
+      ]
+    },
+    {
+      "memberId": 4,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.4,
+          "tempMaxC": 10.9,
+          "tempMinC": 1.7,
+          "humidityMeanPct": 77.1,
+          "precipitationMm": 4.3
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.4,
+          "tempMaxC": 11.5,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 83.5,
+          "precipitationMm": 5.9
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.7,
+          "tempMaxC": 13.1,
+          "tempMinC": 3.1,
+          "humidityMeanPct": 81,
+          "precipitationMm": 0.5
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 8.2,
+          "tempMaxC": 13.7,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 84.7,
+          "precipitationMm": 0.7
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 8,
+          "tempMaxC": 12.8,
+          "tempMinC": 3.3,
+          "humidityMeanPct": 82.9,
+          "precipitationMm": 2.4
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 5.9,
+          "tempMaxC": 11.4,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 73.1,
+          "precipitationMm": 5.6
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 5.2,
+          "tempMaxC": 10.7,
+          "tempMinC": 0.2,
+          "humidityMeanPct": 73.8,
+          "precipitationMm": 5.1
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 7,
+          "tempMaxC": 12.1,
+          "tempMinC": 1.3,
+          "humidityMeanPct": 80.7,
+          "precipitationMm": 1
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 9.3,
+          "tempMaxC": 14.6,
+          "tempMinC": 4.4,
+          "humidityMeanPct": 90.1,
+          "precipitationMm": 4
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 7.2,
+          "tempMaxC": 11.7,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 92.9,
+          "precipitationMm": 1.5
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 6.1,
+          "tempMaxC": 11.1,
+          "tempMinC": 1,
+          "humidityMeanPct": 89,
+          "precipitationMm": 5.1
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 6.8,
+          "tempMaxC": 11.5,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 85.9,
+          "precipitationMm": 5.6
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 6.6,
+          "tempMaxC": 10.9,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 90,
+          "precipitationMm": 5.7
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 6.2,
+          "tempMaxC": 11.6,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 92.6,
+          "precipitationMm": 4.1
+        }
+      ]
+    },
+    {
+      "memberId": 5,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.7,
+          "tempMaxC": 10.9,
+          "tempMinC": 2.6,
+          "humidityMeanPct": 77.5,
+          "precipitationMm": 0.3
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.1,
+          "tempMaxC": 12.7,
+          "tempMinC": 2.3,
+          "humidityMeanPct": 78.3,
+          "precipitationMm": 4
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.4,
+          "tempMaxC": 12.1,
+          "tempMinC": 1.5,
+          "humidityMeanPct": 80.2,
+          "precipitationMm": 0.7
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 6.7,
+          "tempMaxC": 12.7,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 86.6,
+          "precipitationMm": 2.9
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 5.9,
+          "tempMaxC": 11.1,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 80.5,
+          "precipitationMm": 1
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 7,
+          "tempMaxC": 11.2,
+          "tempMinC": 1.6,
+          "humidityMeanPct": 73.3,
+          "precipitationMm": 3.2
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 6.5,
+          "tempMaxC": 11.6,
+          "tempMinC": 2.3,
+          "humidityMeanPct": 80.8,
+          "precipitationMm": 0.3
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 5.5,
+          "tempMaxC": 11.3,
+          "tempMinC": 0.3,
+          "humidityMeanPct": 81.7,
+          "precipitationMm": 4.2
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 6,
+          "tempMaxC": 11,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 80.3,
+          "precipitationMm": 4.4
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 8.3,
+          "tempMaxC": 13.1,
+          "tempMinC": 3.3,
+          "humidityMeanPct": 88.9,
+          "precipitationMm": 1
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 5,
+          "tempMaxC": 9.6,
+          "tempMinC": 0.7,
+          "humidityMeanPct": 88.2,
+          "precipitationMm": 4.8
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 8.7,
+          "tempMaxC": 12.9,
+          "tempMinC": 3,
+          "humidityMeanPct": 82.7,
+          "precipitationMm": 4.7
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 4.1,
+          "tempMaxC": 8.6,
+          "tempMinC": -1.7,
+          "humidityMeanPct": 82.8,
+          "precipitationMm": 2.2
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 9.9,
+          "tempMaxC": 15,
+          "tempMinC": 4.5,
+          "humidityMeanPct": 80.6,
+          "precipitationMm": 3.9
+        }
+      ]
+    },
+    {
+      "memberId": 6,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.1,
+          "tempMaxC": 10.1,
+          "tempMinC": 0.7,
+          "humidityMeanPct": 79.9,
+          "precipitationMm": 1.4
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7,
+          "tempMaxC": 12.6,
+          "tempMinC": 2.3,
+          "humidityMeanPct": 78.4,
+          "precipitationMm": 6
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 6.8,
+          "tempMaxC": 12.2,
+          "tempMinC": 1.5,
+          "humidityMeanPct": 83.1,
+          "precipitationMm": 1
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7.7,
+          "tempMaxC": 13.4,
+          "tempMinC": 2.9,
+          "humidityMeanPct": 88.2,
+          "precipitationMm": 5.9
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 6.3,
+          "tempMaxC": 12,
+          "tempMinC": 0.7,
+          "humidityMeanPct": 78.1,
+          "precipitationMm": 0.6
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 5.6,
+          "tempMaxC": 11.2,
+          "tempMinC": 0.3,
+          "humidityMeanPct": 83.3,
+          "precipitationMm": 1.7
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 6.6,
+          "tempMaxC": 10.7,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 84.5,
+          "precipitationMm": 2
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 6.7,
+          "tempMaxC": 11.6,
+          "tempMinC": 1.5,
+          "humidityMeanPct": 75.2,
+          "precipitationMm": 1
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 8.5,
+          "tempMaxC": 13.7,
+          "tempMinC": 3.1,
+          "humidityMeanPct": 91.8,
+          "precipitationMm": 3.4
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 5.9,
+          "tempMaxC": 10.9,
+          "tempMinC": 0.2,
+          "humidityMeanPct": 85.6,
+          "precipitationMm": 2.2
+        }
+      ]
+    },
+    {
+      "memberId": 7,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.8,
+          "tempMaxC": 12.5,
+          "tempMinC": 1.9,
+          "humidityMeanPct": 79.2,
+          "precipitationMm": 2.9
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.9,
+          "tempMaxC": 12.9,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 79,
+          "precipitationMm": 3.9
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7,
+          "tempMaxC": 12.2,
+          "tempMinC": 1.1,
+          "humidityMeanPct": 83.5,
+          "precipitationMm": 0.3
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 8.3,
+          "tempMaxC": 13.7,
+          "tempMinC": 3.4,
+          "humidityMeanPct": 79.9,
+          "precipitationMm": 2.1
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 7.2,
+          "tempMaxC": 11.3,
+          "tempMinC": 1.3,
+          "humidityMeanPct": 81.6,
+          "precipitationMm": 4.2
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 6.9,
+          "tempMaxC": 11.3,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 78.6,
+          "precipitationMm": 3.4
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 5.3,
+          "tempMaxC": 9.7,
+          "tempMinC": -0.2,
+          "humidityMeanPct": 84.7,
+          "precipitationMm": 2.8
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 7.8,
+          "tempMaxC": 12.4,
+          "tempMinC": 1.9,
+          "humidityMeanPct": 77.6,
+          "precipitationMm": 1.1
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 5.4,
+          "tempMaxC": 10.2,
+          "tempMinC": -0.6,
+          "humidityMeanPct": 89.2,
+          "precipitationMm": 0.2
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 8.4,
+          "tempMaxC": 12.9,
+          "tempMinC": 3.2,
+          "humidityMeanPct": 83.8,
+          "precipitationMm": 1.5
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 8.5,
+          "tempMaxC": 14.2,
+          "tempMinC": 2.6,
+          "humidityMeanPct": 83.2,
+          "precipitationMm": 3.1
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 5.8,
+          "tempMaxC": 10.4,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 68.4,
+          "precipitationMm": 3
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 5.4,
+          "tempMaxC": 10.6,
+          "tempMinC": 0.3,
+          "humidityMeanPct": 69.1,
+          "precipitationMm": 3.2
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 9.3,
+          "tempMaxC": 14.6,
+          "tempMinC": 5,
+          "humidityMeanPct": 91.6,
+          "precipitationMm": 4.2
+        }
+      ]
+    },
+    {
+      "memberId": 8,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.2,
+          "tempMaxC": 11.6,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 78.2,
+          "precipitationMm": 3.9
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.8,
+          "tempMaxC": 11.6,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 82.6,
+          "precipitationMm": 0.2
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.9,
+          "tempMaxC": 13.4,
+          "tempMinC": 2,
+          "humidityMeanPct": 84.3,
+          "precipitationMm": 0.3
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 8.2,
+          "tempMaxC": 12.2,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 79.3,
+          "precipitationMm": 0.8
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 6.6,
+          "tempMaxC": 12.3,
+          "tempMinC": 2.5,
+          "humidityMeanPct": 83.3,
+          "precipitationMm": 2.6
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 5.2,
+          "tempMaxC": 10.7,
+          "tempMinC": 1.1,
+          "humidityMeanPct": 83,
+          "precipitationMm": 1.7
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 7.6,
+          "tempMaxC": 12.4,
+          "tempMinC": 1.6,
+          "humidityMeanPct": 73.5,
+          "precipitationMm": 3.8
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 7.1,
+          "tempMaxC": 11.5,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 74.2,
+          "precipitationMm": 5
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 5.9,
+          "tempMaxC": 11,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 77.7,
+          "precipitationMm": 0.7
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 8.2,
+          "tempMaxC": 12.3,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 88.2,
+          "precipitationMm": 1.6
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 8.7,
+          "tempMaxC": 12.8,
+          "tempMinC": 4.2,
+          "humidityMeanPct": 84.1,
+          "precipitationMm": 5.8
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 6.6,
+          "tempMaxC": 11.8,
+          "tempMinC": 0.7,
+          "humidityMeanPct": 70.8,
+          "precipitationMm": 4.9
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 4.3,
+          "tempMaxC": 8.8,
+          "tempMinC": 0.3,
+          "humidityMeanPct": 83.9,
+          "precipitationMm": 0.1
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 6.8,
+          "tempMaxC": 12.5,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 82.3,
+          "precipitationMm": 4.7
+        }
+      ]
+    },
+    {
+      "memberId": 9,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.4,
+          "tempMaxC": 11.9,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 76.8,
+          "precipitationMm": 2.5
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.4,
+          "tempMaxC": 11.8,
+          "tempMinC": 2,
+          "humidityMeanPct": 83,
+          "precipitationMm": 0.4
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 6.6,
+          "tempMaxC": 10.9,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 81.8,
+          "precipitationMm": 1.5
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7,
+          "tempMaxC": 11.1,
+          "tempMinC": 1.3,
+          "humidityMeanPct": 87.4,
+          "precipitationMm": 0.7
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 7,
+          "tempMaxC": 11.5,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 75.3,
+          "precipitationMm": 2.3
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 7.1,
+          "tempMaxC": 11.2,
+          "tempMinC": 2.9,
+          "humidityMeanPct": 71.6,
+          "precipitationMm": 2.1
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 6.7,
+          "tempMaxC": 11.6,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 73.6,
+          "precipitationMm": 0.9
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 8.1,
+          "tempMaxC": 12.7,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 90.2,
+          "precipitationMm": 1.2
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 6.7,
+          "tempMaxC": 11.5,
+          "tempMinC": 1.5,
+          "humidityMeanPct": 85.9,
+          "precipitationMm": 1.9
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 6.2,
+          "tempMaxC": 11.8,
+          "tempMinC": 0.3,
+          "humidityMeanPct": 76.5,
+          "precipitationMm": 5.7
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 8.7,
+          "tempMaxC": 12.9,
+          "tempMinC": 4.1,
+          "humidityMeanPct": 72.4,
+          "precipitationMm": 5.5
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 6.5,
+          "tempMaxC": 11.4,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 77.6,
+          "precipitationMm": 5.5
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 3.7,
+          "tempMaxC": 9.1,
+          "tempMinC": -1.2,
+          "humidityMeanPct": 73.3,
+          "precipitationMm": 2.4
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 8.8,
+          "tempMaxC": 14.6,
+          "tempMinC": 4.1,
+          "humidityMeanPct": 71.4,
+          "precipitationMm": 4.8
+        }
+      ]
+    },
+    {
+      "memberId": 10,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.6,
+          "tempMaxC": 11,
+          "tempMinC": 2.6,
+          "humidityMeanPct": 76,
+          "precipitationMm": 4.6
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.8,
+          "tempMaxC": 11.6,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 82.9,
+          "precipitationMm": 5.5
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 6.3,
+          "tempMaxC": 10.3,
+          "tempMinC": 1.7,
+          "humidityMeanPct": 85.2,
+          "precipitationMm": 4.5
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 8.4,
+          "tempMaxC": 14.2,
+          "tempMinC": 4.1,
+          "humidityMeanPct": 84.8,
+          "precipitationMm": 3.5
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 7.5,
+          "tempMaxC": 13.4,
+          "tempMinC": 3.1,
+          "humidityMeanPct": 76.9,
+          "precipitationMm": 3.4
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 6,
+          "tempMaxC": 11.4,
+          "tempMinC": 1,
+          "humidityMeanPct": 77.3,
+          "precipitationMm": 5.5
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 7.6,
+          "tempMaxC": 12.5,
+          "tempMinC": 1.9,
+          "humidityMeanPct": 79.1,
+          "precipitationMm": 4.4
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 8.5,
+          "tempMaxC": 13.2,
+          "tempMinC": 4.3,
+          "humidityMeanPct": 74,
+          "precipitationMm": 1.6
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 6.1,
+          "tempMaxC": 10.1,
+          "tempMinC": 1,
+          "humidityMeanPct": 76.8,
+          "precipitationMm": 2.1
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 7.8,
+          "tempMaxC": 12.3,
+          "tempMinC": 1.9,
+          "humidityMeanPct": 76.6,
+          "precipitationMm": 4
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 6.2,
+          "tempMaxC": 10.8,
+          "tempMinC": 1.6,
+          "humidityMeanPct": 78.5,
+          "precipitationMm": 4.1
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 8.1,
+          "tempMaxC": 13.1,
+          "tempMinC": 3.8,
+          "humidityMeanPct": 73.3,
+          "precipitationMm": 4.9
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 7.9,
+          "tempMaxC": 13.6,
+          "tempMinC": 3.5,
+          "humidityMeanPct": 78.8,
+          "precipitationMm": 3.8
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 8.1,
+          "tempMaxC": 13.7,
+          "tempMinC": 3.5,
+          "humidityMeanPct": 73.9,
+          "precipitationMm": 5.9
+        }
+      ]
+    },
+    {
+      "memberId": 11,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.5,
+          "tempMaxC": 10.7,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 76.9,
+          "precipitationMm": 1.2
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.3,
+          "tempMaxC": 13.2,
+          "tempMinC": 1.3,
+          "humidityMeanPct": 81.8,
+          "precipitationMm": 0.3
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.6,
+          "tempMaxC": 11.9,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 86.1,
+          "precipitationMm": 2.2
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7.3,
+          "tempMaxC": 12.7,
+          "tempMinC": 2.7,
+          "humidityMeanPct": 88.1,
+          "precipitationMm": 2.1
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 8.1,
+          "tempMaxC": 13,
+          "tempMinC": 2.2,
+          "humidityMeanPct": 82.2,
+          "precipitationMm": 4.1
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 6,
+          "tempMaxC": 10.8,
+          "tempMinC": 0.6,
+          "humidityMeanPct": 82,
+          "precipitationMm": 5.9
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 5,
+          "tempMaxC": 9.1,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 85.4,
+          "precipitationMm": 4.2
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 8.5,
+          "tempMaxC": 13.3,
+          "tempMinC": 3.3,
+          "humidityMeanPct": 75,
+          "precipitationMm": 1.1
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 5.9,
+          "tempMaxC": 10.1,
+          "tempMinC": 0.6,
+          "humidityMeanPct": 92.1,
+          "precipitationMm": 5.5
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 5.6,
+          "tempMaxC": 10,
+          "tempMinC": 0.7,
+          "humidityMeanPct": 94.6,
+          "precipitationMm": 1
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 5.6,
+          "tempMaxC": 11.3,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 79.5,
+          "precipitationMm": 5.9
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 9.3,
+          "tempMaxC": 13.4,
+          "tempMinC": 3.3,
+          "humidityMeanPct": 79.2,
+          "precipitationMm": 4.3
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 9.1,
+          "tempMaxC": 14,
+          "tempMinC": 3.2,
+          "humidityMeanPct": 85.7,
+          "precipitationMm": 4.1
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 7.7,
+          "tempMaxC": 12.3,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 75.1,
+          "precipitationMm": 4.6
+        }
+      ]
+    },
+    {
+      "memberId": 12,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.6,
+          "tempMaxC": 11.9,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 78.5,
+          "precipitationMm": 5.6
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.2,
+          "tempMaxC": 11.8,
+          "tempMinC": 2.5,
+          "humidityMeanPct": 80.9,
+          "precipitationMm": 0.3
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 6.4,
+          "tempMaxC": 11.8,
+          "tempMinC": 1.7,
+          "humidityMeanPct": 82.6,
+          "precipitationMm": 5.8
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7.9,
+          "tempMaxC": 13.7,
+          "tempMinC": 2.3,
+          "humidityMeanPct": 85.3,
+          "precipitationMm": 1.6
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 7.8,
+          "tempMaxC": 12.8,
+          "tempMinC": 2.7,
+          "humidityMeanPct": 75.5,
+          "precipitationMm": 3.6
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 7.6,
+          "tempMaxC": 11.7,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 72.4,
+          "precipitationMm": 5.1
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 5.8,
+          "tempMaxC": 11.1,
+          "tempMinC": 1.5,
+          "humidityMeanPct": 83,
+          "precipitationMm": 0.4
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 7.2,
+          "tempMaxC": 12.9,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 82.6,
+          "precipitationMm": 2.9
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 6.7,
+          "tempMaxC": 11.7,
+          "tempMinC": 0.7,
+          "humidityMeanPct": 86.7,
+          "precipitationMm": 3.1
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 7.7,
+          "tempMaxC": 12,
+          "tempMinC": 2.6,
+          "humidityMeanPct": 90.8,
+          "precipitationMm": 4.4
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 8.6,
+          "tempMaxC": 13.6,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 85.2,
+          "precipitationMm": 3.9
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 7,
+          "tempMaxC": 12.1,
+          "tempMinC": 1,
+          "humidityMeanPct": 73.9,
+          "precipitationMm": 4.3
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 4.7,
+          "tempMaxC": 9,
+          "tempMinC": -0.7,
+          "humidityMeanPct": 82.5,
+          "precipitationMm": 3.6
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 5.6,
+          "tempMaxC": 9.9,
+          "tempMinC": 1.1,
+          "humidityMeanPct": 81.6,
+          "precipitationMm": 2.6
+        }
+      ]
+    },
+    {
+      "memberId": 13,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.4,
+          "tempMaxC": 10.6,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 78.4,
+          "precipitationMm": 3.8
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.9,
+          "tempMaxC": 11.8,
+          "tempMinC": 1.1,
+          "humidityMeanPct": 82.8,
+          "precipitationMm": 3.9
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.7,
+          "tempMaxC": 11.9,
+          "tempMinC": 3.1,
+          "humidityMeanPct": 86.5,
+          "precipitationMm": 0.9
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 6.9,
+          "tempMaxC": 12.7,
+          "tempMinC": 1.9,
+          "humidityMeanPct": 84.1,
+          "precipitationMm": 6
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 7.7,
+          "tempMaxC": 12.5,
+          "tempMinC": 3.2,
+          "humidityMeanPct": 75.6,
+          "precipitationMm": 2.3
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 6.1,
+          "tempMaxC": 12,
+          "tempMinC": 0.8,
+          "humidityMeanPct": 82.4,
+          "precipitationMm": 0.6
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 6.7,
+          "tempMaxC": 12,
+          "tempMinC": 1.5,
+          "humidityMeanPct": 84.6,
+          "precipitationMm": 1.3
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 7.1,
+          "tempMaxC": 12.7,
+          "tempMinC": 2.2,
+          "humidityMeanPct": 77.4,
+          "precipitationMm": 5.6
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 6.7,
+          "tempMaxC": 11.6,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 75.9,
+          "precipitationMm": 4.7
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 7,
+          "tempMaxC": 11.3,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 78.4,
+          "precipitationMm": 5
+        }
+      ]
+    },
+    {
+      "memberId": 14,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.7,
+          "tempMaxC": 10.9,
+          "tempMinC": 0.8,
+          "humidityMeanPct": 76.9,
+          "precipitationMm": 3.2
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.6,
+          "tempMaxC": 12.2,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 83.2,
+          "precipitationMm": 5.6
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.2,
+          "tempMaxC": 11.8,
+          "tempMinC": 2.6,
+          "humidityMeanPct": 83.4,
+          "precipitationMm": 5.5
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7.1,
+          "tempMaxC": 12.3,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 84.4,
+          "precipitationMm": 6
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 8,
+          "tempMaxC": 12.8,
+          "tempMinC": 3.2,
+          "humidityMeanPct": 76.2,
+          "precipitationMm": 1.1
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 6.6,
+          "tempMaxC": 11.6,
+          "tempMinC": 0.8,
+          "humidityMeanPct": 77.8,
+          "precipitationMm": 2.7
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 6,
+          "tempMaxC": 10.5,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 78,
+          "precipitationMm": 3.2
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 5.7,
+          "tempMaxC": 11.5,
+          "tempMinC": 0.1,
+          "humidityMeanPct": 75.4,
+          "precipitationMm": 5.2
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 5.5,
+          "tempMaxC": 11.4,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 82.1,
+          "precipitationMm": 0.5
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 8.7,
+          "tempMaxC": 14.1,
+          "tempMinC": 3.8,
+          "humidityMeanPct": 76.8,
+          "precipitationMm": 3.4
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 5.8,
+          "tempMaxC": 10.5,
+          "tempMinC": 0.5,
+          "humidityMeanPct": 80.6,
+          "precipitationMm": 3
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 6.9,
+          "tempMaxC": 12.5,
+          "tempMinC": 1.7,
+          "humidityMeanPct": 87.5,
+          "precipitationMm": 0.6
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 4.3,
+          "tempMaxC": 9.3,
+          "tempMinC": -1.3,
+          "humidityMeanPct": 85.7,
+          "precipitationMm": 5
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 8.3,
+          "tempMaxC": 14.2,
+          "tempMinC": 3.6,
+          "humidityMeanPct": 86.5,
+          "precipitationMm": 3.2
+        }
+      ]
+    },
+    {
+      "memberId": 15,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.4,
+          "tempMaxC": 12.1,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 78.4,
+          "precipitationMm": 0
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.3,
+          "tempMaxC": 13.2,
+          "tempMinC": 2.2,
+          "humidityMeanPct": 83.1,
+          "precipitationMm": 2.3
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.3,
+          "tempMaxC": 12,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 82.2,
+          "precipitationMm": 3.5
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 6.8,
+          "tempMaxC": 11.5,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 83.3,
+          "precipitationMm": 1.6
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 7.1,
+          "tempMaxC": 12,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 77.3,
+          "precipitationMm": 1.2
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 7.7,
+          "tempMaxC": 12.6,
+          "tempMinC": 3.3,
+          "humidityMeanPct": 75.2,
+          "precipitationMm": 3.5
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 4.9,
+          "tempMaxC": 10.1,
+          "tempMinC": -0.2,
+          "humidityMeanPct": 85,
+          "precipitationMm": 5.5
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 6,
+          "tempMaxC": 10.8,
+          "tempMinC": 0.5,
+          "humidityMeanPct": 80.3,
+          "precipitationMm": 3.8
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 8,
+          "tempMaxC": 12.5,
+          "tempMinC": 3.6,
+          "humidityMeanPct": 79.7,
+          "precipitationMm": 2.3
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 9.3,
+          "tempMaxC": 15.3,
+          "tempMinC": 4.9,
+          "humidityMeanPct": 95.5,
+          "precipitationMm": 3.1
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 5.3,
+          "tempMaxC": 10.6,
+          "tempMinC": -0.3,
+          "humidityMeanPct": 80.8,
+          "precipitationMm": 5.3
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 6,
+          "tempMaxC": 11.4,
+          "tempMinC": 0.3,
+          "humidityMeanPct": 79.6,
+          "precipitationMm": 5.6
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 7.9,
+          "tempMaxC": 13.6,
+          "tempMinC": 3.7,
+          "humidityMeanPct": 81.5,
+          "precipitationMm": 0.5
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 8.7,
+          "tempMaxC": 12.9,
+          "tempMinC": 4,
+          "humidityMeanPct": 94.5,
+          "precipitationMm": 5.3
+        }
+      ]
+    },
+    {
+      "memberId": 16,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.7,
+          "tempMaxC": 11.7,
+          "tempMinC": 1,
+          "humidityMeanPct": 76.8,
+          "precipitationMm": 4.2
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.4,
+          "tempMaxC": 11.6,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 79.6,
+          "precipitationMm": 3.2
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 6.5,
+          "tempMaxC": 11.9,
+          "tempMinC": 2.2,
+          "humidityMeanPct": 79.3,
+          "precipitationMm": 3.5
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 6.8,
+          "tempMaxC": 12.7,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 83,
+          "precipitationMm": 1
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 7.6,
+          "tempMaxC": 13.4,
+          "tempMinC": 1.9,
+          "humidityMeanPct": 81.8,
+          "precipitationMm": 4.6
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 6.7,
+          "tempMaxC": 12.2,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 71.1,
+          "precipitationMm": 6
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 6.4,
+          "tempMaxC": 12,
+          "tempMinC": 0.5,
+          "humidityMeanPct": 84.3,
+          "precipitationMm": 4.8
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 8.5,
+          "tempMaxC": 13.2,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 89.6,
+          "precipitationMm": 3.8
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 6.1,
+          "tempMaxC": 11.5,
+          "tempMinC": 1.6,
+          "humidityMeanPct": 87,
+          "precipitationMm": 0.2
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 5.7,
+          "tempMaxC": 11,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 88.4,
+          "precipitationMm": 3
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 5.8,
+          "tempMaxC": 11.6,
+          "tempMinC": 1.6,
+          "humidityMeanPct": 75.8,
+          "precipitationMm": 2.6
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 5.1,
+          "tempMaxC": 10.9,
+          "tempMinC": -0.9,
+          "humidityMeanPct": 82,
+          "precipitationMm": 2.1
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 6,
+          "tempMaxC": 10.6,
+          "tempMinC": 0.7,
+          "humidityMeanPct": 67.2,
+          "precipitationMm": 4.7
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 4.4,
+          "tempMaxC": 8.7,
+          "tempMinC": -0.1,
+          "humidityMeanPct": 72.1,
+          "precipitationMm": 1.6
+        }
+      ]
+    },
+    {
+      "memberId": 17,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.1,
+          "tempMaxC": 10.2,
+          "tempMinC": 1.3,
+          "humidityMeanPct": 77.4,
+          "precipitationMm": 5.1
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.5,
+          "tempMaxC": 11.1,
+          "tempMinC": 1.5,
+          "humidityMeanPct": 79.8,
+          "precipitationMm": 0.8
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.2,
+          "tempMaxC": 11.8,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 84.8,
+          "precipitationMm": 3
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 8.2,
+          "tempMaxC": 13.7,
+          "tempMinC": 2.7,
+          "humidityMeanPct": 88.4,
+          "precipitationMm": 1.7
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 7.2,
+          "tempMaxC": 12.5,
+          "tempMinC": 3.2,
+          "humidityMeanPct": 74.5,
+          "precipitationMm": 1.9
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 6.1,
+          "tempMaxC": 11,
+          "tempMinC": 0.2,
+          "humidityMeanPct": 78.2,
+          "precipitationMm": 5.8
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 5.6,
+          "tempMaxC": 9.8,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 74.8,
+          "precipitationMm": 1.2
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 6.2,
+          "tempMaxC": 10.4,
+          "tempMinC": 1.1,
+          "humidityMeanPct": 83.7,
+          "precipitationMm": 3.6
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 7.1,
+          "tempMaxC": 13,
+          "tempMinC": 2.5,
+          "humidityMeanPct": 80.1,
+          "precipitationMm": 1.4
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 5.5,
+          "tempMaxC": 10.9,
+          "tempMinC": 1.1,
+          "humidityMeanPct": 79.9,
+          "precipitationMm": 5.5
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 6,
+          "tempMaxC": 11.6,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 73.5,
+          "precipitationMm": 3.8
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 4.6,
+          "tempMaxC": 9.7,
+          "tempMinC": -1.3,
+          "humidityMeanPct": 89.2,
+          "precipitationMm": 5.4
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 4.8,
+          "tempMaxC": 9,
+          "tempMinC": -0.5,
+          "humidityMeanPct": 88.7,
+          "precipitationMm": 3.5
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 9.7,
+          "tempMaxC": 14.2,
+          "tempMinC": 5,
+          "humidityMeanPct": 74.1,
+          "precipitationMm": 5.3
+        }
+      ]
+    },
+    {
+      "memberId": 18,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.6,
+          "tempMaxC": 11.1,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 76.8,
+          "precipitationMm": 5.9
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.1,
+          "tempMaxC": 11.9,
+          "tempMinC": 1.1,
+          "humidityMeanPct": 82.5,
+          "precipitationMm": 1.7
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.8,
+          "tempMaxC": 13.5,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 81.3,
+          "precipitationMm": 5.3
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 6.8,
+          "tempMaxC": 10.9,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 84.3,
+          "precipitationMm": 4.4
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 7.8,
+          "tempMaxC": 13.5,
+          "tempMinC": 2.9,
+          "humidityMeanPct": 74.6,
+          "precipitationMm": 1.1
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 5.6,
+          "tempMaxC": 10.5,
+          "tempMinC": 0.7,
+          "humidityMeanPct": 78.9,
+          "precipitationMm": 1.4
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 6.6,
+          "tempMaxC": 12.2,
+          "tempMinC": 2.5,
+          "humidityMeanPct": 82.9,
+          "precipitationMm": 1.7
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 5.9,
+          "tempMaxC": 9.9,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 80.3,
+          "precipitationMm": 1.9
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 6.2,
+          "tempMaxC": 11.8,
+          "tempMinC": 1.1,
+          "humidityMeanPct": 84,
+          "precipitationMm": 5.1
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 5.6,
+          "tempMaxC": 11.2,
+          "tempMinC": 0.8,
+          "humidityMeanPct": 83.1,
+          "precipitationMm": 2.4
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 6.3,
+          "tempMaxC": 10.8,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 72.7,
+          "precipitationMm": 2.7
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 4.5,
+          "tempMaxC": 9.1,
+          "tempMinC": 0,
+          "humidityMeanPct": 75.5,
+          "precipitationMm": 5.2
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 7.7,
+          "tempMaxC": 12.6,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 85.8,
+          "precipitationMm": 2.7
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 7,
+          "tempMaxC": 12.9,
+          "tempMinC": 2.9,
+          "humidityMeanPct": 74.4,
+          "precipitationMm": 3.1
+        }
+      ]
+    },
+    {
+      "memberId": 19,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.3,
+          "tempMaxC": 11.8,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 77.8,
+          "precipitationMm": 3.9
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.2,
+          "tempMaxC": 12.5,
+          "tempMinC": 1.3,
+          "humidityMeanPct": 79.4,
+          "precipitationMm": 2.9
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 6.6,
+          "tempMaxC": 11.2,
+          "tempMinC": 2,
+          "humidityMeanPct": 80,
+          "precipitationMm": 2.3
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 8.2,
+          "tempMaxC": 14.2,
+          "tempMinC": 2.7,
+          "humidityMeanPct": 83.8,
+          "precipitationMm": 4.9
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 6.9,
+          "tempMaxC": 12.1,
+          "tempMinC": 1.5,
+          "humidityMeanPct": 79.7,
+          "precipitationMm": 5.1
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 5.6,
+          "tempMaxC": 10.9,
+          "tempMinC": 0.5,
+          "humidityMeanPct": 74.6,
+          "precipitationMm": 4.3
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 4.6,
+          "tempMaxC": 9.9,
+          "tempMinC": -0.2,
+          "humidityMeanPct": 73.1,
+          "precipitationMm": 4.4
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 5.9,
+          "tempMaxC": 9.9,
+          "tempMinC": 0.7,
+          "humidityMeanPct": 76.6,
+          "precipitationMm": 2.8
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 8.4,
+          "tempMaxC": 13.8,
+          "tempMinC": 3,
+          "humidityMeanPct": 92.4,
+          "precipitationMm": 0.5
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 9.7,
+          "tempMaxC": 15.6,
+          "tempMinC": 5.6,
+          "humidityMeanPct": 88.4,
+          "precipitationMm": 3.8
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 5.4,
+          "tempMaxC": 9.9,
+          "tempMinC": -0.2,
+          "humidityMeanPct": 82.1,
+          "precipitationMm": 1.6
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 4.6,
+          "tempMaxC": 9.4,
+          "tempMinC": -1.3,
+          "humidityMeanPct": 75.9,
+          "precipitationMm": 0.8
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 9.3,
+          "tempMaxC": 14,
+          "tempMinC": 4.3,
+          "humidityMeanPct": 84.3,
+          "precipitationMm": 1.2
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 8.1,
+          "tempMaxC": 14,
+          "tempMinC": 3.7,
+          "humidityMeanPct": 87.2,
+          "precipitationMm": 4.1
+        }
+      ]
+    },
+    {
+      "memberId": 20,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.2,
+          "tempMaxC": 10.3,
+          "tempMinC": 1.9,
+          "humidityMeanPct": 78.3,
+          "precipitationMm": 4.4
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.8,
+          "tempMaxC": 11.6,
+          "tempMinC": 2,
+          "humidityMeanPct": 81,
+          "precipitationMm": 2.7
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 6.5,
+          "tempMaxC": 11.4,
+          "tempMinC": 2.3,
+          "humidityMeanPct": 81.3,
+          "precipitationMm": 4
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7.6,
+          "tempMaxC": 12.2,
+          "tempMinC": 2.5,
+          "humidityMeanPct": 84.7,
+          "precipitationMm": 2.2
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 7.5,
+          "tempMaxC": 13.4,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 75.1,
+          "precipitationMm": 2.8
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 6.2,
+          "tempMaxC": 11.8,
+          "tempMinC": 0.8,
+          "humidityMeanPct": 76.5,
+          "precipitationMm": 2.1
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 6.2,
+          "tempMaxC": 10.3,
+          "tempMinC": 1.7,
+          "humidityMeanPct": 77.3,
+          "precipitationMm": 2.3
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 7.9,
+          "tempMaxC": 13.7,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 87.9,
+          "precipitationMm": 2.7
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 6.9,
+          "tempMaxC": 11.7,
+          "tempMinC": 2.7,
+          "humidityMeanPct": 77.4,
+          "precipitationMm": 0.5
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 8.3,
+          "tempMaxC": 13.8,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 91.5,
+          "precipitationMm": 1.5
+        }
+      ]
+    },
+    {
+      "memberId": 21,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.3,
+          "tempMaxC": 10.3,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 78.2,
+          "precipitationMm": 1.6
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7,
+          "tempMaxC": 11.1,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 82.4,
+          "precipitationMm": 1.5
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.8,
+          "tempMaxC": 13.6,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 84.3,
+          "precipitationMm": 3.3
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7,
+          "tempMaxC": 12.7,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 85,
+          "precipitationMm": 2.7
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 6.3,
+          "tempMaxC": 10.9,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 83,
+          "precipitationMm": 1.7
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 6.2,
+          "tempMaxC": 10.5,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 82.1,
+          "precipitationMm": 2.4
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 6.4,
+          "tempMaxC": 10.8,
+          "tempMinC": 0.6,
+          "humidityMeanPct": 85.5,
+          "precipitationMm": 6
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 5.1,
+          "tempMaxC": 9.5,
+          "tempMinC": -0.4,
+          "humidityMeanPct": 79.8,
+          "precipitationMm": 4.7
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 6.5,
+          "tempMaxC": 11.1,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 83.4,
+          "precipitationMm": 1.4
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 6,
+          "tempMaxC": 11.2,
+          "tempMinC": 0.4,
+          "humidityMeanPct": 94.5,
+          "precipitationMm": 4.5
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 6.3,
+          "tempMaxC": 11.9,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 72.1,
+          "precipitationMm": 0.5
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 9.2,
+          "tempMaxC": 13.4,
+          "tempMinC": 5.2,
+          "humidityMeanPct": 69.6,
+          "precipitationMm": 3.9
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 5.8,
+          "tempMaxC": 10.1,
+          "tempMinC": 0.2,
+          "humidityMeanPct": 87.9,
+          "precipitationMm": 2.2
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 9.5,
+          "tempMaxC": 14.1,
+          "tempMinC": 5.2,
+          "humidityMeanPct": 88.4,
+          "precipitationMm": 3.6
+        }
+      ]
+    },
+    {
+      "memberId": 22,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.2,
+          "tempMaxC": 11.8,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 78.7,
+          "precipitationMm": 4.9
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.7,
+          "tempMaxC": 11.4,
+          "tempMinC": 0.7,
+          "humidityMeanPct": 80.1,
+          "precipitationMm": 3.5
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 6.8,
+          "tempMaxC": 11.5,
+          "tempMinC": 0.8,
+          "humidityMeanPct": 82.4,
+          "precipitationMm": 3.5
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7.1,
+          "tempMaxC": 12.7,
+          "tempMinC": 1.7,
+          "humidityMeanPct": 86.2,
+          "precipitationMm": 2.9
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 5.9,
+          "tempMaxC": 10,
+          "tempMinC": 0.4,
+          "humidityMeanPct": 78.4,
+          "precipitationMm": 0.1
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 7,
+          "tempMaxC": 11.9,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 78.9,
+          "precipitationMm": 3.6
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 4.6,
+          "tempMaxC": 8.8,
+          "tempMinC": -0.6,
+          "humidityMeanPct": 78.4,
+          "precipitationMm": 5.9
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 5.9,
+          "tempMaxC": 10.9,
+          "tempMinC": 1.7,
+          "humidityMeanPct": 74.7,
+          "precipitationMm": 5.2
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 6,
+          "tempMaxC": 11.7,
+          "tempMinC": 1.6,
+          "humidityMeanPct": 91.9,
+          "precipitationMm": 5.1
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 7.4,
+          "tempMaxC": 12.1,
+          "tempMinC": 2.5,
+          "humidityMeanPct": 95.7,
+          "precipitationMm": 0.6
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 9.5,
+          "tempMaxC": 15.4,
+          "tempMinC": 4.5,
+          "humidityMeanPct": 83.3,
+          "precipitationMm": 4.9
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 8,
+          "tempMaxC": 13,
+          "tempMinC": 3.9,
+          "humidityMeanPct": 75,
+          "precipitationMm": 4.9
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 6.7,
+          "tempMaxC": 12.5,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 89.9,
+          "precipitationMm": 1.5
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 5.9,
+          "tempMaxC": 11,
+          "tempMinC": 0.1,
+          "humidityMeanPct": 72.5,
+          "precipitationMm": 1.6
+        }
+      ]
+    },
+    {
+      "memberId": 23,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.3,
+          "tempMaxC": 11.6,
+          "tempMinC": 1.3,
+          "humidityMeanPct": 77.3,
+          "precipitationMm": 1.3
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.5,
+          "tempMaxC": 13.5,
+          "tempMinC": 1.6,
+          "humidityMeanPct": 83.4,
+          "precipitationMm": 1.6
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.2,
+          "tempMaxC": 12,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 84.6,
+          "precipitationMm": 0.3
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7.2,
+          "tempMaxC": 12.6,
+          "tempMinC": 2,
+          "humidityMeanPct": 86.6,
+          "precipitationMm": 4.8
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 8,
+          "tempMaxC": 12.3,
+          "tempMinC": 3.8,
+          "humidityMeanPct": 83.8,
+          "precipitationMm": 1.6
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 7,
+          "tempMaxC": 11.7,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 82.3,
+          "precipitationMm": 4.1
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 6.8,
+          "tempMaxC": 10.9,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 74.9,
+          "precipitationMm": 0.6
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 7.7,
+          "tempMaxC": 13.6,
+          "tempMinC": 2.7,
+          "humidityMeanPct": 83.9,
+          "precipitationMm": 4.9
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 9,
+          "tempMaxC": 14.1,
+          "tempMinC": 4.3,
+          "humidityMeanPct": 79.6,
+          "precipitationMm": 1.4
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 7.4,
+          "tempMaxC": 12.2,
+          "tempMinC": 3.2,
+          "humidityMeanPct": 78.5,
+          "precipitationMm": 5.5
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 6.1,
+          "tempMaxC": 11.5,
+          "tempMinC": 0.6,
+          "humidityMeanPct": 78.1,
+          "precipitationMm": 5.2
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 5.1,
+          "tempMaxC": 10.7,
+          "tempMinC": 0.5,
+          "humidityMeanPct": 70.1,
+          "precipitationMm": 0.7
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 4.4,
+          "tempMaxC": 8.6,
+          "tempMinC": 0.3,
+          "humidityMeanPct": 87.9,
+          "precipitationMm": 0.1
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 6.5,
+          "tempMaxC": 11.1,
+          "tempMinC": 1.6,
+          "humidityMeanPct": 92.9,
+          "precipitationMm": 5
+        }
+      ]
+    },
+    {
+      "memberId": 24,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.3,
+          "tempMaxC": 12.2,
+          "tempMinC": 2.3,
+          "humidityMeanPct": 78.8,
+          "precipitationMm": 6
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7,
+          "tempMaxC": 11.4,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 81.4,
+          "precipitationMm": 0.6
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.8,
+          "tempMaxC": 12.3,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 84.2,
+          "precipitationMm": 1.5
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7,
+          "tempMaxC": 11.1,
+          "tempMinC": 1.3,
+          "humidityMeanPct": 81.1,
+          "precipitationMm": 0.1
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 8,
+          "tempMaxC": 12.9,
+          "tempMinC": 3.5,
+          "humidityMeanPct": 83.2,
+          "precipitationMm": 1.1
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 6.8,
+          "tempMaxC": 11.3,
+          "tempMinC": 2.5,
+          "humidityMeanPct": 73.8,
+          "precipitationMm": 0.8
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 6.1,
+          "tempMaxC": 11.1,
+          "tempMinC": 0.1,
+          "humidityMeanPct": 84.6,
+          "precipitationMm": 2.4
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 6,
+          "tempMaxC": 11.6,
+          "tempMinC": 1.6,
+          "humidityMeanPct": 84.3,
+          "precipitationMm": 1.9
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 5.9,
+          "tempMaxC": 10.9,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 93.7,
+          "precipitationMm": 0.7
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 7,
+          "tempMaxC": 12.2,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 88.9,
+          "precipitationMm": 0.4
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 7.2,
+          "tempMaxC": 11.8,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 82.8,
+          "precipitationMm": 0.2
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 8.9,
+          "tempMaxC": 14,
+          "tempMinC": 3.6,
+          "humidityMeanPct": 78.7,
+          "precipitationMm": 2.1
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 6.2,
+          "tempMaxC": 11.3,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 79.3,
+          "precipitationMm": 1.6
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 7.7,
+          "tempMaxC": 12.2,
+          "tempMinC": 2.9,
+          "humidityMeanPct": 77.6,
+          "precipitationMm": 1.2
+        }
+      ]
+    },
+    {
+      "memberId": 25,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.6,
+          "tempMaxC": 11.7,
+          "tempMinC": 1.3,
+          "humidityMeanPct": 78.3,
+          "precipitationMm": 5.9
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.5,
+          "tempMaxC": 10.7,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 78.8,
+          "precipitationMm": 1.5
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 6.9,
+          "tempMaxC": 12.2,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 81.1,
+          "precipitationMm": 0.8
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 8.2,
+          "tempMaxC": 13.8,
+          "tempMinC": 2.7,
+          "humidityMeanPct": 80.2,
+          "precipitationMm": 5.9
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 6.3,
+          "tempMaxC": 10.5,
+          "tempMinC": 1.9,
+          "humidityMeanPct": 78.9,
+          "precipitationMm": 5.9
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 6,
+          "tempMaxC": 10.2,
+          "tempMinC": 1.3,
+          "humidityMeanPct": 74.7,
+          "precipitationMm": 5.6
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 5.4,
+          "tempMaxC": 10.5,
+          "tempMinC": -0.1,
+          "humidityMeanPct": 83,
+          "precipitationMm": 4.7
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 8.3,
+          "tempMaxC": 13.5,
+          "tempMinC": 4,
+          "humidityMeanPct": 83.1,
+          "precipitationMm": 1.4
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 7.6,
+          "tempMaxC": 13.1,
+          "tempMinC": 3.4,
+          "humidityMeanPct": 81.7,
+          "precipitationMm": 1.3
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 6.8,
+          "tempMaxC": 12.6,
+          "tempMinC": 1.5,
+          "humidityMeanPct": 81.5,
+          "precipitationMm": 0
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 6.4,
+          "tempMaxC": 12.1,
+          "tempMinC": 2,
+          "humidityMeanPct": 90.5,
+          "precipitationMm": 0.5
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 4.4,
+          "tempMaxC": 9,
+          "tempMinC": 0.3,
+          "humidityMeanPct": 73.1,
+          "precipitationMm": 2.8
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 6,
+          "tempMaxC": 10.8,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 89.3,
+          "precipitationMm": 4.4
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 7.2,
+          "tempMaxC": 12.2,
+          "tempMinC": 2.2,
+          "humidityMeanPct": 83.8,
+          "precipitationMm": 0.3
+        }
+      ]
+    },
+    {
+      "memberId": 26,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.5,
+          "tempMaxC": 11.7,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 76.7,
+          "precipitationMm": 5.3
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.2,
+          "tempMaxC": 12.3,
+          "tempMinC": 1.8,
+          "humidityMeanPct": 82.9,
+          "precipitationMm": 5.6
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 6.9,
+          "tempMaxC": 12.6,
+          "tempMinC": 2.5,
+          "humidityMeanPct": 82.4,
+          "precipitationMm": 3.6
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7.8,
+          "tempMaxC": 12.5,
+          "tempMinC": 3.8,
+          "humidityMeanPct": 88.1,
+          "precipitationMm": 3.9
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 7.7,
+          "tempMaxC": 11.8,
+          "tempMinC": 2.3,
+          "humidityMeanPct": 79.4,
+          "precipitationMm": 0.7
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 7.4,
+          "tempMaxC": 12.7,
+          "tempMinC": 3.3,
+          "humidityMeanPct": 72.4,
+          "precipitationMm": 1.6
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 4.7,
+          "tempMaxC": 10.4,
+          "tempMinC": -0.5,
+          "humidityMeanPct": 83.5,
+          "precipitationMm": 2.4
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 5.9,
+          "tempMaxC": 11.8,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 85.9,
+          "precipitationMm": 4
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 7.6,
+          "tempMaxC": 13.3,
+          "tempMinC": 1.7,
+          "humidityMeanPct": 82.8,
+          "precipitationMm": 2.2
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 6.4,
+          "tempMaxC": 10.7,
+          "tempMinC": 0.6,
+          "humidityMeanPct": 84.7,
+          "precipitationMm": 4.5
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 6.7,
+          "tempMaxC": 12.1,
+          "tempMinC": 2.2,
+          "humidityMeanPct": 89.8,
+          "precipitationMm": 2.3
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 5.5,
+          "tempMaxC": 10.4,
+          "tempMinC": 0.6,
+          "humidityMeanPct": 89.5,
+          "precipitationMm": 3.7
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 7.5,
+          "tempMaxC": 12.3,
+          "tempMinC": 2.6,
+          "humidityMeanPct": 70.2,
+          "precipitationMm": 3.4
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 7.5,
+          "tempMaxC": 12.5,
+          "tempMinC": 3.1,
+          "humidityMeanPct": 78.3,
+          "precipitationMm": 5.6
+        }
+      ]
+    },
+    {
+      "memberId": 27,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.7,
+          "tempMaxC": 11,
+          "tempMinC": 1.9,
+          "humidityMeanPct": 77.6,
+          "precipitationMm": 1.9
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.8,
+          "tempMaxC": 11.1,
+          "tempMinC": 2,
+          "humidityMeanPct": 79.7,
+          "precipitationMm": 0
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.7,
+          "tempMaxC": 13,
+          "tempMinC": 2.3,
+          "humidityMeanPct": 80.9,
+          "precipitationMm": 5.3
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7.8,
+          "tempMaxC": 12.5,
+          "tempMinC": 3.2,
+          "humidityMeanPct": 88.4,
+          "precipitationMm": 4.2
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 6,
+          "tempMaxC": 10.6,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 75.5,
+          "precipitationMm": 5.4
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 7.3,
+          "tempMaxC": 12.2,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 72.5,
+          "precipitationMm": 5.5
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 4.8,
+          "tempMaxC": 10.6,
+          "tempMinC": 0.5,
+          "humidityMeanPct": 79.9,
+          "precipitationMm": 4.9
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 5.1,
+          "tempMaxC": 10.3,
+          "tempMinC": 0.3,
+          "humidityMeanPct": 87.7,
+          "precipitationMm": 1.8
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 7.2,
+          "tempMaxC": 11.9,
+          "tempMinC": 3.1,
+          "humidityMeanPct": 91.2,
+          "precipitationMm": 2
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 8,
+          "tempMaxC": 12.4,
+          "tempMinC": 2.2,
+          "humidityMeanPct": 82.1,
+          "precipitationMm": 3.4
+        }
+      ]
+    },
+    {
+      "memberId": 28,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.1,
+          "tempMaxC": 10.5,
+          "tempMinC": 0.9,
+          "humidityMeanPct": 79,
+          "precipitationMm": 1.2
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.1,
+          "tempMaxC": 12.4,
+          "tempMinC": 1.6,
+          "humidityMeanPct": 82.8,
+          "precipitationMm": 5.6
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.8,
+          "tempMaxC": 13.8,
+          "tempMinC": 3.3,
+          "humidityMeanPct": 85.8,
+          "precipitationMm": 2.1
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 8.3,
+          "tempMaxC": 12.5,
+          "tempMinC": 3.8,
+          "humidityMeanPct": 80.5,
+          "precipitationMm": 2
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 8.1,
+          "tempMaxC": 13.6,
+          "tempMinC": 3.1,
+          "humidityMeanPct": 75.2,
+          "precipitationMm": 2.7
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 7.4,
+          "tempMaxC": 12.1,
+          "tempMinC": 1.7,
+          "humidityMeanPct": 73.7,
+          "precipitationMm": 4.3
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 7.3,
+          "tempMaxC": 11.5,
+          "tempMinC": 2.2,
+          "humidityMeanPct": 71.9,
+          "precipitationMm": 4.5
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 7,
+          "tempMaxC": 12.1,
+          "tempMinC": 2.1,
+          "humidityMeanPct": 73.9,
+          "precipitationMm": 2.3
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 5.4,
+          "tempMaxC": 10.6,
+          "tempMinC": 1.2,
+          "humidityMeanPct": 76.4,
+          "precipitationMm": 3.4
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 5.7,
+          "tempMaxC": 11,
+          "tempMinC": 0.1,
+          "humidityMeanPct": 81.2,
+          "precipitationMm": 1.4
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 5.3,
+          "tempMaxC": 10.3,
+          "tempMinC": -0.5,
+          "humidityMeanPct": 77.5,
+          "precipitationMm": 1.9
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 9.4,
+          "tempMaxC": 14.2,
+          "tempMinC": 4.4,
+          "humidityMeanPct": 91.6,
+          "precipitationMm": 1.5
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 5.3,
+          "tempMaxC": 11,
+          "tempMinC": 0,
+          "humidityMeanPct": 85.8,
+          "precipitationMm": 2
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 10,
+          "tempMaxC": 14.9,
+          "tempMinC": 4.4,
+          "humidityMeanPct": 79.5,
+          "precipitationMm": 0.7
+        }
+      ]
+    },
+    {
+      "memberId": 29,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.1,
+          "tempMaxC": 10.9,
+          "tempMinC": 1.9,
+          "humidityMeanPct": 77.2,
+          "precipitationMm": 4.3
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 7.4,
+          "tempMaxC": 12.5,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 79.4,
+          "precipitationMm": 4
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 7.3,
+          "tempMaxC": 12.8,
+          "tempMinC": 3.2,
+          "humidityMeanPct": 86.5,
+          "precipitationMm": 0.6
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 7.2,
+          "tempMaxC": 12.3,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 81.2,
+          "precipitationMm": 0.9
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 6.7,
+          "tempMaxC": 11.2,
+          "tempMinC": 1.5,
+          "humidityMeanPct": 85.1,
+          "precipitationMm": 3.8
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 7.9,
+          "tempMaxC": 13.3,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 83.3,
+          "precipitationMm": 3.7
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 7.8,
+          "tempMaxC": 12.2,
+          "tempMinC": 1.9,
+          "humidityMeanPct": 82.6,
+          "precipitationMm": 4.8
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 7.8,
+          "tempMaxC": 13.6,
+          "tempMinC": 3.2,
+          "humidityMeanPct": 74.2,
+          "precipitationMm": 5.6
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 7.6,
+          "tempMaxC": 12.8,
+          "tempMinC": 2.4,
+          "humidityMeanPct": 80.3,
+          "precipitationMm": 1.7
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 6.7,
+          "tempMaxC": 11,
+          "tempMinC": 1.7,
+          "humidityMeanPct": 77.4,
+          "precipitationMm": 3.7
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 8.2,
+          "tempMaxC": 13.4,
+          "tempMinC": 2.9,
+          "humidityMeanPct": 85.7,
+          "precipitationMm": 1.4
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 8.5,
+          "tempMaxC": 13.2,
+          "tempMinC": 3.9,
+          "humidityMeanPct": 76,
+          "precipitationMm": 0.9
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 9.1,
+          "tempMaxC": 13.9,
+          "tempMinC": 3.4,
+          "humidityMeanPct": 76.6,
+          "precipitationMm": 0.2
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 5.2,
+          "tempMaxC": 9.4,
+          "tempMinC": 0.1,
+          "humidityMeanPct": 92.5,
+          "precipitationMm": 1.5
+        }
+      ]
+    },
+    {
+      "memberId": 30,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "tempMeanC": 6.1,
+          "tempMaxC": 11.7,
+          "tempMinC": 1.5,
+          "humidityMeanPct": 79.6,
+          "precipitationMm": 5.2
+        },
+        {
+          "date": "2026-04-07",
+          "tempMeanC": 6.6,
+          "tempMaxC": 11.8,
+          "tempMinC": 2.2,
+          "humidityMeanPct": 81.5,
+          "precipitationMm": 5
+        },
+        {
+          "date": "2026-04-08",
+          "tempMeanC": 6.9,
+          "tempMaxC": 12.2,
+          "tempMinC": 1.4,
+          "humidityMeanPct": 85.6,
+          "precipitationMm": 5.6
+        },
+        {
+          "date": "2026-04-09",
+          "tempMeanC": 8.2,
+          "tempMaxC": 13.6,
+          "tempMinC": 3,
+          "humidityMeanPct": 86.4,
+          "precipitationMm": 4.7
+        },
+        {
+          "date": "2026-04-10",
+          "tempMeanC": 7.6,
+          "tempMaxC": 11.7,
+          "tempMinC": 3.2,
+          "humidityMeanPct": 81.9,
+          "precipitationMm": 1.8
+        },
+        {
+          "date": "2026-04-11",
+          "tempMeanC": 7.9,
+          "tempMaxC": 13.8,
+          "tempMinC": 3.9,
+          "humidityMeanPct": 83,
+          "precipitationMm": 2.5
+        },
+        {
+          "date": "2026-04-12",
+          "tempMeanC": 6.1,
+          "tempMaxC": 11.4,
+          "tempMinC": 0.5,
+          "humidityMeanPct": 79.8,
+          "precipitationMm": 1
+        },
+        {
+          "date": "2026-04-13",
+          "tempMeanC": 6.3,
+          "tempMaxC": 10.3,
+          "tempMinC": 1.6,
+          "humidityMeanPct": 84.1,
+          "precipitationMm": 2.7
+        },
+        {
+          "date": "2026-04-14",
+          "tempMeanC": 8.1,
+          "tempMaxC": 14,
+          "tempMinC": 4,
+          "humidityMeanPct": 81.3,
+          "precipitationMm": 3.6
+        },
+        {
+          "date": "2026-04-15",
+          "tempMeanC": 8.7,
+          "tempMaxC": 14.4,
+          "tempMinC": 4.5,
+          "humidityMeanPct": 87.7,
+          "precipitationMm": 1.2
+        },
+        {
+          "date": "2026-04-16",
+          "tempMeanC": 8.1,
+          "tempMaxC": 13.9,
+          "tempMinC": 3.3,
+          "humidityMeanPct": 92.8,
+          "precipitationMm": 4.5
+        },
+        {
+          "date": "2026-04-17",
+          "tempMeanC": 4.9,
+          "tempMaxC": 10.1,
+          "tempMinC": 0.2,
+          "humidityMeanPct": 73.3,
+          "precipitationMm": 2.7
+        },
+        {
+          "date": "2026-04-18",
+          "tempMeanC": 3.9,
+          "tempMaxC": 8.7,
+          "tempMinC": -1.8,
+          "humidityMeanPct": 74.7,
+          "precipitationMm": 0
+        },
+        {
+          "date": "2026-04-19",
+          "tempMeanC": 7.4,
+          "tempMaxC": 13,
+          "tempMinC": 2.8,
+          "humidityMeanPct": 76.7,
+          "precipitationMm": 3.4
+        }
+      ]
+    }
+  ]
+}

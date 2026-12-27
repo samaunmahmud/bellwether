@@ -4,6 +4,9 @@ export interface Config {
   databaseUrl: string | undefined;
   postcodesApiBase: string;
   weatherApiBase: string;
+  weatherEnsembleApiBase: string;
+  /** Open-Meteo ensemble model. `off` reports every risk from the single deterministic forecast. */
+  weatherEnsembleModel: string;
   weatherArchiveApiBase: string;
   logLevel: 'debug' | 'info';
   /** Session cookies get `Secure` in production (A10). */
@@ -26,6 +29,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     databaseUrl: env.DATABASE_URL || undefined,
     postcodesApiBase: env.POSTCODES_API_BASE ?? 'https://api.postcodes.io',
     weatherApiBase: env.WEATHER_API_BASE ?? 'https://api.open-meteo.com',
+    weatherEnsembleApiBase: env.WEATHER_ENSEMBLE_API_BASE ?? 'https://ensemble-api.open-meteo.com',
+    weatherEnsembleModel: env.WEATHER_ENSEMBLE_MODEL ?? 'gfs_seamless',
     weatherArchiveApiBase: env.WEATHER_ARCHIVE_API_BASE ?? 'https://archive-api.open-meteo.com',
     logLevel: env.LOG_LEVEL === 'debug' ? 'debug' : 'info',
     secureCookies: env.NODE_ENV === 'production',

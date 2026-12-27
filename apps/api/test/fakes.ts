@@ -2,6 +2,7 @@ import type { DailyWeather } from '@bellwether/risk-engine';
 import { createScryptHasher } from '../src/auth/passwords';
 import { MemoryCache, type Cache } from '../src/cache/cache';
 import type { Location, PostcodeClient } from '../src/clients/postcodesClient';
+import type { EnsembleWeatherClient } from '../src/clients/ensembleWeatherClient';
 import type { WeatherClient } from '../src/clients/weatherClient';
 import { createApp, createServices, type AppDeps } from '../src/app';
 import type { EmailMessage, EmailSender } from '../src/email/emailSender';
@@ -63,6 +64,35 @@ export function fakeWeather(days: DailyWeather[] = fakeDays(), history: DailyWea
     },
   };
   return { client, calls, historyCalls };
+}
+
+/**
+ * An ensemble whose members are the given days with each member's temperature shifted, so a
+ * test can set how many members cross a threshold. `fails` makes every call throw, for the
+ * fallback to the single deterministic forecast.
+ */
+export function fakeEnsemble(
+  offsets: number[] = [0],
+  days: DailyWeather[] = fakeDays(),
+  { fails = false, horizons }: { fails?: boolean; horizons?: number[] } = {},
+) {
+  const calls: Array<[number, number]> = [];
+  const client: EnsembleWeatherClient = {
+    async getEnsembleForecast(lat, lon) {
+      calls.push([lat, lon]);
+      if (fails) throw new Error('ensemble service down');
+      return offsets.map((offset, memberId) => ({
+        memberId,
+        days: days.slice(0, horizons?.[memberId] ?? days.length).map((day) => ({
+          ...day,
+          tempMeanC: day.tempMeanC + offset,
+          tempMaxC: day.tempMaxC + offset,
+          tempMinC: day.tempMinC + offset,
+        })),
+      }));
+    },
+  };
+  return { client, calls };
 }
 
 export const brokenCache: Cache = {

@@ -1,5 +1,16 @@
 export * from './types';
 export { raiseLevel, LEVEL_SCORE } from './levels';
+export {
+  assessEnsemble,
+  singleMemberEnsemble,
+  STRONG_AGREEMENT,
+  type Agreement,
+  type EnsembleDailyRisk,
+  type EnsembleMember,
+  type EnsembleOptions,
+  type LevelProbabilities,
+  type RiskConfidence,
+} from './ensemble';
 export { riskModules, getRiskModules, modulesForGroup, historyRangeFor } from './registry';
 export { tickRisk } from './risks/tickRisk';
 export {

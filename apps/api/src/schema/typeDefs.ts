@@ -24,6 +24,39 @@ export const typeDefs = /* GraphQL */ `
     reason: String!
     "General husbandry checks for this level (FR-5.1). Empty at LOW."
     checks: [String!]!
+    "How much the ensemble forecast agrees with itself about this day"
+    confidence: RiskConfidence!
+  }
+
+  "How much the members of the ensemble forecast agree. A deterministic forecast reports SINGLE_FORECAST."
+  enum Agreement {
+    SINGLE_FORECAST
+    UNANIMOUS
+    STRONG
+    SPLIT
+  }
+
+  "The share of members at each level, 0–1."
+  type LevelProbabilities {
+    LOW: Float!
+    MEDIUM: Float!
+    HIGH: Float!
+  }
+
+  type AtOrAbove {
+    MEDIUM: Float!
+    HIGH: Float!
+  }
+
+  type RiskConfidence {
+    "How many forecast members covered this day"
+    memberCount: Int!
+    probability: LevelProbabilities!
+    "The share of members reaching at least this level"
+    atOrAbove: AtOrAbove!
+    "The share of members that agree with the level shown, 0–1"
+    agreement: Float!
+    agreementLabel: Agreement!
   }
 
   type RiskForecast {
