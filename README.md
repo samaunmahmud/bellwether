@@ -393,6 +393,30 @@ interface RiskModule {
 
 `calculateTHI`, the chill index and the Ollerenshaw sum are exported as their own functions and tested against hand-worked values.
 
+### How sure the forecast is
+
+The rules are deterministic. The weather they read is not, and a Low/Medium/High for day 13 from one forecast run claims a confidence nobody has. So Bellwether reads an **ensemble** forecast — the same weather model run many times from slightly different starting points — and runs the same rules over **every member**:
+
+```ts
+assessEnsemble(sheepBlowflyRisk, members, ctx); // → level, plus the share of members behind it
+```
+
+Each day then carries how much the forecast agrees with itself:
+
+| Field            | Meaning                                                      |
+| ---------------- | ------------------------------------------------------------ |
+| `probability`    | share of members at Low, Medium and High (sums to 1)         |
+| `atOrAbove`      | share reaching at least Medium, at least High                |
+| `agreement`      | share agreeing with the level shown                          |
+| `agreementLabel` | `UNANIMOUS` · `STRONG` (≥ 70%) · `SPLIT` · `SINGLE_FORECAST` |
+| `memberCount`    | how many members covered the day                             |
+
+The interface says it in words before colour: _"19 of 31 forecasts say High"_, and under a Medium headline, _"9 of 31 forecasts go as far as High"_ — a minority worth planning around is never averaged away. Day one is usually unanimous; day twelve usually is not, and now it looks like it.
+
+If the ensemble service is down, the single forecast is wrapped as one member and labelled `SINGLE_FORECAST`: the forecast still arrives, it just claims no spread it hasn't got.
+
+**The statistics are checked against an independent implementation.** The TypeScript engine writes what it makes of a shared fixture; the Python port in `packages/risk-engine-py` reassesses the same members and recomputes the probabilities, survival function, headline level and agreement with numpy, then compares. The `ensemble-reference` CI job runs both and also fails if the committed figures move unnoticed. Injecting a deliberate error into the TypeScript output makes four of the nine checks fail, so the comparison is doing work.
+
 ### Honesty over false precision
 
 - **Every threshold is a named constant** at the top of its module, commented as a heuristic and marked `TODO(verify source)`. None is presented as validated.
