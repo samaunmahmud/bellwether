@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/samaunmahmud/bellwether/actions/workflows/ci.yml"><img src="https://github.com/samaunmahmud/bellwether/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/tests-1%2C134_passing-2d6a4f?style=flat-square" alt="1,134 tests passing" />
+  <img src="https://img.shields.io/badge/tests-1%2C227_passing-2d6a4f?style=flat-square" alt="1,227 tests passing" />
   <img src="https://img.shields.io/badge/risk_engine_coverage-100%25-2d6a4f?style=flat-square" alt="Risk engine coverage 100%" />
   <img src="https://img.shields.io/badge/status-working_prototype-b5651d?style=flat-square" alt="Status: working prototype" />
 </p>
@@ -44,7 +44,7 @@
 - **What it is:** a web app (installable on a phone) for UK livestock farmers and pet owners. Enter a postcode, or set up your farm, and see the next 14 days as **Low / Medium / High risk per animal group, per day, with the reason in words**.
 - **Who it's for:** sheep and cattle farmers, the people who work with them, their vets and advisers, and dog and cat owners.
 - **What makes it different:** the risk engine is **deterministic and explainable**. No machine learning, no black box: every level comes from a named rule with a named threshold, and the reason says which weather caused it ("Peak THI 74 around 3pm: heat stress likely"). It is honest about what it doesn't know.
-- **What it's built from:** a pure TypeScript risk engine with **100% test coverage**, a GraphQL API on Node with Postgres (Prisma) and Redis, a React front end, and **1,134 automated tests** run by GitHub Actions on every push, including a contract suite against a real Postgres.
+- **What it's built from:** a pure TypeScript risk engine with **100% test coverage**, a GraphQL API on Node with Postgres (Prisma) and Redis, a React front end, and **1,227 automated tests** run by GitHub Actions on every push, including a contract suite against a real Postgres.
 
 ## Contents
 
