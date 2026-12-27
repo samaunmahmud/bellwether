@@ -1,0 +1,285 @@
+{
+  "risk": "tick",
+  "days": [
+    {
+      "date": "2026-04-06",
+      "level": "MEDIUM",
+      "score": 50,
+      "reason": "Some tick activity possible",
+      "confidence": {
+        "memberCount": 31,
+        "probability": {
+          "LOW": 0,
+          "MEDIUM": 1,
+          "HIGH": 0
+        },
+        "atOrAbove": {
+          "MEDIUM": 1,
+          "HIGH": 0
+        },
+        "agreement": 1,
+        "agreementLabel": "UNANIMOUS"
+      }
+    },
+    {
+      "date": "2026-04-07",
+      "level": "MEDIUM",
+      "score": 64,
+      "reason": "Some tick activity possible",
+      "confidence": {
+        "memberCount": 31,
+        "probability": {
+          "LOW": 0,
+          "MEDIUM": 0.6129032258064516,
+          "HIGH": 0.3870967741935484
+        },
+        "atOrAbove": {
+          "MEDIUM": 1,
+          "HIGH": 0.3870967741935484
+        },
+        "agreement": 0.6129032258064516,
+        "agreementLabel": "SPLIT"
+      }
+    },
+    {
+      "date": "2026-04-08",
+      "level": "HIGH",
+      "score": 70,
+      "reason": "Mild and humid: ticks likely active",
+      "confidence": {
+        "memberCount": 31,
+        "probability": {
+          "LOW": 0,
+          "MEDIUM": 0.41935483870967744,
+          "HIGH": 0.5806451612903226
+        },
+        "atOrAbove": {
+          "MEDIUM": 1,
+          "HIGH": 0.5806451612903226
+        },
+        "agreement": 0.5806451612903226,
+        "agreementLabel": "SPLIT"
+      }
+    },
+    {
+      "date": "2026-04-09",
+      "level": "HIGH",
+      "score": 77,
+      "reason": "Mild and humid: ticks likely active",
+      "confidence": {
+        "memberCount": 31,
+        "probability": {
+          "LOW": 0,
+          "MEDIUM": 0.22580645161290322,
+          "HIGH": 0.7741935483870968
+        },
+        "atOrAbove": {
+          "MEDIUM": 1,
+          "HIGH": 0.7741935483870968
+        },
+        "agreement": 0.7741935483870968,
+        "agreementLabel": "STRONG"
+      }
+    },
+    {
+      "date": "2026-04-10",
+      "level": "MEDIUM",
+      "score": 58,
+      "reason": "Some tick activity possible",
+      "confidence": {
+        "memberCount": 31,
+        "probability": {
+          "LOW": 0,
+          "MEDIUM": 0.7741935483870968,
+          "HIGH": 0.22580645161290322
+        },
+        "atOrAbove": {
+          "MEDIUM": 1,
+          "HIGH": 0.22580645161290322
+        },
+        "agreement": 0.7741935483870968,
+        "agreementLabel": "STRONG"
+      }
+    },
+    {
+      "date": "2026-04-11",
+      "level": "MEDIUM",
+      "score": 53,
+      "reason": "Some tick activity possible",
+      "confidence": {
+        "memberCount": 31,
+        "probability": {
+          "LOW": 0,
+          "MEDIUM": 0.9032258064516129,
+          "HIGH": 0.0967741935483871
+        },
+        "atOrAbove": {
+          "MEDIUM": 1,
+          "HIGH": 0.0967741935483871
+        },
+        "agreement": 0.9032258064516129,
+        "agreementLabel": "STRONG"
+      }
+    },
+    {
+      "date": "2026-04-12",
+      "level": "MEDIUM",
+      "score": 45,
+      "reason": "Some tick activity possible",
+      "confidence": {
+        "memberCount": 31,
+        "probability": {
+          "LOW": 0.16129032258064516,
+          "MEDIUM": 0.8064516129032258,
+          "HIGH": 0.03225806451612903
+        },
+        "atOrAbove": {
+          "MEDIUM": 0.8387096774193548,
+          "HIGH": 0.03225806451612903
+        },
+        "agreement": 0.8064516129032258,
+        "agreementLabel": "STRONG"
+      }
+    },
+    {
+      "date": "2026-04-13",
+      "level": "MEDIUM",
+      "score": 60,
+      "reason": "Some tick activity possible",
+      "confidence": {
+        "memberCount": 31,
+        "probability": {
+          "LOW": 0,
+          "MEDIUM": 0.7096774193548387,
+          "HIGH": 0.2903225806451613
+        },
+        "atOrAbove": {
+          "MEDIUM": 1,
+          "HIGH": 0.2903225806451613
+        },
+        "agreement": 0.7096774193548387,
+        "agreementLabel": "STRONG"
+      }
+    },
+    {
+      "date": "2026-04-14",
+      "level": "MEDIUM",
+      "score": 64,
+      "reason": "Some tick activity possible",
+      "confidence": {
+        "memberCount": 31,
+        "probability": {
+          "LOW": 0,
+          "MEDIUM": 0.6129032258064516,
+          "HIGH": 0.3870967741935484
+        },
+        "atOrAbove": {
+          "MEDIUM": 1,
+          "HIGH": 0.3870967741935484
+        },
+        "agreement": 0.6129032258064516,
+        "agreementLabel": "SPLIT"
+      }
+    },
+    {
+      "date": "2026-04-15",
+      "level": "MEDIUM",
+      "score": 65,
+      "reason": "Some tick activity possible",
+      "confidence": {
+        "memberCount": 31,
+        "probability": {
+          "LOW": 0,
+          "MEDIUM": 0.5806451612903226,
+          "HIGH": 0.41935483870967744
+        },
+        "atOrAbove": {
+          "MEDIUM": 1,
+          "HIGH": 0.41935483870967744
+        },
+        "agreement": 0.5806451612903226,
+        "agreementLabel": "SPLIT"
+      }
+    },
+    {
+      "date": "2026-04-16",
+      "level": "MEDIUM",
+      "score": 60,
+      "reason": "Some tick activity possible",
+      "confidence": {
+        "memberCount": 27,
+        "probability": {
+          "LOW": 0,
+          "MEDIUM": 0.7037037037037037,
+          "HIGH": 0.2962962962962963
+        },
+        "atOrAbove": {
+          "MEDIUM": 1,
+          "HIGH": 0.2962962962962963
+        },
+        "agreement": 0.7037037037037037,
+        "agreementLabel": "STRONG"
+      }
+    },
+    {
+      "date": "2026-04-17",
+      "level": "MEDIUM",
+      "score": 49,
+      "reason": "Some tick activity possible",
+      "confidence": {
+        "memberCount": 27,
+        "probability": {
+          "LOW": 0.18518518518518517,
+          "MEDIUM": 0.6666666666666666,
+          "HIGH": 0.14814814814814814
+        },
+        "atOrAbove": {
+          "MEDIUM": 0.8148148148148148,
+          "HIGH": 0.14814814814814814
+        },
+        "agreement": 0.6666666666666666,
+        "agreementLabel": "SPLIT"
+      }
+    },
+    {
+      "date": "2026-04-18",
+      "level": "MEDIUM",
+      "score": 42,
+      "reason": "Some tick activity possible",
+      "confidence": {
+        "memberCount": 27,
+        "probability": {
+          "LOW": 0.37037037037037035,
+          "MEDIUM": 0.48148148148148145,
+          "HIGH": 0.14814814814814814
+        },
+        "atOrAbove": {
+          "MEDIUM": 0.6296296296296295,
+          "HIGH": 0.14814814814814814
+        },
+        "agreement": 0.48148148148148145,
+        "agreementLabel": "SPLIT"
+      }
+    },
+    {
+      "date": "2026-04-19",
+      "level": "MEDIUM",
+      "score": 58,
+      "reason": "Some tick activity possible",
+      "confidence": {
+        "memberCount": 27,
+        "probability": {
+          "LOW": 0.07407407407407407,
+          "MEDIUM": 0.6296296296296297,
+          "HIGH": 0.2962962962962963
+        },
+        "atOrAbove": {
+          "MEDIUM": 0.9259259259259259,
+          "HIGH": 0.2962962962962963
+        },
+        "agreement": 0.6296296296296297,
+        "agreementLabel": "SPLIT"
+      }
+    }
+  ]
+}
