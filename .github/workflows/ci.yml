@@ -54,6 +54,19 @@ jobs:
       - run: pip install -e '.[dev]'
       - run: pytest
 
+  # The verification maths is checked against scikit-learn, not against itself. No network:
+  # it reads the committed fixture, so it is as deterministic as the other jobs.
+  verification-metrics:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'scikit-learn>=1.5'
+      - run: python check/metrics_check.py
+        working-directory: packages/risk-engine-verify
+
   # The production images must keep building (deploy prep, step 7).
   docker:
     runs-on: ubuntu-24.04
