@@ -150,7 +150,7 @@ describe('farms, fields and livestock groups', () => {
     expect(weather.calls).toEqual([[54.12, -2.54]]);
     expect(weather.calls).not.toContainEqual([51.53, -0.47]); // farm postcode
     // Only the risks that apply to the group's species
-    expect(forecast.risks.map((r) => r.riskId)).toEqual(['sheep-blowfly']);
+    expect(forecast.risks.map((r) => r.riskId)).toEqual(['sheep-blowfly', 'staggers']);
     expect(forecast.risks[0]!.days).toHaveLength(14);
   });
 
@@ -193,7 +193,7 @@ describe('farms, fields and livestock groups', () => {
     const [a, b] = res.data!.farm.groups;
     expect(a!.forecast.location.source).toBe('FIELD_POSTCODE');
     expect(b!.forecast.location.source).toBe('FARM_POSTCODE');
-    expect(a!.forecast.risks.map((r) => r.riskId)).toEqual(['cattle-heat-stress']);
+    expect(a!.forecast.risks.map((r) => r.riskId)).toEqual(['cattle-heat-stress', 'staggers']);
     // Groups resolve in parallel, so the call order isn't fixed.
     expect(weather.calls).toHaveLength(2);
     expect(weather.calls).toEqual(
@@ -489,7 +489,9 @@ describe('group forecasts use the group’s details (FR-3.0 to FR-3.4)', () => {
     const fluke = risks.find((r) => r.riskId === 'liver-fluke')!;
     expect(fluke.days[0]!.level).toBe('HIGH');
     expect(fluke.days[0]!.reason).toMatch(/from May–Oct 2025 weather/);
-    expect(weather.historyCalls[0]).toMatchObject({ start: '2025-05-01', end: '2025-10-31' });
+    // One archive request covers every module that wants past weather, so the range now
+    // runs from the fluke season's start to the last full week the archive has.
+    expect(weather.historyCalls[0]).toMatchObject({ start: '2025-05-01', end: '2026-01-04' });
   });
 
   it('still forecasts the other risks if past weather is unavailable', async () => {
@@ -501,7 +503,10 @@ describe('group forecasts use the group’s details (FR-3.0 to FR-3.4)', () => {
       },
     };
     const { risks } = await setUp(sheep, { weather: failing });
-    expect(ids(risks)).toEqual(['sheep-blowfly']);
+    // Staggers still runs: it says the sward can't be judged rather than dropping out.
+    expect(ids(risks)).toEqual(['sheep-blowfly', 'staggers']);
+    const staggers = risks.find((r) => r.riskId === 'staggers')!;
+    expect(staggers.days[0]!.reason).toMatch(/Sward unknown/);
   });
 });
 

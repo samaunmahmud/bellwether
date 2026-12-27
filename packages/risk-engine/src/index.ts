@@ -12,5 +12,24 @@ export { sheepBlowflyRisk } from './risks/sheepBlowflyRisk';
 export { lambChillRisk, calculateChillIndex } from './risks/lambChillRisk';
 export { liverFlukeRisk } from './risks/liverFlukeRisk';
 export { nematodirusRisk } from './risks/nematodirusRisk';
+export {
+  staggersRisk,
+  swardWindow,
+  flushScore,
+  isFlush,
+  grazingWeather,
+  suppressionCount,
+  isSuppressed,
+  staggersLevel,
+  GRASS_GROWTH_C,
+  FLUSH_WINDOW_DAYS,
+  FLUSH_RAIN_MM,
+  FLUSH_GROWTH_FRACTION,
+  FLUSH_MIN_DAYS,
+  GRAZING_COLD_C,
+  GRAZING_WET_MM,
+  GRAZING_WINDY_MS,
+  SWARD_LAG_DAYS,
+} from './risks/staggersRisk';
 export { addDays, daysBetween } from './dates';
 export { suggestedChecks } from './checks';

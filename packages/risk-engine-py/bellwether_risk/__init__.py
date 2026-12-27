@@ -19,6 +19,18 @@ from .nematodirus import (
     nematodirus_applies,
 )
 from .sheep_blowfly import assess_sheep_blowfly
+from .staggers import (
+    assess_staggers,
+    flush_score,
+    grazing_weather,
+    is_flush,
+    is_suppressed,
+    staggers_applies,
+    staggers_history_range,
+    staggers_level,
+    suppression_count,
+    sward_window,
+)
 from .tick import assess_tick
 from .types import DailyRisk, DailyWeather, DateRange, GroupContext, RiskLevel
 
@@ -52,4 +64,14 @@ __all__ = [
     "hatch_level",
     "in_hatch_season",
     "nematodirus_applies",
+    "assess_staggers",
+    "sward_window",
+    "flush_score",
+    "is_flush",
+    "grazing_weather",
+    "suppression_count",
+    "is_suppressed",
+    "staggers_level",
+    "staggers_applies",
+    "staggers_history_range",
 ]

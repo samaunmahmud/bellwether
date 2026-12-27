@@ -61,3 +61,30 @@ jobs:
       - uses: actions/checkout@v5
       - run: docker build -f apps/api/Dockerfile -t bellwether-api .
       - run: docker build -f apps/web/Dockerfile -t bellwether-web .
+
+  # The staggers rule is checked three ways: the TypeScript engine, the Python port, and a
+  # reference in the Python tests that works the sward window out a different way.
+  staggers-reference:
+    name: Staggers agrees with an independent reference
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+
+      # The committed fixture must match what the TypeScript engine produces today.
+      - run: npm run fixtures:staggers --workspace=@bellwether/risk-engine
+      - name: The committed fixture is up to date
+        run: git diff --exit-code -- packages/risk-engine-py/tests/fixtures/staggers.json
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[dev]'
+        working-directory: packages/risk-engine-py
+      - run: pytest tests/test_staggers.py tests/test_staggers_parity.py
+        working-directory: packages/risk-engine-py
