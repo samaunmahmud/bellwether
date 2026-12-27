@@ -401,6 +401,24 @@ interface RiskModule {
 - **Some risks are deliberately not modelled.** Fleas live indoors with central heating all year, so weather is a poor predictor; Bellwether doesn't pretend otherwise.
 - **No product or dose advice, enforced by a test.** Suggested checks are general husbandry ("Check the flock daily for signs of strike", "Speak to your vet or adviser about flystrike prevention"), and a test fails if any of them mentions mg, ml/kg or a dose.
 
+### Does the forecast hold up?
+
+Saying where a threshold came from answers "is the rule defensible?". It does not answer "you said High for Thursday, it is Monday, should I believe you?"
+
+`packages/risk-engine-verify` measures that. Open-Meteo's [Previous Model Runs API](https://open-meteo.com/en/docs/previous-runs-api) serves, for every hour, both the latest estimate and what the run N days earlier predicted for that same hour. The package replays the engine over each lead time from one to seven days out and counts how often the level it gave then matches the level it gives now, for eight places across upland and lowland UK.
+
+It reports POD, FAR, POFD, frequency bias and CSI at two thresholds ("at or above Medium" and "High"), plus proportion correct, the Heidke skill score and mean steps wrong across all three levels — and it compares the engine with **persistence**, the forecast you make by assuming the risk today is the risk on the day you care about. A rule that cannot beat looking out of the window at five days is not telling a farmer anything new.
+
+Three things it is careful about:
+
+- **"Truth" is the engine's own level from the latest estimate, not a reading from a gauge.** Nothing in the project records whether a tick quested or a lamb chilled. So this measures how much a forecast _changed_ as its day approached — consistency, not accuracy — and every report says so in its first paragraph. ERA5 reanalysis would be a stronger truth and is the named next step.
+- **A score with no denominator reads `—`, never 0.** A week with no risky days gives no POD, and 0 there would look like "caught nothing" rather than "nothing to catch".
+- **Five of the seven modules are checked**; liver fluke needs ET₀ and nematodirus needs soil temperature, which that API does not serve. A test fails if a new module is in neither list, so none can quietly go unchecked.
+
+The scores are checked against **scikit-learn** on every pull request, not just against figures written in the same repository — POD is `recall_score`, CSI is `jaccard_score`, and the Heidke skill score is Cohen's kappa. Changing CSI's denominator by one character makes that check report seven disagreements.
+
+Full write-up, including what the numbers do not prove: [docs/verification.md](docs/verification.md).
+
 ### Thresholds still to verify
 
 | Module             | Constant                                            | Value                         | Notes                                                                           |
@@ -541,12 +559,15 @@ All configuration is in environment variables; see [.env.example](.env.example):
 GitHub Actions runs lint, format check, typecheck, all tests with coverage (against a Postgres service container) and the production build on every push and pull request, then builds both Docker images.
 
 ```bash
-npm test                                  # 1,134 tests (Postgres contract tests run when TEST_DATABASE_URL is set)
-npm run test:coverage -w @bellwether/risk-engine   # 154 tests, 100% coverage
+npm test                                  # every workspace (Postgres contract tests run when TEST_DATABASE_URL is set)
+npm run test:coverage -w @bellwether/risk-engine          # 188 tests, 100% coverage
+npm run test:coverage -w @bellwether/risk-engine-verify   # 58 tests, 100% of lines
+python packages/risk-engine-verify/check/metrics_check.py # the scores, against scikit-learn
 ```
 
-- **Risk engine (154):** written test-first. Boundary tests just below, on and just above every threshold; hand-worked THI, chill and fluke values; a contract test that runs every registered module over a grid of weather and checks each result has a valid level, a 0–100 score and a non-empty reason; registry tests for unique ids.
+- **Risk engine (188):** written test-first. Boundary tests just below, on and just above every threshold; hand-worked THI, chill and fluke values; a contract test that runs every registered module over a grid of weather and checks each result has a valid level, a 0–100 score and a non-empty reason; registry tests for unique ids.
 - **API (689):** external clients tested with mocked `fetch`; the GraphQL layer tested end to end through Yoga with fake clients, including invalid and unknown postcodes, weather API down, postcode API down and **Redis down**. A shared repository contract suite (84 tests) runs against the in-memory fake and real Postgres. The cross-user access test covers every operation in the schema. **No test ever calls a real external API.**
+- **Verification (58):** the contingency table and every score worked out by hand in the test, including the cases where a score has no denominator and must read `—` rather than 0; the daily aggregation, including dropping a day that is one hour short; the persistence baseline refusing to borrow a level from another place or module; and a test that fails if a new risk module is neither checked nor listed with a reason. On top of that, `check/metrics_check.py` recomputes every score with scikit-learn over 1,219 pairs, so the maths is held to an implementation written by someone else.
 - **Front end (291):** React Testing Library tests for risk cards, the chart wrapper, the log form, the disclaimer on every forecast page, loading and error states, login and sign-up, the signed-in route guard, and the farm, field, group, task, register and document forms.
 
 ## Project structure
@@ -554,12 +575,19 @@ npm run test:coverage -w @bellwether/risk-engine   # 154 tests, 100% coverage
 ```
 bellwether/
 ├── packages/
-│   └── risk-engine/          pure TypeScript, no I/O
+│   ├── risk-engine/          pure TypeScript, no I/O
+│   │   ├── src/
+│   │   │   ├── types.ts      DailyWeather, RiskContext, DailyRisk, RiskModule
+│   │   │   ├── registry.ts   every risk module, in one list
+│   │   │   └── risks/        tick · dogHeatstroke · cattleHeatStress · sheepBlowfly · lambChill · liverFluke
+│   │   └── test/             one test file per module, plus registry and contract tests
+│   └── risk-engine-verify/   did the forecast hold up? (see docs/verification.md)
 │       ├── src/
-│       │   ├── types.ts      DailyWeather, RiskContext, DailyRisk, RiskModule
-│       │   ├── registry.ts   every risk module, in one list
-│       │   └── risks/        tick · dogHeatstroke · cattleHeatStress · sheepBlowfly · lambChill · liverFluke
-│       └── test/             one test file per module, plus registry and contract tests
+│       │   ├── scores.ts     POD, FAR, POFD, bias, CSI, Heidke skill score
+│       │   ├── previousRuns.ts  Open-Meteo previous model runs, hours into days
+│       │   └── verify.ts     by lead time, and against persistence
+│       ├── check/            the same scores, recomputed with scikit-learn
+│       └── test/
 ├── apps/
 │   ├── api/                  GraphQL API (Node 22, Yoga)
 │   │   ├── src/
@@ -582,7 +610,9 @@ bellwether/
 │       └── test/
 ├── docs/                     decisions, roadmap, deploy guide, screenshots
 ├── docker-compose.yml        Postgres, Redis, Mailpit for development
-└── .github/workflows/ci.yml  lint · typecheck · test with coverage · build · Docker images
+└── .github/workflows/
+    ├── ci.yml            lint · typecheck · test with coverage · build · Docker images
+    └── verification.yml  the weekly live forecast check (the only job that uses the network)
 ```
 
 ## Limitations
