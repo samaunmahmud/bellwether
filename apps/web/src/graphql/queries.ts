@@ -1,5 +1,23 @@
 import { gql } from '@apollo/client';
 
+/** How much the ensemble forecast agrees with itself, shown beside each level. */
+export const CONFIDENCE_FIELDS = gql`
+  fragment Confidence on RiskConfidence {
+    memberCount
+    agreement
+    agreementLabel
+    probability {
+      LOW
+      MEDIUM
+      HIGH
+    }
+    atOrAbove {
+      MEDIUM
+      HIGH
+    }
+  }
+`;
+
 export const FORECAST_QUERY = gql`
   query Forecast($postcode: String!, $category: AnimalCategory!, $highExposureHabitat: Boolean) {
     forecast(postcode: $postcode, category: $category, highExposureHabitat: $highExposureHabitat) {
@@ -18,10 +36,14 @@ export const FORECAST_QUERY = gql`
           level
           score
           reason
+          confidence {
+            ...Confidence
+          }
         }
       }
     }
   }
+  ${CONFIDENCE_FIELDS}
 `;
 
 const LOG_FIELDS = gql`
@@ -84,12 +106,16 @@ export const PET_QUERY = gql`
             level
             score
             reason
+            confidence {
+              ...Confidence
+            }
           }
         }
       }
     }
   }
   ${LOG_FIELDS}
+  ${CONFIDENCE_FIELDS}
 `;
 
 export const CREATE_ANIMAL = gql`
